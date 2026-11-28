@@ -4,7 +4,7 @@
 
 - Task ID: `REL-03`
 - Tên Task: Performance Benchmark, AI Evaluation & DB Backup Smoke
-- Sprint: [Sprint 11 — Release](../README.md) (`PENDING`)
+- Sprint: [Sprint 11 — Release](../README.md) (`COMPLETED`)
 - Nguồn: [Test Plan & Release Gates](../../../08-Test-Plan.md)
 
 ## Objective
@@ -49,4 +49,4 @@ Lưu script đo tạm vào scratch hoặc repo (nếu tái sử dụng) và ghi 
 
 ## Development Report Reference
 
-Chờ triển khai.
+[Báo cáo REL-03](../../../reports/08-release/REL-03-perf-ai-eval-backup.md)
