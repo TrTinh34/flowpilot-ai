@@ -168,8 +168,8 @@ it.skipIf(!process.env['TEST_DATABASE_URL'])(
           {
             id: randomUUID(),
             userId: recipient.id,
-            type: 'INVITATION',
-            message: 'Invite B',
+            type: 'TASK_UPDATED',
+            message: 'Task updated',
           },
         ],
       });
@@ -182,6 +182,9 @@ it.skipIf(!process.env['TEST_DATABASE_URL'])(
         .auth(recipient.token, { type: 'bearer' })
         .expect(200);
       expect(afterAll.body.unreadCount).toBe(0);
+      expect(afterAll.body.data).toContainEqual(
+        expect.objectContaining({ type: 'TASK_UPDATED', message: 'Task updated' }),
+      );
     } finally {
       await prisma.notification.deleteMany({ where: { userId: { in: userIds } } });
       if (projectId) {

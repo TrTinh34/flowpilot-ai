@@ -69,6 +69,17 @@ it.skipIf(!process.env['TEST_DATABASE_URL'])(
       ]);
       expect(first.rows).toEqual([{ read_at: null, created_at: expect.any(Date) }]);
 
+      const updated = await db.query(insert, [
+        randomUUID(),
+        userA,
+        project,
+        task,
+        null,
+        'TASK_UPDATED',
+        'Task updated',
+      ]);
+      expect(updated.rows).toEqual([{ read_at: null, created_at: expect.any(Date) }]);
+
       // Same outbox event can target a different recipient, and direct notifications (null outbox) allow multiples.
       await db.query(insert, [
         randomUUID(),

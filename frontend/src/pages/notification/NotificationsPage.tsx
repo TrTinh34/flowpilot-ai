@@ -21,6 +21,7 @@ const PAGE_SIZE = 20;
 
 const TYPE_META: Record<NotificationType, { label: string; tone: BadgeTone; icon: typeof Bell }> = {
   TASK_ASSIGNED: { label: 'Assignment', tone: 'info', icon: Bell },
+  TASK_UPDATED: { label: 'Task update', tone: 'info', icon: Bell },
   TASK_COMMENT: { label: 'Comment', tone: 'neutral', icon: MessageSquare },
   TASK_MENTION: { label: 'Mention', tone: 'primary', icon: Mail },
   INVITATION: { label: 'Invitation', tone: 'success', icon: UserPlus },

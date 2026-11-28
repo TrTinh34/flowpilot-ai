@@ -236,6 +236,7 @@ enum NotificationType {
   TASK_COMMENT
   TASK_MENTION
   INVITATION
+  TASK_UPDATED
 
   @@map("notification_type")
 }

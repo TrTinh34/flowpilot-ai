@@ -72,8 +72,8 @@ it('loads live notifications, handles API errors with retry, and syncs mark-read
         },
         {
           id: 'live-2',
-          type: 'TASK_ASSIGNED',
-          message: 'Bob assigned you to "Fix bug"',
+          type: 'TASK_UPDATED',
+          message: 'Bob updated "Fix bug"',
           taskId: null,
           isRead: true,
           createdAt: '2026-11-27T12:00:00.000Z',
@@ -95,6 +95,7 @@ it('loads live notifications, handles API errors with retry, and syncs mark-read
     name: 'Alice mentioned you in "API spec"',
   });
   expect(taskLink).toHaveAttribute('href', '/tasks/task-42');
+  expect(screen.getByText('Task update')).toBeVisible();
   expect(screen.getByRole('button', { name: 'Notifications, 1 unread' })).toBeInTheDocument();
 
   await user.click(

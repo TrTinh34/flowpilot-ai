@@ -1,4 +1,5 @@
-export type NotificationType = 'TASK_ASSIGNED' | 'TASK_COMMENT' | 'TASK_MENTION' | 'INVITATION';
+export type NotificationType =
+  'TASK_ASSIGNED' | 'TASK_COMMENT' | 'TASK_MENTION' | 'INVITATION' | 'TASK_UPDATED';
 
 export interface NotificationRecord {
   id: string;

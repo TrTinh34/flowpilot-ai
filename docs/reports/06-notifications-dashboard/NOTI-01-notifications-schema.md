@@ -64,3 +64,10 @@
 ## 9. Task tiếp theo
 
 - [NOTI-02 — Notification REST API và Outbox Worker](../../sprints/sprint-09-notifications-dashboard-audit/tasks/NOTI-02-notification-api-outbox.md)
+
+## 10. Bổ sung TASK_UPDATED
+
+- Migration `20261128000200_notification_task_updated` mở rộng enum PostgreSQL. Prisma schema, backend domain type và frontend type cùng khai báo `TASK_UPDATED`.
+- Notification Center hiển thị loại mới với nhãn **Task update**. Tạo và gửi thông báo tự động thuộc luồng nghiệp vụ riêng.
+- Migration đã áp dụng trên dev và test. PostgreSQL integration xác minh lưu loại mới và REST API trả đúng `TASK_UPDATED` sau khi đánh dấu đã đọc. Frontend RTL xác minh nhãn hiển thị.
+- Backend typecheck, lint, build, Architecture Fitness (5/5), backend regression (134/134) và frontend regression (103/103) đạt.
