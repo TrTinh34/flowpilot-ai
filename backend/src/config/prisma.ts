@@ -5,7 +5,7 @@ import { env } from './env.js';
 
 const pool = new Pool({
   connectionString: env.DATABASE_URL,
-  connectionTimeoutMillis: 3000,
+  connectionTimeoutMillis: env.NODE_ENV === 'test' ? 3000 : 10_000,
 });
 
 const adapter = new PrismaPg(pool);

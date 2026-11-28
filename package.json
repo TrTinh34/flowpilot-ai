@@ -1,0 +1,13 @@
+{
+  "name": "flowpilot-ai",
+  "private": true,
+  "scripts": {
+    "build": "npm --prefix backend run build && npm --prefix frontend run build",
+    "start": "npm --prefix backend run start",
+    "db:migrate:deploy": "npm --prefix backend run db:migrate:deploy"
+  },
+  "dependencies": {
+    "@neon/config": "^1.14.8",
+    "@neon/env": "^2.1.11"
+  }
+}

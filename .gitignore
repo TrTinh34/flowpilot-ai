@@ -11,3 +11,4 @@ backend/src/generated/
 .DS_Store
 playwright-report/
 test-results/
+.neon

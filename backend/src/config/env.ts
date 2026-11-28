@@ -1,17 +1,35 @@
-import 'dotenv/config';
+import { existsSync } from 'node:fs';
+import { dirname, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { config as loadDotenv } from 'dotenv';
 import { z } from 'zod';
+
+const configDir = dirname(fileURLToPath(import.meta.url));
+const backendDir = resolve(configDir, '..', '..');
+const repoRootDir = resolve(backendDir, '..');
+
+if (process.env['NODE_ENV'] !== 'test') {
+  for (const envFile of [resolve(repoRootDir, '.env.local'), resolve(backendDir, '.env')]) {
+    if (existsSync(envFile)) {
+      loadDotenv({ path: envFile, override: false, quiet: true });
+    }
+  }
+}
+
+const postgresUrlSchema = z
+  .string()
+  .min(1, 'DATABASE_URL is required')
+  .refine(
+    (val) => val.startsWith('postgres://') || val.startsWith('postgresql://'),
+    'DATABASE_URL must be a valid PostgreSQL connection URL',
+  );
 
 const envSchema = z
   .object({
     NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
     PORT: z.coerce.number().int().min(1).max(65535).default(3000),
-    DATABASE_URL: z
-      .string()
-      .min(1, 'DATABASE_URL is required')
-      .refine(
-        (val) => val.startsWith('postgres://') || val.startsWith('postgresql://'),
-        'DATABASE_URL must be a valid PostgreSQL connection URL',
-      ),
+    DATABASE_URL: postgresUrlSchema,
+    DATABASE_URL_UNPOOLED: postgresUrlSchema.optional(),
     FRONTEND_URL: z.string().default('http://localhost:5173'),
     S3_BUCKET: z.string().optional(),
     S3_ENDPOINT: z.union([z.httpUrl(), z.literal('')]).optional(),
