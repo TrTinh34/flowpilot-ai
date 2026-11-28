@@ -3,8 +3,8 @@
 ## Sprint Information
 
 - Ngày mở — 2026-11-29
-- Trạng thái — IN_PROGRESS
-- Tiến độ — 5/6 task
+- Trạng thái — IN_REVIEW
+- Tiến độ — 6/6 task
 - Nguồn — [US-AI-01](../../07-Backlog-Roadmap.md#us-ai-01--sinh-kế-hoạch-ai-chỉnh-sửa-và-xác-nhận)
 
 ## Sprint Goal
@@ -24,7 +24,7 @@ Schema, AI Provider, worker, API, giao diện và kiểm thử tích hợp AI Pl
 | AI-03 | [AI Plan API và worker](tasks/AI-03.md) | COMPLETED | AI-01, AI-02 |
 | AI-04 | [Confirm kế hoạch idempotent](tasks/AI-04.md) | COMPLETED | AI-03, TASK-02, DASH-01 |
 | AI-05 | [Tích hợp giao diện AI Planner](tasks/AI-05.md) | COMPLETED | AI-03, AI-04, REDESIGN-13 |
-| AI-INT-01 | [Kiểm thử tích hợp và Sprint Review](tasks/AI-INT-01.md) | PENDING | AI-01..05 |
+| AI-INT-01 | [Kiểm thử tích hợp và Sprint Review](tasks/AI-INT-01.md) | COMPLETED | AI-01..05 |
 
 ## Dependencies
 
@@ -44,8 +44,8 @@ SDK adapter cần cấu hình provider khi kiểm thử dịch vụ thật. Regr
 
 ## Sprint Review
 
-Chờ AI-INT-01.
+Backend đạt 156/156 test trên PostgreSQL (Architecture Fitness 5/5), frontend đạt 107/107 test và build production sạch chuỗi fixture mock. Chrome trên backend thật xác minh luồng Manager sinh draft, sửa bàn phím, confirm, lưu PostgreSQL và replay idempotent ở `1440 px` và `360 px`, cùng trạng thái từ chối quyền cho Member. OpenAI API thật và GitHub Actions chưa kiểm chứng tại local (`NOT VERIFIED`). Sprint đạt 6/6 task và chờ Developer Review. [Báo cáo kiểm thử và ảnh chứng cứ](../../reports/07-ai-planning/AI-INT-01-integration-review.md)
 
 ## Sprint Retrospective
 
-Ghi khi đóng Sprint.
+Ghi sau khi đóng Sprint 10.

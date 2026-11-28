@@ -43,4 +43,4 @@ Chạy kiểm chứng theo tầng thay đổi và ghi kết quả thực tế tr
 
 ## Development Report Reference
 
-Chờ kết quả kiểm chứng.
+[Báo cáo AI-INT-01](../../../reports/07-ai-planning/AI-INT-01-integration-review.md)

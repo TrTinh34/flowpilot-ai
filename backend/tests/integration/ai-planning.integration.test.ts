@@ -1,6 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import request from 'supertest';
 import { expect, it, vi } from 'vitest';
+import { parseAiPlanOutput } from '../../src/modules/ai/application/ai-plan-output.validator.js';
 import { AiProviderError } from '../../src/modules/ai/application/ports/ai-provider.port.js';
 import type { AiProvider } from '../../src/modules/ai/index.js';
 import { confirmTestDatabase } from '../helpers/test-db.helper.js';
@@ -187,6 +188,25 @@ it.skipIf(!process.env['TEST_DATABASE_URL'])(
         status: 'FAILED',
         draft: null,
         errorCode: 'AI_TIMEOUT',
+        resultIds: null,
+      });
+
+      const invalidOutput = createAiPlanProcessor(
+        prisma,
+        {
+          async generatePlan() {
+            return parseAiPlanOutput('{"tasks":');
+          },
+        },
+        40_000,
+      );
+      const malformed = (await send(owner).expect(202)).body.planId as string;
+      await invalidOutput.execute();
+      expect((await read(malformed, owner).expect(200)).body).toEqual({
+        planId: malformed,
+        status: 'FAILED',
+        draft: null,
+        errorCode: 'AI_INVALID_OUTPUT',
         resultIds: null,
       });
       expect(await prisma.task.count({ where: { projectId: project.id } })).toBe(0);
