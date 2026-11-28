@@ -4,7 +4,7 @@
 
 - Task ID: `REL-INT-01`
 - Tên Task: Final Release Regression & Go/No-Go Review
-- Sprint: [Sprint 11 — Release](../README.md) (`PENDING`)
+- Sprint: [Sprint 11 — Release](../README.md) (`COMPLETED`)
 - Nguồn: [Release Roadmap](../../../07-Backlog-Roadmap.md) · [Release Gates](../../../08-Test-Plan.md#release-gates)
 
 ## Objective
@@ -52,4 +52,4 @@ Báo cáo `REL-INT-01` hoàn thành, cập nhật Sprint 11 -> `IN_REVIEW`, đ�
 
 ## Development Report Reference
 
-Chờ kết quả kiểm chứng.
+[Báo cáo REL-INT-01](../../../reports/08-release/REL-INT-01-release-review.md)

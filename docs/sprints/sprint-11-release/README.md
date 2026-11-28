@@ -3,8 +3,8 @@
 ## Sprint Information
 
 - Ngày mở — 2026-11-29
-- Trạng thái — IN_PROGRESS
-- Tiến độ — 4/5 task
+- Trạng thái — IN_REVIEW
+- Tiến độ — 5/5 task
 - Nguồn — [Release Roadmap](../../07-Backlog-Roadmap.md#product-backlog--roadmap) · [Test Plan & Release Gates](../../08-Test-Plan.md)
 
 ## Sprint Goal
@@ -23,7 +23,7 @@ Kiểm thử bảo mật/cô lập tenant, `/health` & Pino logging, Playwright 
 | REL-02 | [Playwright E2E Suite cho luồng MVP](tasks/REL-02.md) | COMPLETED | REL-01 |
 | REL-03 | [Performance Benchmark, AI Evaluation & DB Backup Smoke](tasks/REL-03.md) | COMPLETED | REL-01 |
 | REL-04 | [Production Readiness, CI Workflow & Test Plan Sync](tasks/REL-04.md) | COMPLETED | REL-01..03 |
-| REL-INT-01 | [Final Release Regression & Go/No-Go Review](tasks/REL-INT-01.md) | PENDING | REL-01..04 |
+| REL-INT-01 | [Final Release Regression & Go/No-Go Review](tasks/REL-INT-01.md) | COMPLETED | REL-01..04 |
 
 ## Dependencies
 
@@ -44,8 +44,8 @@ Theo [Product Backlog](../../07-Backlog-Roadmap.md#definition-of-done) và [Rele
 
 ## Sprint Review
 
-Chờ REL-INT-01.
+Hoàn tất kiểm thử hồi quy cuối cho toàn bộ MVP: Backend đạt `40/40` file / `162/162` test trên PostgreSQL test (`test:architecture` `5/5`), Frontend đạt `17/17` file / `107/107` test và build sạch fixture mock, Playwright E2E (`TC-E2E-01`) đạt `1/1`, OpenAPI lint đạt, `TC-PERF-01` đạt `overall p95 = 146.09 ms`, AI Evaluation 5 brief đạt `5/5` schema valid trên `gemini-3.5-flash-lite`, và `pg_dump`/`psql` restore smoke test đạt. GitHub Actions remote run và cloud deploy đánh dấu `NOT VERIFIED` ở local. Sprint đạt `5/5` task và chờ Developer Review. [Báo cáo Go/No-Go Release](../../reports/08-release/REL-INT-01-release-review.md)
 
 ## Sprint Retrospective
 
-Ghi khi đóng Sprint.
+Ghi sau khi đóng Sprint 11.

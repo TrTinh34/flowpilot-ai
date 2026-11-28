@@ -33,6 +33,8 @@
 
 - Kiểm thử hồi quy, Chrome và Lighthouse đã đạt trên bản `910dc4d`. PostgreSQL và Notification Center xác nhận hỗ trợ loại `TASK_UPDATED`. [Báo cáo NOTI-DASH-INT-01](reports/06-notifications-dashboard/NOTI-DASH-INT-01-integration-review.md)
 
+- [Sprint 11 — Release](sprints/sprint-11-release/README.md) đã hoàn thành 5/5 task (`IN_REVIEW`), chờ Developer Review. [REL-01](reports/08-release/REL-01-security-observability.md) · [REL-02](reports/08-release/REL-02-playwright-e2e.md) · [REL-03](reports/08-release/REL-03-perf-ai-eval-backup.md) · [REL-04](reports/08-release/REL-04-prod-readiness-ci.md) · [REL-INT-01](reports/08-release/REL-INT-01-release-review.md)
+
 ## Backlog
 
 ### US-AUTH-01 — Đăng ký, đăng nhập, refresh, logout
