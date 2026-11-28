@@ -4,7 +4,7 @@
 
 - **Task ID**: `NOTI-DASH-INT-01`
 - **Tên Task**: Kiểm thử tích hợp, Architecture Fitness và Sprint Review
-- **Sprint**: [Sprint 09 — Notifications, Dashboard & Audit Log](../README.md) (`PENDING`)
+- **Sprint**: [Sprint 09 — Notifications, Dashboard & Audit Log](../README.md) (`COMPLETED`)
 - **Ưu tiên**: P0 · **Ước lượng**: 5h
 - **Nguồn**: [US-NOTI-01](../../../07-Backlog-Roadmap.md#us-noti-01--thông-báo-trong-app-và-real-time) · [US-DASH-01](../../../07-Backlog-Roadmap.md#us-dash-01--dashboard-tiến-độ-my-tasks-audit-log)
 
@@ -58,4 +58,4 @@ Thực hiện kiểm thử hồi quy toàn diện (Backend Clean Architecture fi
 
 ## Development Report Reference
 
-Chưa có.
+[Báo cáo NOTI-DASH-INT-01](../../../reports/06-notifications-dashboard/NOTI-DASH-INT-01-integration-review.md)

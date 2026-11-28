@@ -3,8 +3,8 @@
 ## Sprint Information
 
 - Ngày mở — 2026-11-28
-- Trạng thái — IN_PROGRESS
-- Tiến độ — 6/7 task
+- Trạng thái — IN_REVIEW
+- Tiến độ — 7/7 task
 - Nguồn — [US-NOTI-01](../../07-Backlog-Roadmap.md#us-noti-01--thông-báo-trong-app-và-real-time) và [US-DASH-01](../../07-Backlog-Roadmap.md#us-dash-01--dashboard-tiến-độ-my-tasks-audit-log) (tương ứng Sprint 4 trong bảng Roadmap gốc)
 
 ## Sprint Goal
@@ -27,7 +27,7 @@ Cung cấp thông báo trong ứng dụng + real-time qua Socket.IO (từ `outbo
 | DASH-01 | [Audit Log Schema và Emission Ports](tasks/DASH-01-audit-schema-ports.md) | COMPLETED | WS-01, PROJ-01, TASK-01 |
 | DASH-02 | [Dashboard Metrics và Audit Query API](tasks/DASH-02-dashboard-audit-api.md) | COMPLETED | DASH-01, TASK-02 |
 | DASH-03 | [Tích hợp Dashboard Metrics và Audit Timeline UI](tasks/DASH-03-dashboard-audit-frontend.md) | COMPLETED | DASH-02, REDESIGN-06 |
-| NOTI-DASH-INT-01 | [Kiểm thử tích hợp, Architecture Fitness và Sprint Review](tasks/NOTI-DASH-INT-01-integration-review.md) | PENDING | NOTI-03, DASH-03 |
+| NOTI-DASH-INT-01 | [Kiểm thử tích hợp, Architecture Fitness và Sprint Review](tasks/NOTI-DASH-INT-01-integration-review.md) | COMPLETED | NOTI-03, DASH-03 |
 
 ## Dependencies
 
@@ -47,12 +47,12 @@ Theo [Product Backlog](../../07-Backlog-Roadmap.md#definition-of-done): migratio
 
 ## Risks and Blockers
 
-- **Clean Architecture** — Notification, Dashboard và Audit đã qua kiểm tra Architecture Fitness. Chạy lại khi nghiệm thu `NOTI-DASH-INT-01`.
-- **OpenAPI `mark-all-read`**: [API Readiness Matrix](../../design/frontend/api-readiness-matrix.md) ghi nhận `POST/PATCH /notifications/read-all` cần đồng bộ contract trong [OpenAPI Spec](../../06-API-Specification.yaml) trước khi nối nút "Mark all read" thật trên UI.
+- **Clean Architecture** — Notification, Dashboard và Audit đã qua kiểm tra Architecture Fitness. Đã kiểm chứng trên bản cuối trong `NOTI-DASH-INT-01`.
+- **NotificationType** — Migration và test PostgreSQL đã xác nhận `TASK_UPDATED`. Chrome xác nhận nhãn Task update.
 
 ## Sprint Review
 
-Ghi sau khi nghiệm thu `NOTI-DASH-INT-01`.
+Backend đạt 134/134 test trên PostgreSQL, frontend đạt 103/103 test và Architecture Fitness đạt 5/5. Chrome xác nhận thông báo real-time, reconnect, Dashboard metrics và quyền Audit Log. Lighthouse Accessibility trên Dashboard đạt 100/100. Migration đã bổ sung `TASK_UPDATED` và kiểm thử PostgreSQL xác nhận loại mới. Đã kiểm chứng trên bản cuối `910dc4d`. Sprint đạt 7/7 task và chờ Developer Review. [Báo cáo kiểm thử và ảnh chứng cứ](../../reports/06-notifications-dashboard/NOTI-DASH-INT-01-integration-review.md)
 
 ## Sprint Retrospective
 
