@@ -1,4 +1,6 @@
 import { Router } from 'express';
+import { createAuditModule } from '../modules/audit/index.js';
+import { createDashboardModule } from '../modules/dashboard/index.js';
 import { checkDatabaseConnection, prisma } from '../config/prisma.js';
 import { authenticate, authRouter } from '../modules/auth/index.js';
 import {
@@ -28,6 +30,8 @@ export function createRootRouter(
   router.use('/api/v1/auth', authRouter);
   router.use('/api/v1/workspaces', workspaceRouter);
   router.use('/api/v1/projects/:projectId/tasks', projectTasksRouter);
+  router.use('/api/v1/projects', createDashboardModule(prisma, authenticate));
+  router.use('/api/v1/projects', createAuditModule(prisma, authenticate));
   router.use('/api/v1/projects', projectRouter);
   router.use('/api/v1/tasks/:taskId/comments', commentRouter);
   router.use('/api/v1/tasks/:taskId/attachments', taskAttachmentsRouter);

@@ -4,7 +4,7 @@
 
 - **Task ID**: `DASH-02`
 - **Tên Task**: Dashboard Metrics và Audit Query API
-- **Sprint**: [Sprint 09 — Notifications, Dashboard & Audit Log](../README.md) (`PENDING`)
+- **Sprint**: [Sprint 09 — Notifications, Dashboard & Audit Log](../README.md) (`COMPLETED`)
 - **Ưu tiên**: P0 · **Ước lượng**: 6h
 - **Nguồn**: [US-DASH-01](../../../07-Backlog-Roadmap.md#us-dash-01--dashboard-tiến-độ-my-tasks-audit-log)
 
@@ -59,4 +59,4 @@ Triển khai module `backend/src/modules/dashboard/` (và query endpoint của `
 
 ## Development Report Reference
 
-Chưa có.
+[Báo cáo DASH-02](../../../reports/06-notifications-dashboard/DASH-02-dashboard-audit-api.md)

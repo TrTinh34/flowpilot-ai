@@ -67,16 +67,16 @@ export class PrismaAuditReader implements AuditLogReaderPort {
     };
   }
 
-  async listByProject(projectId: string, page: number, size: number): Promise<AuditLogRecord[]> {
+  async listByProject(workspaceId: string, projectId: string, page: number, size: number) {
     const rows = await this.db.auditLog.findMany({
-      where: { projectId },
+      where: { workspaceId, projectId },
       orderBy: [{ createdAt: 'desc' }, { id: 'desc' }],
       skip: page * size,
-      take: size,
+      take: size + 1,
       include: { actor: { select: { displayName: true } } },
     });
 
-    return rows.map(({ actor, metadata, ...rest }) => ({
+    const items: AuditLogRecord[] = rows.slice(0, size).map(({ actor, metadata, ...rest }) => ({
       ...rest,
       actorName: actor.displayName,
       metadata:
@@ -84,5 +84,6 @@ export class PrismaAuditReader implements AuditLogReaderPort {
           ? (metadata as Record<string, unknown>)
           : {},
     }));
+    return { items, hasNext: rows.length > size };
   }
 }

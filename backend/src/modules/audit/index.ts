@@ -1,4 +1,4 @@
-export { createAuditLogger } from './audit.module.js';
+export { createAuditLogger, createAuditModule } from './audit.module.js';
 export type {
   AuditLogReaderPort,
   AuditLoggerPort,

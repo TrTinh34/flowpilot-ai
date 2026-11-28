@@ -4,7 +4,7 @@
 
 - Ngày mở — 2026-11-28
 - Trạng thái — IN_PROGRESS
-- Tiến độ — 4/7 task
+- Tiến độ — 5/7 task
 - Nguồn — [US-NOTI-01](../../07-Backlog-Roadmap.md#us-noti-01--thông-báo-trong-app-và-real-time) và [US-DASH-01](../../07-Backlog-Roadmap.md#us-dash-01--dashboard-tiến-độ-my-tasks-audit-log) (tương ứng Sprint 4 trong bảng Roadmap gốc)
 
 ## Sprint Goal
@@ -25,7 +25,7 @@ Cung cấp thông báo trong ứng dụng + real-time qua Socket.IO (từ `outbo
 | NOTI-02 | [Notification REST API và Outbox Worker](tasks/NOTI-02-notification-api-outbox.md) | COMPLETED | NOTI-01, COL-02 |
 | NOTI-03 | [Socket.IO Server và tích hợp Notification UI](tasks/NOTI-03-socket-realtime-frontend.md) | COMPLETED | NOTI-02, REDESIGN-12 |
 | DASH-01 | [Audit Log Schema và Emission Ports](tasks/DASH-01-audit-schema-ports.md) | COMPLETED | WS-01, PROJ-01, TASK-01 |
-| DASH-02 | [Dashboard Metrics và Audit Query API](tasks/DASH-02-dashboard-audit-api.md) | PENDING | DASH-01, TASK-02 |
+| DASH-02 | [Dashboard Metrics và Audit Query API](tasks/DASH-02-dashboard-audit-api.md) | COMPLETED | DASH-01, TASK-02 |
 | DASH-03 | [Tích hợp Dashboard Metrics và Audit Timeline UI](tasks/DASH-03-dashboard-audit-frontend.md) | PENDING | DASH-02, REDESIGN-06 |
 | NOTI-DASH-INT-01 | [Kiểm thử tích hợp, Architecture Fitness và Sprint Review](tasks/NOTI-DASH-INT-01-integration-review.md) | PENDING | NOTI-03, DASH-03 |
 
@@ -47,7 +47,7 @@ Theo [Product Backlog](../../07-Backlog-Roadmap.md#definition-of-done): migratio
 
 ## Risks and Blockers
 
-- **Clean Architecture refactoring**: Các thư mục `backend/src/modules/{notification,dashboard,audit}/` hiện chỉ là placeholder phẳng từ scaffolding cũ; cần tổ chức lại đúng 4 tầng `domain/`, `application/`, `infrastructure/`, `presentation/` + `<module>.module.ts` và không deep-import vào nội bộ module khác.
+- **Clean Architecture** — Notification, Dashboard và Audit đã qua kiểm tra Architecture Fitness. Chạy lại khi nghiệm thu `NOTI-DASH-INT-01`.
 - **OpenAPI `mark-all-read`**: [API Readiness Matrix](../../design/frontend/api-readiness-matrix.md) ghi nhận `POST/PATCH /notifications/read-all` cần đồng bộ contract trong [OpenAPI Spec](../../06-API-Specification.yaml) trước khi nối nút "Mark all read" thật trên UI.
 
 ## Sprint Review

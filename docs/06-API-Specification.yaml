@@ -1980,8 +1980,7 @@ paths:
           content:
             application/json:
               schema:
-                type: object
-                additionalProperties: true
+                $ref: '#/components/schemas/ProjectDashboard'
         '400':
           description: Invalid request
           content:
@@ -2041,8 +2040,7 @@ paths:
           content:
             application/json:
               schema:
-                type: object
-                additionalProperties: true
+                $ref: '#/components/schemas/ProjectAuditPage'
         '400':
           description: Invalid request
           content:
@@ -2095,12 +2093,15 @@ paths:
         schema:
           type: integer
           minimum: 0
+          maximum: 2147483647
           default: 0
+        description: Zero-based page. The product of page and size must be at most 2147483647.
       - name: size
         in: query
         schema:
           type: integer
           minimum: 1
+          maximum: 100
           default: 20
   /me/tasks:
     get:
@@ -2589,6 +2590,80 @@ components:
       in: cookie
       name: refresh_token
   schemas:
+    ProjectDashboard:
+      type: object
+      required: [totalTasks, completionRate, overdue, dueSoon, byStatus, byPriority]
+      properties:
+        totalTasks: &dashboardCount
+          type: integer
+          minimum: 0
+        completionRate:
+          type: integer
+          minimum: 0
+          maximum: 100
+          description: Rounded percentage of tasks with DONE status.
+        overdue:
+          type: integer
+          minimum: 0
+          description: Unfinished tasks with a due date before today (UTC).
+        dueSoon:
+          type: integer
+          minimum: 0
+          description: Unfinished tasks due today through six days from today (UTC).
+        byStatus:
+          type: object
+          required: [TODO, IN_PROGRESS, IN_REVIEW, DONE]
+          properties:
+            TODO: *dashboardCount
+            IN_PROGRESS: *dashboardCount
+            IN_REVIEW: *dashboardCount
+            DONE: *dashboardCount
+        byPriority:
+          type: object
+          required: [LOW, MEDIUM, HIGH, URGENT]
+          properties:
+            LOW: *dashboardCount
+            MEDIUM: *dashboardCount
+            HIGH: *dashboardCount
+            URGENT: *dashboardCount
+    ProjectAuditPage:
+      type: object
+      required: [data, page, size, hasNext]
+      properties:
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/ProjectAuditEvent'
+        page:
+          type: integer
+          minimum: 0
+        size:
+          type: integer
+          minimum: 1
+          maximum: 100
+        hasNext:
+          type: boolean
+    ProjectAuditEvent:
+      type: object
+      required: [id, workspaceId, projectId, actorId, actorName, action, targetType, targetId, metadata, createdAt]
+      properties:
+        id: *id001
+        workspaceId: *id001
+        projectId: *id001
+        actorId: *id001
+        actorName:
+          type: string
+        action:
+          type: string
+        targetType:
+          type: string
+        targetId: *id001
+        metadata:
+          type: object
+          additionalProperties: true
+        createdAt:
+          type: string
+          format: date-time
     TaskAttachment:
       type: object
       required: [id, taskId, uploaderId, filename, mimeType, sizeBytes, createdAt]

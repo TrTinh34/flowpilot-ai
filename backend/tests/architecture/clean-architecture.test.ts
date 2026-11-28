@@ -65,6 +65,7 @@ describe('Clean Architecture Fitness Tests', () => {
     ...collectTsFiles(COLLABORATION_ROOT),
     ...collectTsFiles(NOTIFICATION_ROOT),
     ...collectTsFiles(AUDIT_ROOT),
+    ...collectTsFiles(path.join(SRC_ROOT, 'modules/dashboard')),
   ];
   const sharedFiles = collectTsFiles(SHARED_ROOT);
   const allSrcFiles = collectTsFiles(SRC_ROOT).filter(

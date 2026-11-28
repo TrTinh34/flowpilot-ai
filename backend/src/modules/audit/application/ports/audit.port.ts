@@ -11,5 +11,10 @@ export interface AuditProjectAccess {
 
 export interface AuditLogReaderPort {
   findProjectAccess(projectId: string, actorId: string): Promise<AuditProjectAccess | null>;
-  listByProject(projectId: string, page: number, size: number): Promise<AuditLogRecord[]>;
+  listByProject(
+    workspaceId: string,
+    projectId: string,
+    page: number,
+    size: number,
+  ): Promise<{ items: AuditLogRecord[]; hasNext: boolean }>;
 }
