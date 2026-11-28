@@ -298,7 +298,7 @@ FlowPilot AI gồm **SPA Frontend** (React + Vite) và **Persistent Backend** (E
 1. Tạo Blueprint trên Render từ repo GitHub (đọc `render.yaml` ở root):
    - Service `flowpilot-ai-backend` (`rootDir: backend`)
    - Managed PostgreSQL `flowpilot-ai-db` (`databaseName: flowpilot_ai`)
-   - Build Command: `npm ci && npm run build` (tự chạy `prisma generate && tsc`)
+   - Build Command: `npm ci --include=dev && npm run build` (cài đủ `@types/*`, `typescript`, `prisma` kể cả khi `NODE_ENV=production`, rồi chạy `prisma generate && tsc`)
    - Start Command: `npm run db:migrate:deploy && npm start`
    - Health Check: `/health`
 2. Điền các biến môi trường `sync: false` trong Render Dashboard:
