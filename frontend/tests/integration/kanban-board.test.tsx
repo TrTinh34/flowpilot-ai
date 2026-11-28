@@ -159,3 +159,31 @@ it('renders an archived project without drag or move controls', async () => {
   expect(card).toHaveAttribute('draggable', 'false');
   expect(screen.queryByLabelText('Move First task to column')).not.toBeInTheDocument();
 });
+
+it('optimistically moves the card immediately on drop and rolls back if the request fails', async () => {
+  let rejectMove!: (reason?: unknown) => void;
+  vi.mocked(moveBoardTask).mockImplementationOnce(
+    () =>
+      new Promise<Task>((_resolve, reject) => {
+        rejectMove = reject;
+      }),
+  );
+  show();
+  const card = (await screen.findByRole('link', { name: 'First task' })).closest('li')!;
+  const inProgressCol = screen.getByRole('region', { name: 'In progress' });
+  const todoCol = screen.getByRole('region', { name: 'To do' });
+  const dataTransfer = { setData: vi.fn() };
+
+  fireEvent.dragStart(card, { dataTransfer });
+  fireEvent.dragOver(inProgressCol, { dataTransfer });
+  fireEvent.drop(inProgressCol, { dataTransfer });
+
+  await waitFor(() => expect(within(inProgressCol).getByText('First task')).toBeVisible());
+  expect(within(todoCol).queryByText('First task')).not.toBeInTheDocument();
+
+  rejectMove(new Error('Network failure'));
+
+  await waitFor(() => expect(within(todoCol).getByText('First task')).toBeVisible());
+  expect(within(inProgressCol).queryByText('First task')).not.toBeInTheDocument();
+  expect(await screen.findByRole('alert')).toHaveTextContent('Network failure');
+});

@@ -11,9 +11,36 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { loadBoardTasks, moveBoardTask } from '@/features/board/api/board.api';
 import { KanbanBoard } from '@/features/board/components/KanbanBoard';
+import { boardColumns } from '@/features/board/types/board.types';
 import { getProjectMembers } from '@/features/project/api/project.api';
 import { projectOverviewKey } from '@/features/dashboard/api/dashboard.api';
+import type { Task, TaskStatus } from '@/features/task/types/task.types';
 import { extractApiErrorMessage } from '@/services/api-client';
+
+function applyOptimisticBoardMove(
+  tasks: Task[],
+  input: { taskId: string; status: TaskStatus; position: number },
+): Task[] {
+  const moving = tasks.find((task) => task.id === input.taskId);
+  if (!moving) return tasks;
+
+  const remaining = tasks.filter((task) => task.id !== input.taskId);
+  return boardColumns.flatMap(({ status }) => {
+    const column = remaining.filter((task) => task.status === status);
+    if (status === input.status) {
+      const insertAt = Math.max(0, Math.min(input.position, column.length));
+      column.splice(insertAt, 0, {
+        ...moving,
+        status: input.status,
+        position: insertAt,
+        version: moving.version + 1,
+      });
+    }
+    return column.map((task, index) =>
+      task.position === index ? task : { ...task, position: index },
+    );
+  });
+}
 
 export function ProjectBoardPage() {
   const { projectId = '' } = useParams();
@@ -32,6 +59,19 @@ function ProjectBoard({ projectId }: { projectId: string }) {
   });
   const move = useMutation({
     mutationFn: (input: Parameters<typeof moveBoardTask>[0]) => moveBoardTask(input),
+    onMutate: async (input) => {
+      await client.cancelQueries({ queryKey: boardKey });
+      const previous = client.getQueryData<Task[]>(boardKey);
+      if (previous) {
+        client.setQueryData<Task[]>(boardKey, applyOptimisticBoardMove(previous, input));
+      }
+      return { previous };
+    },
+    onError: (_error, _input, context) => {
+      if (context?.previous) {
+        client.setQueryData<Task[]>(boardKey, context.previous);
+      }
+    },
     onSettled: async (_data, error) => {
       if (error && (!axios.isAxiosError(error) || error.response?.status !== 409)) return;
       await Promise.all([
