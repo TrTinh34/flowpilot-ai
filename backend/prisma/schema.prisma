@@ -22,6 +22,7 @@ model User {
   attachments          Attachment[]
   notifications        Notification[]
   auditLogs            AuditLog[]
+  aiPlans              AiPlan[]
 
   @@map("users")
 }
@@ -115,6 +116,7 @@ model Project {
   tasks         Task[]
   notifications Notification[]
   auditLogs     AuditLog[]
+  aiPlans       AiPlan[]
 
   @@index([workspaceId, status])
   @@map("projects")
@@ -301,4 +303,36 @@ model AuditLog {
   @@index([workspaceId, createdAt(sort: Desc)])
   @@index([actorId])
   @@map("audit_logs")
+}
+
+enum AiPlanStatus {
+  PENDING
+  GENERATING
+  READY
+  FAILED
+  CONFIRMED
+
+  @@map("ai_plan_status")
+}
+
+model AiPlan {
+  id          String       @id @default(uuid()) @db.Uuid
+  projectId   String       @map("project_id") @db.Uuid
+  requestedBy String       @map("requested_by") @db.Uuid
+  brief       String
+  status      AiPlanStatus @default(PENDING)
+  draft       Json?        @db.JsonB
+  resultIds   Json?        @map("result_ids") @db.JsonB
+  errorCode   String?      @map("error_code")
+  leaseUntil  DateTime?    @map("lease_until") @db.Timestamptz(6)
+  attempts    Int          @default(0)
+  createdAt   DateTime     @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt   DateTime     @updatedAt @map("updated_at") @db.Timestamptz(6)
+  project     Project      @relation(fields: [projectId], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  requester   User         @relation(fields: [requestedBy], references: [id], onDelete: Restrict, onUpdate: Cascade)
+
+  @@index([projectId])
+  @@index([requestedBy])
+  @@index([status, leaseUntil])
+  @@map("ai_plans")
 }
