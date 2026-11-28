@@ -4,7 +4,7 @@
 
 - Task ID: `REL-04`
 - Tên Task: Production Readiness, CI Workflow & Test Plan Sync
-- Sprint: [Sprint 11 — Release](../README.md) (`PENDING`)
+- Sprint: [Sprint 11 — Release](../README.md) (`COMPLETED`)
 - Nguồn: [Release Roadmap](../../../07-Backlog-Roadmap.md) · [Test Plan](../../../08-Test-Plan.md)
 
 ## Objective
@@ -49,4 +49,4 @@ Chạy static checks, unit/integration, build và lint OpenAPI sau chỉnh sửa
 
 ## Development Report Reference
 
-Chờ triển khai.
+[Báo cáo REL-04](../../../reports/08-release/REL-04-prod-readiness-ci.md)
