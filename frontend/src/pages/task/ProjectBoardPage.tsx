@@ -12,6 +12,7 @@ import { Button } from '@/components/ui/button';
 import { loadBoardTasks, moveBoardTask } from '@/features/board/api/board.api';
 import { KanbanBoard } from '@/features/board/components/KanbanBoard';
 import { getProjectMembers } from '@/features/project/api/project.api';
+import { projectOverviewKey } from '@/features/dashboard/api/dashboard.api';
 import { extractApiErrorMessage } from '@/services/api-client';
 
 export function ProjectBoardPage() {
@@ -34,6 +35,7 @@ function ProjectBoard({ projectId }: { projectId: string }) {
     onSettled: async (_data, error) => {
       if (error && (!axios.isAxiosError(error) || error.response?.status !== 409)) return;
       await Promise.all([
+        client.invalidateQueries({ queryKey: projectOverviewKey(revision, projectId) }),
         client.invalidateQueries({ queryKey: boardKey }),
         client.invalidateQueries({ queryKey: ['project-tasks', revision, projectId] }),
         client.invalidateQueries({ queryKey: ['task', revision] }),

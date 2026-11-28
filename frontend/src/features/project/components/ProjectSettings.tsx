@@ -16,6 +16,7 @@ import { Input } from '@/components/ui/input';
 import { Select } from '@/components/ui/select';
 import { addProjectMember, getProjectMembers, updateProject } from '../api/project.api';
 import { listWorkspaceMembers } from '@/features/workspace/api/workspace.api';
+import { projectOverviewKey } from '@/features/dashboard/api/dashboard.api';
 import { extractApiErrorMessage } from '@/services/api-client';
 
 export function ProjectSettings({ projectId }: { projectId: string }) {
@@ -52,6 +53,7 @@ export function ProjectSettings({ projectId }: { projectId: string }) {
     try {
       await action();
       await Promise.all([
+        client.invalidateQueries({ queryKey: projectOverviewKey(revision, projectId) }),
         client.invalidateQueries({ queryKey: ['project-members', revision, projectId] }),
         client.invalidateQueries({ queryKey: ['projects', revision, workspaceId] }),
       ]);

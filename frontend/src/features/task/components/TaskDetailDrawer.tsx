@@ -17,6 +17,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { CommentSection } from '@/features/collaboration/components/CommentSection';
 import { AttachmentUploader } from '@/features/collaboration/components/AttachmentUploader';
 import { getProjectMembers } from '@/features/project/api/project.api';
+import { projectOverviewKey } from '@/features/dashboard/api/dashboard.api';
 import { extractApiErrorMessage } from '@/services/api-client';
 import { createTask, getTask, updateTask } from '../api/task.api';
 import type { TaskFields } from '../types/task.types';
@@ -40,6 +41,7 @@ export function TaskDetail({ taskId }: { taskId: string }) {
 
   async function reconcile() {
     await Promise.all([
+      queryClient.invalidateQueries({ queryKey: projectOverviewKey(revision, projectId) }),
       queryClient.invalidateQueries({ queryKey: ['task', revision] }),
       queryClient.invalidateQueries({ queryKey: ['project-tasks', revision, projectId] }),
       queryClient.invalidateQueries({ queryKey: ['my-tasks', revision] }),

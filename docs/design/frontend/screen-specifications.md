@@ -16,6 +16,7 @@
 
 - **Layout:** Workspace-wide (`w-full min-w-0 px-page-gutter py-6 space-y-6`).
 - **Live Mode (Real APIs only):**
+  - **Project overview (DASH-03)** hiển thị số liệu status, priority và deadline theo project đang hoạt động. Audit log có phân trang và chỉ hiển thị sau khi API xác nhận quyền quản lý project.
   - `PageHeader` (`Dashboard`, mô tả workspace đang chọn, actions `Projects` + `Open My Tasks`).
   - Hàng tóm tắt KPI thật (`grid-cols-2 xl:grid-cols-4 gap-4`) tính trực tiếp từ `listMyTasks(0)` và `listProjects(workspaceId, 0)` (không bịa số): *Assigned Tasks (page)*, *Open / In Progress*, *Due Soon*, *Workspace Projects (page)*. Dùng `StatCard` (`rounded-[var(--radius-md)]`, có icon nhỏ + `tabular-nums`).
   - Lưới 2 cột desktop (`lg:grid-cols-2 gap-5`): **Upcoming My Tasks** (tối đa 5 task ưu tiên chưa xong & sắp đến hạn, kèm `StatusBadge` + `PriorityBadge` + due date) và **Workspace Projects** (tối đa 5 project gần nhất kèm `Badge` Active/Archived + link nhanh tới `Tasks` / `Board`).

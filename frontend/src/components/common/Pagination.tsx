@@ -5,15 +5,17 @@ export function Pagination({
   page,
   hasNext,
   onPageChange,
+  label = 'Pagination',
 }: {
   page: number;
   hasNext: boolean;
   onPageChange: (page: number) => void;
+  label?: string;
 }) {
   if (!page && !hasNext) return null;
 
   return (
-    <nav className="flex flex-wrap items-center gap-2" aria-label="Pagination">
+    <nav className="flex flex-wrap items-center gap-2" aria-label={label}>
       <Button
         type="button"
         variant="outline"

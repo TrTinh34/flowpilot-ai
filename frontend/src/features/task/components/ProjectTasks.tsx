@@ -17,6 +17,7 @@ import { createTask, listProjectTasks } from '@/features/task/api/task.api';
 import { TaskList } from './TaskList';
 import { TaskForm } from '@/features/task/components/TaskForm';
 import type { TaskFields } from '@/features/task/types/task.types';
+import { projectOverviewKey } from '@/features/dashboard/api/dashboard.api';
 import { extractApiErrorMessage } from '@/services/api-client';
 
 export function ProjectTasks({ projectId }: { projectId: string }) {
@@ -36,6 +37,7 @@ export function ProjectTasks({ projectId }: { projectId: string }) {
   const create = useMutation({
     mutationFn: (fields: TaskFields) => createTask(projectId, fields),
     onSuccess: async (task) => {
+      await queryClient.invalidateQueries({ queryKey: projectOverviewKey(revision, projectId) });
       await queryClient.invalidateQueries({ queryKey: ['project-tasks', revision, projectId] });
       await queryClient.invalidateQueries({ queryKey: ['my-tasks', revision] });
       setCreateOpen(false);

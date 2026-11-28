@@ -4,7 +4,7 @@
 
 - **Task ID**: `DASH-03`
 - **Tên Task**: Tích hợp Dashboard Metrics và Audit Timeline UI
-- **Sprint**: [Sprint 09 — Notifications, Dashboard & Audit Log](../README.md) (`PENDING`)
+- **Sprint**: [Sprint 09 — Notifications, Dashboard & Audit Log](../README.md) (`COMPLETED`)
 - **Ưu tiên**: P1 · **Ước lượng**: 6h
 - **Nguồn**: [US-DASH-01](../../../07-Backlog-Roadmap.md#us-dash-01--dashboard-tiến-độ-my-tasks-audit-log)
 
@@ -57,4 +57,4 @@ Nối giao diện Dashboard ([DashboardPage.tsx](../../../../frontend/src/pages/
 
 ## Development Report Reference
 
-Chưa có.
+[Báo cáo DASH-03](../../../reports/06-notifications-dashboard/DASH-03-dashboard-audit-frontend.md)
