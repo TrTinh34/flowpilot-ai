@@ -75,6 +75,7 @@ Thư mục này lưu kết quả triển khai, quyết định kỹ thuật và 
 | AI-05 | Tích hợp giao diện AI Planner | COMPLETED | [Báo cáo](frontend/AI-05-ai-planner-integration.md) |
 | AI-INT-01 | Kiểm thử tích hợp và Sprint Review | COMPLETED | [Báo cáo](07-ai-planning/AI-INT-01-integration-review.md) |
 | REL-01 | Security, Isolation & Observability Verification | COMPLETED | [Báo cáo](08-release/REL-01-security-observability.md) |
+| REL-02 | Playwright E2E Suite cho luồng MVP | COMPLETED | [Báo cáo](08-release/REL-02-playwright-e2e.md) |
 
 `AUTH-01` là Task ID của hạng mục database thuộc story `US-AUTH-01`.
 
@@ -97,4 +98,4 @@ Xem [biên bản mở Sprint 02](02-workspace-project/sprint-02-kickoff.md) cho 
 | Sprint 8 — Frontend Redesign Collaboration & Quality | COMPLETED (Timebox C 6/6 & Timebox R 8/8, đã nghiệm thu): [REDESIGN-11](frontend-redesign/REDESIGN-11-collaboration.md) · [REDESIGN-12](frontend-redesign/REDESIGN-12-notifications.md) · [REDESIGN-13](frontend-redesign/REDESIGN-13-ai-planner.md) · [REDESIGN-14](frontend-redesign/REDESIGN-14-settings.md) · [REDESIGN-15](frontend-redesign/REDESIGN-15-responsive-accessibility.md) · [REDESIGN-16](frontend-redesign/REDESIGN-16-visual-qa.md) · [Re-audit](frontend-redesign/frontend-reaudit-report.md) · [Refinement Planning](frontend-redesign/refinement-planning-report.md) · [REFINE-03..06](frontend-redesign/REFINE-03-to-06-implementation.md) · [REFINE-07](frontend-redesign/REFINE-07-regression-visual-qa.md) |
 | Sprint 9 — Notifications, Dashboard & Audit Log | `COMPLETED`, 7/7 task. Developer duyệt ngày 2026-11-29. [Sprint 09 Backlog](../sprints/sprint-09-notifications-dashboard-audit/README.md) · [Báo cáo kiểm thử tích hợp](06-notifications-dashboard/NOTI-DASH-INT-01-integration-review.md) |
 | Sprint 10 — AI Planning | `COMPLETED`, 6/6 task. Developer duyệt ngày 2026-11-29. [Sprint Backlog](../sprints/sprint-10-ai-planning/README.md) · [AI-01](07-ai-planning/AI-01-ai-plan-schema.md) · [AI-02](07-ai-planning/AI-02-ai-provider.md) · [AI-03](07-ai-planning/AI-03-ai-plan-api-worker.md) · [AI-04](07-ai-planning/AI-04-confirm-ai-plan.md) · [AI-05](frontend/AI-05-ai-planner-integration.md) · [AI-INT-01](07-ai-planning/AI-INT-01-integration-review.md) |
-| Sprint 11 — Release | `IN_PROGRESS`, 1/5 task. [Sprint Backlog](../sprints/sprint-11-release/README.md) · [REL-01](08-release/REL-01-security-observability.md) |
+| Sprint 11 — Release | `IN_PROGRESS`, 2/5 task. [Sprint Backlog](../sprints/sprint-11-release/README.md) · [REL-01](08-release/REL-01-security-observability.md) · [REL-02](08-release/REL-02-playwright-e2e.md) |

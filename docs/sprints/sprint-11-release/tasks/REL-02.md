@@ -4,7 +4,7 @@
 
 - Task ID: `REL-02`
 - Tên Task: Playwright E2E Suite cho luồng MVP
-- Sprint: [Sprint 11 — Release](../README.md) (`PENDING`)
+- Sprint: [Sprint 11 — Release](../README.md) (`COMPLETED`)
 - Nguồn: [Release Roadmap](../../../07-Backlog-Roadmap.md) · [Test Plan](../../../08-Test-Plan.md#tc-e2e-01)
 
 ## Objective
@@ -51,4 +51,4 @@ Chạy Playwright E2E trên Chromium headless và lưu báo cáo tại `docs/rep
 
 ## Development Report Reference
 
-Chờ triển khai.
+[Báo cáo REL-02](../../../reports/08-release/REL-02-playwright-e2e.md)

@@ -4,7 +4,7 @@
 
 - Ngày mở — 2026-11-29
 - Trạng thái — IN_PROGRESS
-- Tiến độ — 1/5 task
+- Tiến độ — 2/5 task
 - Nguồn — [Release Roadmap](../../07-Backlog-Roadmap.md#product-backlog--roadmap) · [Test Plan & Release Gates](../../08-Test-Plan.md)
 
 ## Sprint Goal
@@ -20,7 +20,7 @@ Kiểm thử bảo mật/cô lập tenant, `/health` & Pino logging, Playwright 
 | Task ID | Task | Trạng thái | Dependencies |
 |---|---|---|---|
 | REL-01 | [Security, Isolation & Observability Verification](tasks/REL-01.md) | COMPLETED | Sprint 10 DoD |
-| REL-02 | [Playwright E2E Suite cho luồng MVP](tasks/REL-02.md) | PENDING | REL-01 |
+| REL-02 | [Playwright E2E Suite cho luồng MVP](tasks/REL-02.md) | COMPLETED | REL-01 |
 | REL-03 | [Performance Benchmark, AI Evaluation & DB Backup Smoke](tasks/REL-03.md) | PENDING | REL-01 |
 | REL-04 | [Production Readiness, CI Workflow & Test Plan Sync](tasks/REL-04.md) | PENDING | REL-01..03 |
 | REL-INT-01 | [Final Release Regression & Go/No-Go Review](tasks/REL-INT-01.md) | PENDING | REL-01..04 |
