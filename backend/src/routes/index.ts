@@ -1,4 +1,5 @@
 import { Router } from 'express';
+import { createAiPlanModule } from '../modules/ai/index.js';
 import { createAuditModule } from '../modules/audit/index.js';
 import { createDashboardModule } from '../modules/dashboard/index.js';
 import { checkDatabaseConnection, prisma } from '../config/prisma.js';
@@ -18,6 +19,7 @@ import { invitationRouter, workspaceRouter } from '../modules/workspace/workspac
 export function createRootRouter(
   storage?: AttachmentStorage,
   notificationRealtime?: NotificationRealtimePort,
+  aiPlanningEnabled = false,
 ) {
   const router = Router();
   const { commentRouter, taskAttachmentsRouter, attachmentDownloadRouter } =
@@ -27,6 +29,7 @@ export function createRootRouter(
     authenticate,
     notificationRealtime,
   );
+  router.use('/api/v1', createAiPlanModule(prisma, authenticate, aiPlanningEnabled));
   router.use('/api/v1/auth', authRouter);
   router.use('/api/v1/workspaces', workspaceRouter);
   router.use('/api/v1/projects/:projectId/tasks', projectTasksRouter);

@@ -1,15 +1,18 @@
 import { createServer } from 'node:http';
-import { app } from './app.js';
+import { createApp } from './app.js';
 import { env } from './config/env.js';
 import { logger } from './config/logger.js';
 import { disconnectDatabase, prisma } from './config/prisma.js';
+import { createAiPlanWorker } from './jobs/ai-plan.worker.js';
 import { JobRunner } from './jobs/job-runner.js';
-import { createOutboxWorker } from './jobs/outbox.worker.js';
+import { createOutboxWorker, type BackgroundWorker } from './jobs/outbox.worker.js';
+import { createConfiguredAiPlanProcessor } from './modules/ai/index.js';
 import { accessTokenVerifier, authenticate } from './modules/auth/index.js';
 import { createNotificationModule } from './modules/notification/index.js';
 import { createPrismaProjectAccessChecker, createSocketServer } from './sockets/socket.server.js';
 
-const httpServer = createServer(app);
+const aiPlanProcessor = createConfiguredAiPlanProcessor(prisma);
+const httpServer = createServer(createApp({ aiPlanningEnabled: Boolean(aiPlanProcessor) }));
 const socketServer = createSocketServer(httpServer, {
   accessTokenVerifier,
   canAccessProject: createPrismaProjectAccessChecker(prisma),
@@ -21,7 +24,9 @@ const { processOutbox } = createNotificationModule(
   authenticate,
   socketServer.notificationRealtime,
 );
-const jobRunner = new JobRunner([createOutboxWorker(processOutbox, logger)]);
+const workers: BackgroundWorker[] = [createOutboxWorker(processOutbox, logger)];
+if (aiPlanProcessor) workers.push(createAiPlanWorker(aiPlanProcessor, logger));
+const jobRunner = new JobRunner(workers);
 
 httpServer.listen(env.PORT, () => {
   jobRunner.start();

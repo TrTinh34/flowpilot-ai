@@ -1,14 +1,14 @@
-export interface AiDraftTask {
+export type AiDraftTask = {
   title: string;
   description: string;
   priority: 'LOW' | 'MEDIUM' | 'HIGH' | 'URGENT';
   estimatedHours: number;
   dueDate: string | null;
-}
+};
 
-export interface AiPlanDraft {
+export type AiPlanDraft = {
   tasks: AiDraftTask[];
-}
+};
 
 export interface AiProvider {
   generatePlan(input: { brief: string }): Promise<AiPlanDraft>;

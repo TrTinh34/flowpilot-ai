@@ -35,6 +35,7 @@ export function createApp(
   options: {
     attachmentStorage?: AttachmentStorage;
     notificationRealtime?: NotificationRealtimePort;
+    aiPlanningEnabled?: boolean;
   } = {},
 ): Express {
   const app = express();
@@ -55,7 +56,11 @@ export function createApp(
 
   app.use(
     '/',
-    createRootRouter(options.attachmentStorage ?? storage, options.notificationRealtime),
+    createRootRouter(
+      options.attachmentStorage ?? storage,
+      options.notificationRealtime,
+      options.aiPlanningEnabled,
+    ),
   );
 
   app.use(notFoundMiddleware);
