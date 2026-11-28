@@ -4,7 +4,7 @@
 
 - Ngày mở — 2026-11-29
 - Trạng thái — IN_PROGRESS
-- Tiến độ — 4/6 task
+- Tiến độ — 5/6 task
 - Nguồn — [US-AI-01](../../07-Backlog-Roadmap.md#us-ai-01--sinh-kế-hoạch-ai-chỉnh-sửa-và-xác-nhận)
 
 ## Sprint Goal
@@ -23,7 +23,7 @@ Schema, AI Provider, worker, API, giao diện và kiểm thử tích hợp AI Pl
 | AI-02 | [AI Provider và kiểm tra structured output](tasks/AI-02.md) | COMPLETED | AI-01 |
 | AI-03 | [AI Plan API và worker](tasks/AI-03.md) | COMPLETED | AI-01, AI-02 |
 | AI-04 | [Confirm kế hoạch idempotent](tasks/AI-04.md) | COMPLETED | AI-03, TASK-02, DASH-01 |
-| AI-05 | [Tích hợp giao diện AI Planner](tasks/AI-05.md) | PENDING | AI-03, AI-04, REDESIGN-13 |
+| AI-05 | [Tích hợp giao diện AI Planner](tasks/AI-05.md) | COMPLETED | AI-03, AI-04, REDESIGN-13 |
 | AI-INT-01 | [Kiểm thử tích hợp và Sprint Review](tasks/AI-INT-01.md) | PENDING | AI-01..05 |
 
 ## Dependencies

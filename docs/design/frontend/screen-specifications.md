@@ -80,10 +80,10 @@
   - Reading width `max-w-[820px]`; một nguồn state dùng chung giữa `NotificationBell` (header) và `NotificationsPage` (`/notifications`).
   - Guard bắt buộc `import.meta.env.DEV && import.meta.env.VITE_USE_MOCK_API === 'true'` (ở production hoặc khi tắt mock flag, hiển thị `EmptyState` rõ ràng thay vì seed fixture).
   - Dùng `Tabs` (`All` / `Unread`), `Badge`, `Button`, `EmptyState`, nhóm `Today` / `Earlier`, loại bỏ hardcoded hex & stub `NotificationInbox.tsx`.
-- **AI Planner (`REDESIGN-13`):**
+- **AI Planner (`REDESIGN-13`, `AI-05`):**
   - Desktop 2 pane (Brief/Steps bên trái `w-80`/`w-96`, Preview/Draft bên phải workspace-width), mobile 1 cột.
   - Step indicator 4 bước (`1. Brief` → `2. Generating` → `3. Review & Edit` → `4. Confirmed`), dùng `--color-accent-ai` / `--ai-text`, `Input`, `Textarea`, `PriorityBadge`, `ConfirmDialog`, `LoadingState`, `ErrorState`.
-  - Guard theo `DEV && VITE_USE_MOCK_API === 'true'` (khi tắt mock hoặc ở production, hiển thị thông báo capability chưa kích hoạt API thay vì giả lập thành công rồi redirect `/my-tasks`).
+  - Chọn project đang hoạt động có quyền quản lý. Tạo và poll kế hoạch từ API, sửa draft, rồi xác nhận tạo task. Lỗi poll dùng lại plan ID và lỗi confirm giữ phần chỉnh sửa. Kết quả có link đến danh sách task của project.
 - **Profile & Settings (`REDESIGN-14`):**
   - Reading width `max-w-[760px]`; `PageHeader`, `Avatar size="lg"`, read-only `Account details` card không lặp dữ liệu 2 lần, liên kết trực tiếp tới `Workspace settings` (`/workspaces`), **không** hứa hẹn tính năng chưa có hay hiển thị edit giả.
 - **Responsive & Accessibility (`REDESIGN-15`) & Visual QA (`REDESIGN-16`):**

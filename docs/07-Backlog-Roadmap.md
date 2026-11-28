@@ -108,7 +108,7 @@
 - Tasks: Prisma Migrate (`audit_logs`); Express dashboard aggregation (`/dashboard`, `/me/tasks`, `/audit`) kiểm tra quyền theo scope; UI biểu đồ Recharts & trang My Tasks/Audit; integration test (Vitest + Supertest) & RTL test, review.
 
 ### US-AI-01 — Sinh kế hoạch AI, chỉnh sửa và xác nhận
-- [Sprint 10](sprints/sprint-10-ai-planning/README.md) đã mở, tiến độ 4/6. [Báo cáo AI-01](reports/07-ai-planning/AI-01-ai-plan-schema.md) · [Báo cáo AI-02](reports/07-ai-planning/AI-02-ai-provider.md) · [Báo cáo AI-03](reports/07-ai-planning/AI-03-ai-plan-api-worker.md) · [Báo cáo AI-04](reports/07-ai-planning/AI-04-confirm-ai-plan.md)
+- [Sprint 10](sprints/sprint-10-ai-planning/README.md) đã mở, tiến độ 5/6. [Báo cáo AI-01](reports/07-ai-planning/AI-01-ai-plan-schema.md) · [Báo cáo AI-02](reports/07-ai-planning/AI-02-ai-provider.md) · [Báo cáo AI-03](reports/07-ai-planning/AI-03-ai-plan-api-worker.md) · [Báo cáo AI-04](reports/07-ai-planning/AI-04-confirm-ai-plan.md) · [Báo cáo AI-05](reports/frontend/AI-05-ai-planner-integration.md)
 - Epic: AI; priority: Must; FR-AI-01 / UC-AI-01.
 - Story: Là Manager, tôi muốn sinh kế hoạch ai, chỉnh sửa và xác nhận để hoàn thành công việc trong phạm vi quyền.
 - Acceptance: JSON sai không tạo task; xác nhận hai lần không nhân đôi; Không tạo task trước xác nhận; xác nhận idempotent.

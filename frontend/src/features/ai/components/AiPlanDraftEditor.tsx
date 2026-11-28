@@ -1,123 +1,161 @@
-import { CheckCircle2, Sparkles, Trash2 } from 'lucide-react';
+import { useId, useState } from 'react';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { useFieldArray, useForm } from 'react-hook-form';
+import { CheckCircle2, Trash2 } from 'lucide-react';
 import { ConfirmDialog } from '@/components/common/ConfirmDialog';
-import { PriorityBadge } from '@/components/common/PriorityBadge';
-import { Badge } from '@/components/ui/badge';
+import { FormErrorBanner } from '@/components/common/FormErrorBanner';
 import { Button } from '@/components/ui/button';
+import { FieldLabel } from '@/components/ui/field-label';
 import { Input } from '@/components/ui/input';
-import type { AiPlan, AiPlanTask } from '@/mocks/fixtures/ai.fixtures';
-
-export interface DraftTaskItem {
-  phaseIdx: number;
-  task: AiPlanTask;
-}
+import { Select } from '@/components/ui/select';
+import { Textarea } from '@/components/ui/textarea';
+import { taskPriorities } from '@/features/task/types/task.types';
+import { aiDraftSchema } from '../schemas/ai.schema';
+import type { AiDraft } from '../types/ai.types';
 
 export function AiPlanDraftEditor({
-  plan,
+  draft,
   projectName,
-  tasks,
   confirming,
-  onUpdateTitle,
-  onRemoveTask,
   onConfirm,
 }: {
-  plan: AiPlan;
+  draft: AiDraft;
   projectName: string;
-  tasks: DraftTaskItem[];
   confirming: boolean;
-  onUpdateTitle: (taskId: string, title: string) => void;
-  onRemoveTask: (taskId: string) => void;
-  onConfirm: () => Promise<void>;
+  onConfirm: (draft: AiDraft) => Promise<void>;
 }) {
-  const phasesWithTasks = plan.phases.map((phase, phaseIdx) => ({
-    ...phase,
-    remaining: tasks.filter((item) => item.phaseIdx === phaseIdx),
-  }));
+  const id = useId();
+  const [confirmation, setConfirmation] = useState<AiDraft>();
+  const {
+    register,
+    control,
+    handleSubmit,
+    formState: { errors },
+  } = useForm({
+    resolver: zodResolver(aiDraftSchema),
+    defaultValues: draft,
+  });
+  const { fields, remove } = useFieldArray({ control, name: 'tasks' });
+  const review = handleSubmit(setConfirmation);
 
   return (
-    <div className="space-y-5">
-      <section className="rounded-[var(--radius-md)] border border-[var(--ai-border)] bg-[var(--ai-bg)] p-4">
-        <div className="mb-1.5 flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-2">
-            <Sparkles className="size-4 text-[var(--ai-text)]" aria-hidden="true" />
-            <h2 className="text-card-title font-semibold text-foreground">{projectName}</h2>
-          </div>
-          <Badge tone="ai">
-            {tasks.length} tasks · {plan.phases.length} phases
-          </Badge>
-        </div>
-        <p className="text-sm text-foreground/90">{plan.summary}</p>
-      </section>
-
-      {phasesWithTasks.map((phase) => (
-        <section
-          key={phase.name}
-          aria-label={phase.name}
-          className="space-y-3 rounded-[var(--radius-md)] border border-border bg-card p-4"
-        >
-          <div className="flex items-center justify-between gap-2">
-            <h3 className="text-card-title font-semibold text-foreground">{phase.name}</h3>
-            <span className="text-xs tabular-nums text-muted-foreground">
-              {phase.remaining.length} tasks
-            </span>
-          </div>
-          {phase.remaining.length === 0 ? (
-            <p className="text-xs text-muted-foreground">All tasks removed from this phase.</p>
-          ) : (
-            <ul className="space-y-2">
-              {phase.remaining.map(({ task }) => (
-                <li
-                  key={task.id}
-                  className="flex flex-col gap-2 rounded-[var(--radius)] border border-border bg-muted/40 p-2.5 sm:flex-row sm:items-center"
-                >
-                  <div className="flex min-w-0 flex-1 items-center gap-2">
-                    <PriorityBadge priority={task.priority} />
-                    <Input
-                      id={`ai-task-${task.id}`}
-                      name={`task-${task.id}`}
-                      aria-label={`Edit task "${task.title}"`}
-                      controlSize="sm"
-                      value={task.title}
-                      disabled={confirming}
-                      onChange={(event) => onUpdateTitle(task.id, event.target.value)}
-                      className="min-w-0 flex-1 bg-card"
-                    />
-                  </div>
-                  <div className="flex items-center justify-between gap-2 sm:justify-end">
-                    <span className="text-xs tabular-nums text-muted-foreground">
-                      ~{task.estimatedDays}d
-                    </span>
-                    <Button
-                      type="button"
-                      variant="ghost"
-                      size="icon-xs"
-                      onClick={() => onRemoveTask(task.id)}
-                      aria-label={`Remove "${task.title}"`}
-                      disabled={confirming}
-                    >
-                      <Trash2 aria-hidden="true" />
-                    </Button>
-                  </div>
-                </li>
-              ))}
-            </ul>
-          )}
-        </section>
-      ))}
-
-      <div className="flex flex-wrap items-center justify-end gap-3 pt-1">
-        <ConfirmDialog
-          title="Confirm demo plan"
-          description={`Confirm ${tasks.length} draft tasks for "${projectName}"? In Demo mode, no real tasks are created in your workspace.`}
-          confirmLabel={`Confirm Plan (${tasks.length} tasks)`}
-          onConfirm={onConfirm}
-          trigger={
-            <Button type="button" disabled={tasks.length === 0 || confirming}>
-              <CheckCircle2 aria-hidden="true" />
-              Confirm Plan ({tasks.length} tasks)
-            </Button>
-          }
-        />
+    <form noValidate onSubmit={review} className="space-y-4" aria-busy={confirming}>
+      <div>
+        <h2 className="text-section-title">Review & edit</h2>
+        <p className="text-secondary">
+          Edit the draft tasks before creating them in {projectName}.
+        </p>
       </div>
-    </div>
+
+      <FormErrorBanner message={errors.tasks?.root?.message ?? errors.tasks?.message} />
+      {fields.map((field, index) => {
+        const prefix = `${id}-${field.id}`;
+        const error = errors.tasks?.[index];
+        return (
+          <fieldset
+            key={field.id}
+            disabled={confirming}
+            className="min-w-0 space-y-3 rounded-[var(--radius-md)] border border-border bg-card p-4"
+          >
+            <legend className="px-1 text-sm font-semibold">Task {index + 1}</legend>
+            <FieldLabel label="Title" htmlFor={`${prefix}-title`}>
+              <Input
+                id={`${prefix}-title`}
+                required
+                aria-invalid={Boolean(error?.title)}
+                aria-describedby={error?.title ? `${prefix}-title-error` : undefined}
+                {...register(`tasks.${index}.title`)}
+              />
+              {error?.title && (
+                <p id={`${prefix}-title-error`} className="text-xs text-[var(--color-error-text)]">
+                  {error.title.message}
+                </p>
+              )}
+            </FieldLabel>
+            <FieldLabel label="Description" htmlFor={`${prefix}-description`}>
+              <Textarea
+                id={`${prefix}-description`}
+                rows={2}
+                {...register(`tasks.${index}.description`)}
+              />
+            </FieldLabel>
+            <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+              <FieldLabel label="Priority" htmlFor={`${prefix}-priority`}>
+                <Select id={`${prefix}-priority`} {...register(`tasks.${index}.priority`)}>
+                  {taskPriorities.map((priority) => (
+                    <option key={priority} value={priority}>
+                      {priority[0] + priority.slice(1).toLowerCase()}
+                    </option>
+                  ))}
+                </Select>
+              </FieldLabel>
+              <FieldLabel label="Estimated hours" htmlFor={`${prefix}-hours`}>
+                <Input
+                  id={`${prefix}-hours`}
+                  type="number"
+                  min={0}
+                  step="any"
+                  required
+                  aria-invalid={Boolean(error?.estimatedHours)}
+                  aria-describedby={error?.estimatedHours ? `${prefix}-hours-error` : undefined}
+                  {...register(`tasks.${index}.estimatedHours`, { valueAsNumber: true })}
+                />
+                {error?.estimatedHours && (
+                  <p
+                    id={`${prefix}-hours-error`}
+                    className="text-xs text-[var(--color-error-text)]"
+                  >
+                    {error.estimatedHours.message}
+                  </p>
+                )}
+              </FieldLabel>
+              <FieldLabel label="Due date" htmlFor={`${prefix}-date`}>
+                <Input
+                  id={`${prefix}-date`}
+                  type="date"
+                  aria-invalid={Boolean(error?.dueDate)}
+                  aria-describedby={error?.dueDate ? `${prefix}-date-error` : undefined}
+                  {...register(`tasks.${index}.dueDate`, { setValueAs: (value) => value || null })}
+                />
+                {error?.dueDate && (
+                  <p id={`${prefix}-date-error`} className="text-xs text-[var(--color-error-text)]">
+                    {error.dueDate.message}
+                  </p>
+                )}
+              </FieldLabel>
+            </div>
+            <Button
+              type="button"
+              variant="ghost"
+              size="sm"
+              disabled={fields.length === 1}
+              onClick={() => remove(index)}
+              aria-label={`Remove task ${index + 1}`}
+            >
+              <Trash2 aria-hidden="true" /> Remove
+            </Button>
+          </fieldset>
+        );
+      })}
+
+      <ConfirmDialog
+        title="Create project tasks"
+        description={`Create ${fields.length} tasks in “${projectName}”?`}
+        confirmLabel="Create tasks"
+        open={Boolean(confirmation)}
+        onOpenChange={(open) => {
+          if (open) void review();
+          else setConfirmation(undefined);
+        }}
+        onConfirm={async () => {
+          if (confirmation) await onConfirm(confirmation);
+        }}
+        trigger={
+          <Button type="button" disabled={confirming}>
+            <CheckCircle2 aria-hidden="true" /> Confirm Plan
+          </Button>
+        }
+      />
+    </form>
   );
 }
