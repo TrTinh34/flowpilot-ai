@@ -178,7 +178,7 @@ it('loads live metrics by project, pages the audit timeline and resets audit pag
           },
         ],
         page: params.page,
-        size: 20,
+        size: 5,
         hasNext: params.page === 0,
       },
     ];
@@ -197,7 +197,7 @@ it('loads live metrics by project, pages the audit timeline and resets audit pag
   expect(calls).toHaveBeenCalledWith(
     expect.objectContaining({
       url: '/projects/proj-2/audit',
-      params: { page: 0, size: 20 },
+      params: { page: 0, size: 5 },
     }),
   );
 });

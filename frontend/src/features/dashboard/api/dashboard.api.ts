@@ -13,7 +13,7 @@ export async function getDashboardMetrics(projectId: string, signal?: AbortSigna
 
 export async function listProjectAudit(projectId: string, page: number, signal?: AbortSignal) {
   const { data } = await apiClient.get<AuditPage>(`/projects/${projectId}/audit`, {
-    params: { page, size: 20 },
+    params: { page, size: 5 },
     signal,
   });
   return data;
