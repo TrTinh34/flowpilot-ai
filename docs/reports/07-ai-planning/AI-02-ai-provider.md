@@ -7,33 +7,34 @@
 
 ## 2. Tóm tắt triển khai
 
-Định nghĩa `AiProvider` trong application layer. Adapter đầu tiên dùng OpenAI Responses API và Structured Outputs. Fake provider trả dữ liệu cố định phục vụ kiểm thử.
+Định nghĩa `AiProvider` trong application layer. Hỗ trợ `OpenAiProvider` (Responses API + Structured Outputs), `GeminiProvider` (REST `generateContent` + JSON `responseSchema`) và `FakeAiProvider` trả dữ liệu cố định phục vụ kiểm thử.
 
 ## 3. File thay đổi
 
 | File | Action | Description |
 |---|---|---|
 | `backend/src/modules/ai/application/` | Thêm | Port, prompt và Zod validator. |
-| `backend/src/modules/ai/infrastructure/` | Thêm | OpenAI adapter, fake provider và factory. Thay các placeholder integration cũ. |
-| `backend/.env.example`, `backend/package.json`, `backend/package-lock.json` | Cập nhật | Cấu hình provider và OpenAI SDK 6.49.0. |
-| `backend/tests/unit/ai-output.validator.test.ts`, `backend/tests/architecture/clean-architecture.test.ts`, `backend/vitest.config.ts` | Cập nhật | Kiểm thử output, SDK và dependency rules. |
+| `backend/src/modules/ai/infrastructure/` | Thêm / Cập nhật | OpenAI adapter, Gemini adapter (`gemini.provider.ts`), fake provider và factory. Thay các placeholder integration cũ. |
+| `backend/.env.example`, `backend/package.json`, `backend/package-lock.json` | Cập nhật | Cấu hình `AI_PROVIDER` (`openai`, `gemini`, `fake`) và OpenAI SDK 6.49.0. |
+| `backend/tests/unit/ai-output.validator.test.ts`, `backend/tests/architecture/clean-architecture.test.ts`, `backend/vitest.config.ts` | Cập nhật | Kiểm thử output, OpenAI/Gemini HTTP giả lập và dependency rules. |
 
 ## 4. Quyết định kỹ thuật
 
-- Chọn OpenAI làm adapter đầu tiên. Cấu hình `AI_PROVIDER=openai`, `AI_API_KEY`, `AI_MODEL` và tùy chọn `AI_TIMEOUT_MS` mặc định 30 giây. Fake cần chọn rõ `AI_PROVIDER=fake`.
+- Hỗ trợ `AI_PROVIDER=openai` hoặc `AI_PROVIDER=gemini` (cần `AI_API_KEY`, `AI_MODEL` và tùy chọn `AI_TIMEOUT_MS` mặc định 30 giây). Fake cần chọn rõ `AI_PROVIDER=fake`.
+- `GeminiProvider` gọi endpoint `v1beta/models/{model}:generateContent` với header `x-goog-api-key`, `responseMimeType: "application/json"`, `responseSchema` khớp schema task, lọc bỏ phần `thought` trước khi parse và dùng `AbortSignal.timeout`.
 - Structured Outputs yêu cầu JSON theo schema. Backend kiểm tra lại 1–30 task, title có nội dung, priority, số giờ không âm và ngày hợp lệ. Schema bám payload confirm hiện có.
-- Timeout và các lỗi đầu ra được phân loại để worker xử lý. SDK dùng `maxRetries: 0`. Request đặt `store: false` và chỉ gửi brief của người dùng.
+- Timeout và các lỗi đầu ra được phân loại để worker xử lý. OpenAI SDK dùng `maxRetries: 0` (`store: false`), Gemini `fetch` không retry. Chỉ gửi brief của người dùng.
 - Tham chiếu [OpenAI Structured Outputs](https://developers.openai.com/api/docs/guides/structured-outputs).
 
 ## 5. Kết quả kiểm chứng
 
 | Check | Command or Evidence | Status |
 |---|---|---|
-| Kiểm thử AI-02 | `vitest run tests/unit/ai-output.validator.test.ts` · 13/13 | PASSED |
-| Kiểm tra backend | `typecheck`, `lint`, `build` | PASSED |
+| Kiểm thử AI-02 | `vitest run tests/unit/ai-output.validator.test.ts` · 15/15 (gồm OpenAI & Gemini HTTP giả lập) | PASSED |
+| Kiểm tra backend | `typecheck`, `lint`, `format`, `build` | PASSED |
 | Architecture Fitness | `test:architecture` · 5/5 | PASSED |
-| Backend regression | `npm test -- --no-file-parallelism` với `REQUIRE_TEST_DATABASE=1` · 148/148 | PASSED |
-| OpenAI API thật và GitHub Actions | Cấu hình model và API key chưa có trong môi trường. HTTP kiểm thử được giả lập. | NOT VERIFIED |
+| Backend regression | `npm test -- --no-file-parallelism` với `REQUIRE_TEST_DATABASE=1` · 158/158 | PASSED |
+| OpenAI / Gemini API thật và GitHub Actions | Cấu hình model và API key chưa có trong môi trường. HTTP kiểm thử được giả lập. | NOT VERIFIED |
 
 ## 6. Acceptance Criteria
 

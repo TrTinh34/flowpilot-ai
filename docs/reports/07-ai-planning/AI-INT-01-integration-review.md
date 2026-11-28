@@ -10,7 +10,7 @@
 
 ## 2. Tóm tắt triển khai
 
-Hoàn tất kiểm thử tích hợp cuối Sprint 10 trên nền bản `834f78d` và bổ sung test case JSON hỏng (`AI_INVALID_OUTPUT`) trong `backend/tests/integration/ai-planning.integration.test.ts`. Backend đạt 156/156 test trên PostgreSQL test (Architecture Fitness 5/5), frontend đạt 107/107 test và build production sạch chuỗi fixture mock. Chrome xác minh đầy đủ luồng Manager tạo draft, chỉnh sửa bằng bàn phím, xác nhận tạo task, kiểm tra dữ liệu PostgreSQL, replay idempotent tại `1440 px` và `360 px`, đồng thời xác minh Member bị từ chối quyền tạo kế hoạch.
+Hoàn tất kiểm thử tích hợp cuối Sprint 10 trên nền bản `834f78d`, bổ sung test case JSON hỏng (`AI_INVALID_OUTPUT`) và bổ sung adapter `GeminiProvider` (`AI_PROVIDER=gemini`). Backend đạt 158/158 test trên PostgreSQL test (Architecture Fitness 5/5), frontend đạt 107/107 test và build production sạch chuỗi fixture mock. Chrome xác minh đầy đủ luồng Manager tạo draft, chỉnh sửa bằng bàn phím, xác nhận tạo task, kiểm tra dữ liệu PostgreSQL, replay idempotent tại `1440 px` và `360 px`, đồng thời xác minh Member bị từ chối quyền tạo kế hoạch.
 
 ## 3. File thay đổi
 
@@ -36,13 +36,13 @@ Hoàn tất kiểm thử tích hợp cuối Sprint 10 trên nền bản `834f78d
 | Prisma & Test DB | `npm --prefix backend run prisma:generate` · `npm --prefix backend run test:db:migrate` (10 migrations, schema up to date) | PASSED |
 | Backend static checks | `npm --prefix backend run typecheck`, `lint`, `format`, `build` | PASSED |
 | Architecture Fitness | `npm --prefix backend run test:architecture` · 5/5 | PASSED |
-| Backend regression | `REQUIRE_TEST_DATABASE=1` + `npm --prefix backend test -- --no-file-parallelism` · 38 file, 156/156 test | PASSED |
+| Backend regression | `REQUIRE_TEST_DATABASE=1` + `npm --prefix backend test -- --no-file-parallelism` · 38 file, 158/158 test | PASSED |
 | Frontend static & build | `npm --prefix frontend run typecheck`, `lint`, `format`, `build` (main chunk `473.00 kB`, `AiPlannerPage` `11.47 kB`) | PASSED |
 | Frontend regression | `npm --prefix frontend test -- --maxWorkers=3` · 17 file, 107/107 test (AI Planner 4/4) | PASSED |
 | Production bundle | Quét `frontend/dist/assets/*.js` cho chuỗi nhận diện fixture mock — 0 kết quả | PASSED |
 | OpenAPI | `postman spec lint docs/06-API-Specification.yaml --issueType=syntax` và đối chiếu 3 endpoint AI với Express + `ai.api.ts` | PASSED |
 | Chrome E2E (`1440 px` & `360 px`) | Manager: brief -> `READY` (0 task trước confirm) -> sửa title & `estimatedHours` bằng bàn phím -> dialog xác nhận -> HTTP `200` tạo 1 task đúng dữ liệu PostgreSQL -> replay confirm idempotent -> link `/projects/:projectId/tasks`, `scrollWidth === viewport`, 0 lỗi console ngoài dự kiến. Member: hiển thị trạng thái không có quyền, không có nút `Generate Plan`. | PASSED |
-| OpenAI API thật | Chưa cấu hình API key/model thật trong môi trường local (HTTP SDK test giả lập trong `AI-02`, smoke dùng `AI_PROVIDER=fake`) | NOT VERIFIED |
+| OpenAI / Gemini API thật | Chưa cấu hình API key/model thật trong môi trường local (HTTP test giả lập cho cả OpenAI và Gemini trong `AI-02`, smoke dùng `AI_PROVIDER=fake`) | NOT VERIFIED |
 | GitHub Actions | Kiểm chứng toàn bộ checks ở local | NOT VERIFIED |
 
 Ảnh chứng cứ Chrome (dữ liệu QA tổng hợp): [Confirmed 1440 px](evidence/AI-INT-01-confirmed-1440.png) · [Confirmed 360 px](evidence/AI-INT-01-confirmed-360.png).

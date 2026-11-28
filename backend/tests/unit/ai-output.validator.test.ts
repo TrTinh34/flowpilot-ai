@@ -1,6 +1,7 @@
 import OpenAI from 'openai';
 import { expect, it, vi } from 'vitest';
 import { createAiProvider } from '../../src/modules/ai/infrastructure/ai-provider.factory.js';
+import { GeminiProvider } from '../../src/modules/ai/infrastructure/gemini.provider.js';
 import { OpenAiProvider } from '../../src/modules/ai/infrastructure/openai.provider.js';
 import { parseAiPlanOutput } from '../../src/modules/ai/application/ai-plan-output.validator.js';
 
@@ -57,11 +58,14 @@ it.each([
   expect(() => parseAiPlanOutput(input)).toThrow('AI_INVALID_OUTPUT');
 });
 
-it('supports an explicit deterministic fake and validates OpenAI settings', async () => {
+it('supports an explicit deterministic fake and validates OpenAI and Gemini settings', async () => {
   const fake = createAiProvider({ AI_PROVIDER: 'fake' });
   expect(await fake.generatePlan({ brief: 'A' })).toEqual(await fake.generatePlan({ brief: 'B' }));
   expect(() => createAiProvider({})).toThrow('AI_PROVIDER');
   expect(() => createAiProvider({ AI_PROVIDER: 'openai' })).toThrow('AI_API_KEY and AI_MODEL');
+  expect(() => createAiProvider({ AI_PROVIDER: 'gemini' })).toThrow(
+    'Gemini requires AI_API_KEY and AI_MODEL.',
+  );
   expect(() =>
     createAiProvider({
       AI_PROVIDER: 'openai',
@@ -70,6 +74,13 @@ it('supports an explicit deterministic fake and validates OpenAI settings', asyn
       AI_TIMEOUT_MS: '-1',
     }),
   ).toThrow('AI_TIMEOUT_MS');
+  expect(
+    createAiProvider({
+      AI_PROVIDER: 'gemini',
+      AI_API_KEY: 'test-only',
+      AI_MODEL: 'gemini-2.5-flash',
+    }),
+  ).toBeInstanceOf(GeminiProvider);
 });
 
 it('uses the Responses API with a strict schema and locally validates the result', async () => {
@@ -123,4 +134,76 @@ it('maps an SDK request timeout and avoids retrying it in the adapter', async ()
     code: 'AI_TIMEOUT',
   });
   expect(fetch).toHaveBeenCalledOnce();
+});
+
+function geminiProvider(fetch: typeof globalThis.fetch, timeoutMs = 1000) {
+  return new GeminiProvider({
+    apiKey: 'test-only',
+    model: 'models/gemini-2.5-flash',
+    timeoutMs,
+    fetch,
+    baseUrl: 'https://gemini.example.test/v1beta',
+  });
+}
+
+function geminiResponse(parts: Array<{ text?: string; thought?: boolean }>, finishReason = 'STOP') {
+  return Response.json({
+    candidates: [{ content: { parts }, finishReason }],
+  });
+}
+
+it('calls Gemini generateContent with structured schema and ignores thought parts', async () => {
+  const fetch = vi.fn<typeof globalThis.fetch>(async () =>
+    geminiResponse([
+      { thought: true, text: 'Internal reasoning' },
+      { text: JSON.stringify({ tasks: [task] }) },
+    ]),
+  );
+  await expect(geminiProvider(fetch).generatePlan({ brief: 'Ship release' })).resolves.toEqual({
+    tasks: [task],
+  });
+
+  const [url, init] = fetch.mock.calls[0];
+  expect(String(url)).toBe(
+    'https://gemini.example.test/v1beta/models/gemini-2.5-flash:generateContent',
+  );
+  expect(init?.headers).toMatchObject({
+    'Content-Type': 'application/json',
+    'x-goog-api-key': 'test-only',
+  });
+  expect(JSON.parse(String(init?.body))).toMatchObject({
+    contents: [{ role: 'user', parts: [{ text: 'Ship release' }] }],
+    generationConfig: {
+      responseMimeType: 'application/json',
+      responseSchema: { type: 'OBJECT', required: ['tasks'] },
+    },
+  });
+});
+
+it('rejects incomplete or invalid Gemini output and maps provider/timeout failures', async () => {
+  const brief = { brief: 'Ship release' };
+  await expect(
+    geminiProvider(async () =>
+      geminiResponse([{ text: '{"tasks":[]}' }], 'MAX_TOKENS'),
+    ).generatePlan(brief),
+  ).rejects.toMatchObject({ code: 'AI_INVALID_OUTPUT' });
+  await expect(
+    geminiProvider(async () => geminiResponse([{ text: '{"tasks":[]}' }])).generatePlan(brief),
+  ).rejects.toMatchObject({ code: 'AI_INVALID_OUTPUT' });
+  await expect(
+    geminiProvider(async () =>
+      Response.json({ error: { message: 'unavailable' } }, { status: 503 }),
+    ).generatePlan(brief),
+  ).rejects.toMatchObject({ code: 'AI_PROVIDER_FAILED' });
+
+  const timeoutFetch = vi.fn<typeof globalThis.fetch>(
+    (_url, init) =>
+      new Promise((_, reject) => {
+        init?.signal?.addEventListener('abort', () => reject(init.signal?.reason), { once: true });
+      }),
+  );
+  await expect(geminiProvider(timeoutFetch, 20).generatePlan(brief)).rejects.toMatchObject({
+    code: 'AI_TIMEOUT',
+  });
+  expect(timeoutFetch).toHaveBeenCalledOnce();
 });

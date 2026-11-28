@@ -44,7 +44,7 @@ SDK adapter cần cấu hình provider khi kiểm thử dịch vụ thật. Regr
 
 ## Sprint Review
 
-Backend đạt 156/156 test trên PostgreSQL (Architecture Fitness 5/5), frontend đạt 107/107 test và build production sạch chuỗi fixture mock. Chrome trên backend thật xác minh luồng Manager sinh draft, sửa bàn phím, confirm, lưu PostgreSQL và replay idempotent ở `1440 px` và `360 px`, cùng trạng thái từ chối quyền cho Member. OpenAI API thật và GitHub Actions chưa kiểm chứng tại local (`NOT VERIFIED`). Sprint đạt 6/6 task và chờ Developer Review. [Báo cáo kiểm thử và ảnh chứng cứ](../../reports/07-ai-planning/AI-INT-01-integration-review.md)
+Backend đạt 158/158 test trên PostgreSQL (Architecture Fitness 5/5), frontend đạt 107/107 test và build production sạch chuỗi fixture mock. Đã bổ sung adapter `AI_PROVIDER=gemini` kèm unit test HTTP giả lập. Chrome trên backend thật xác minh luồng Manager sinh draft, sửa bàn phím, confirm, lưu PostgreSQL và replay idempotent ở `1440 px` và `360 px`, cùng trạng thái từ chối quyền cho Member. OpenAI/Gemini API thật và GitHub Actions chưa kiểm chứng tại local (`NOT VERIFIED`). Sprint đạt 6/6 task và chờ Developer Review. [Báo cáo kiểm thử và ảnh chứng cứ](../../reports/07-ai-planning/AI-INT-01-integration-review.md)
 
 ## Sprint Retrospective
 
