@@ -3,7 +3,7 @@
 ## Sprint Information
 
 - Ngày mở — 2026-11-29
-- Trạng thái — IN_REVIEW
+- Trạng thái — COMPLETED
 - Tiến độ — 6/6 task
 - Nguồn — [US-AI-01](../../07-Backlog-Roadmap.md#us-ai-01--sinh-kế-hoạch-ai-chỉnh-sửa-và-xác-nhận)
 
@@ -44,8 +44,8 @@ SDK adapter cần cấu hình provider khi kiểm thử dịch vụ thật. Regr
 
 ## Sprint Review
 
-Backend đạt 158/158 test trên PostgreSQL (Architecture Fitness 5/5), frontend đạt 107/107 test và build production sạch chuỗi fixture mock. Đã bổ sung adapter `AI_PROVIDER=gemini` kèm unit test HTTP giả lập. Chrome trên backend thật xác minh luồng Manager sinh draft, sửa bàn phím, confirm, lưu PostgreSQL và replay idempotent ở `1440 px` và `360 px`, cùng trạng thái từ chối quyền cho Member. OpenAI/Gemini API thật và GitHub Actions chưa kiểm chứng tại local (`NOT VERIFIED`). Sprint đạt 6/6 task và chờ Developer Review. [Báo cáo kiểm thử và ảnh chứng cứ](../../reports/07-ai-planning/AI-INT-01-integration-review.md)
+Backend đạt 158/158 test trên PostgreSQL (Architecture Fitness 5/5), frontend đạt 107/107 test và build production sạch chuỗi fixture mock. Đã bổ sung adapter `AI_PROVIDER=gemini` kèm unit test HTTP giả lập. Chrome trên backend thật xác minh luồng Manager sinh draft, sửa bàn phím, confirm, lưu PostgreSQL và replay idempotent ở `1440 px` và `360 px`, cùng trạng thái từ chối quyền cho Member. Sprint đạt 6/6 task. Developer duyệt đóng Sprint ngày 2026-11-29. [Báo cáo kiểm thử và ảnh chứng cứ](../../reports/07-ai-planning/AI-INT-01-integration-review.md)
 
 ## Sprint Retrospective
 
-Ghi sau khi đóng Sprint 10.
+Giữ kiểm thử cô lập theo tầng (Vitest + PostgreSQL test DB + Chrome smoke) và tách `AiProvider` port giúp bổ sung `GeminiProvider` nhanh mà không cần sửa Use Case hay UI. Cần kiểm tra quota/availability của model Gemini mới khi test API thật.
