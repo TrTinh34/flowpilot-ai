@@ -69,6 +69,7 @@ Thư mục này lưu kết quả triển khai, quyết định kỹ thuật và 
 | DASH-03 | Tích hợp Dashboard Metrics và Audit Timeline UI | COMPLETED | [Báo cáo](06-notifications-dashboard/DASH-03-dashboard-audit-frontend.md) |
 | NOTI-DASH-INT-01 | Kiểm thử tích hợp, Architecture Fitness và Sprint Review | COMPLETED | [Báo cáo](06-notifications-dashboard/NOTI-DASH-INT-01-integration-review.md) |
 | AI-01 | Schema và migration AI Plan | COMPLETED | [Báo cáo](07-ai-planning/AI-01-ai-plan-schema.md) |
+| AI-02 | AI Provider và kiểm tra structured output | COMPLETED | [Báo cáo](07-ai-planning/AI-02-ai-provider.md) |
 
 `AUTH-01` là Task ID của hạng mục database thuộc story `US-AUTH-01`.
 
@@ -90,4 +91,4 @@ Xem [biên bản mở Sprint 02](02-workspace-project/sprint-02-kickoff.md) cho 
 | Sprint 7 — Frontend Redesign Core flows | COMPLETED (Timebox B đạt 6/6 task, đã nghiệm thu): [REDESIGN-05 — Auth](frontend-redesign/REDESIGN-05-authentication.md) · [REDESIGN-06 — Dashboard](frontend-redesign/REDESIGN-06-dashboard.md) · [REDESIGN-07 — Workspace](frontend-redesign/REDESIGN-07-workspace.md) · [REDESIGN-08](frontend-redesign/REDESIGN-08-projects.md) · [REDESIGN-09](frontend-redesign/REDESIGN-09-task-management.md) · [REDESIGN-10](frontend-redesign/REDESIGN-10-kanban.md) |
 | Sprint 8 — Frontend Redesign Collaboration & Quality | COMPLETED (Timebox C 6/6 & Timebox R 8/8, đã nghiệm thu): [REDESIGN-11](frontend-redesign/REDESIGN-11-collaboration.md) · [REDESIGN-12](frontend-redesign/REDESIGN-12-notifications.md) · [REDESIGN-13](frontend-redesign/REDESIGN-13-ai-planner.md) · [REDESIGN-14](frontend-redesign/REDESIGN-14-settings.md) · [REDESIGN-15](frontend-redesign/REDESIGN-15-responsive-accessibility.md) · [REDESIGN-16](frontend-redesign/REDESIGN-16-visual-qa.md) · [Re-audit](frontend-redesign/frontend-reaudit-report.md) · [Refinement Planning](frontend-redesign/refinement-planning-report.md) · [REFINE-03..06](frontend-redesign/REFINE-03-to-06-implementation.md) · [REFINE-07](frontend-redesign/REFINE-07-regression-visual-qa.md) |
 | Sprint 9 — Notifications, Dashboard & Audit Log | `COMPLETED`, 7/7 task. Developer duyệt ngày 2026-11-29. [Sprint 09 Backlog](../sprints/sprint-09-notifications-dashboard-audit/README.md) · [Báo cáo kiểm thử tích hợp](06-notifications-dashboard/NOTI-DASH-INT-01-integration-review.md) |
-| Sprint 10 — AI Planning | `IN_PROGRESS`, 1/6 task. [Sprint Backlog](../sprints/sprint-10-ai-planning/README.md) · [AI-01](07-ai-planning/AI-01-ai-plan-schema.md) |
+| Sprint 10 — AI Planning | `IN_PROGRESS`, 2/6 task. [Sprint Backlog](../sprints/sprint-10-ai-planning/README.md) · [AI-01](07-ai-planning/AI-01-ai-plan-schema.md) · [AI-02](07-ai-planning/AI-02-ai-provider.md) |
