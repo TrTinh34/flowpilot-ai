@@ -3,7 +3,7 @@
 ## Sprint Information
 
 - Ngày mở — 2026-11-28
-- Trạng thái — IN_REVIEW
+- Trạng thái — COMPLETED
 - Tiến độ — 7/7 task
 - Nguồn — [US-NOTI-01](../../07-Backlog-Roadmap.md#us-noti-01--thông-báo-trong-app-và-real-time) và [US-DASH-01](../../07-Backlog-Roadmap.md#us-dash-01--dashboard-tiến-độ-my-tasks-audit-log) (tương ứng Sprint 4 trong bảng Roadmap gốc)
 
@@ -52,8 +52,8 @@ Theo [Product Backlog](../../07-Backlog-Roadmap.md#definition-of-done): migratio
 
 ## Sprint Review
 
-Backend đạt 134/134 test trên PostgreSQL, frontend đạt 103/103 test và Architecture Fitness đạt 5/5. Chrome xác nhận thông báo real-time, reconnect, Dashboard metrics và quyền Audit Log. Lighthouse Accessibility trên Dashboard đạt 100/100. Migration đã bổ sung `TASK_UPDATED` và kiểm thử PostgreSQL xác nhận loại mới. Đã kiểm chứng trên bản cuối `910dc4d`. Sprint đạt 7/7 task và chờ Developer Review. [Báo cáo kiểm thử và ảnh chứng cứ](../../reports/06-notifications-dashboard/NOTI-DASH-INT-01-integration-review.md)
+Backend đạt 134/134 test trên PostgreSQL, frontend đạt 103/103 test và Architecture Fitness đạt 5/5. Chrome xác nhận thông báo real-time, reconnect, Dashboard metrics và quyền Audit Log. Lighthouse Accessibility trên Dashboard đạt 100/100. Migration đã bổ sung `TASK_UPDATED` và kiểm thử PostgreSQL xác nhận loại mới. Đã kiểm chứng trên bản cuối `910dc4d`. Sprint đạt 7/7 task. Developer duyệt đóng Sprint ngày 2026-11-29. [Báo cáo kiểm thử và ảnh chứng cứ](../../reports/06-notifications-dashboard/NOTI-DASH-INT-01-integration-review.md)
 
 ## Sprint Retrospective
 
-Ghi sau khi đóng Sprint 09.
+Giữ regression PostgreSQL và smoke trên bản cuối. Chênh lệch TASK_UPDATED đã được xử lý và kiểm chứng trước khi đóng Sprint.

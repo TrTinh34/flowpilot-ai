@@ -68,4 +68,4 @@ Migration `20261128000200_notification_task_updated` bổ sung enum. Bản ghi Q
 
 ## 9. Task tiếp theo
 
-Developer Review trước khi đóng Sprint 09.
+Developer duyệt đóng Sprint 09 ngày 2026-11-29. Sprint 10 tiếp tục với US-AI-01.
