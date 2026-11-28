@@ -125,11 +125,6 @@ function ProjectBoard({ projectId }: { projectId: string }) {
           This project is archived and read-only.
         </p>
       )}
-      {move.isPending && (
-        <p role="status" className="text-xs font-medium text-muted-foreground">
-          Updating board…
-        </p>
-      )}
       <FormErrorBanner
         message={
           move.isError
