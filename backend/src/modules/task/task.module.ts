@@ -24,7 +24,10 @@ export interface TaskModuleDependencies {
 
 export function createTaskAccessRepository(
   client: Prisma.TransactionClient,
-): Pick<PrismaTaskRepository, 'findTaskAccess' | 'findProjectAccess' | 'lockProject'> {
+): Pick<
+  PrismaTaskRepository,
+  'findTaskAccess' | 'findProjectAccess' | 'lockProject' | 'getNextTodoPosition' | 'create'
+> {
   return new PrismaTaskRepository(client);
 }
 

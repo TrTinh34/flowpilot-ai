@@ -23,9 +23,18 @@ export function parseAiPlanOutput(json: string): AiPlanDraft {
   } catch {
     throw new AiProviderError('AI_INVALID_OUTPUT');
   }
+  const draft = validateAiPlanDraft(value);
+  if (!draft) throw new AiProviderError('AI_INVALID_OUTPUT');
+  return draft;
+}
+
+export function validateAiPlanDraft(value: unknown): AiPlanDraft | null {
   const result = aiPlanOutputSchema.safeParse(value);
-  if (!result.success || result.data.tasks.some(({ title }) => !title.trim())) {
-    throw new AiProviderError('AI_INVALID_OUTPUT');
+  if (
+    !result.success ||
+    result.data.tasks.some(({ title, estimatedHours }) => !title.trim() || estimatedHours >= 1e35)
+  ) {
+    return null;
   }
   return {
     tasks: result.data.tasks.map((task) => ({

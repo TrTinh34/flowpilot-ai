@@ -52,6 +52,8 @@ type OutboxEventHandler = (
 ) => Promise<{ created: CreateNotificationInput[] } | 'invalid_payload'>;
 
 const eventHandlers: Record<string, OutboxEventHandler> = {
+  // Plan confirmation records the event without targeting any notification recipients.
+  AI_PLAN_CONFIRMED: async () => ({ created: [] }),
   COMMENT_MENTIONED: async (tx, event, newId) => {
     const payload = parseMentionPayload(event.payload);
     if (!payload) return 'invalid_payload';

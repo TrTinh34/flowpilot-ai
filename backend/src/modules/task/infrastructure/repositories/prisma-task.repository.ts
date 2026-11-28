@@ -221,6 +221,7 @@ export class PrismaTaskRepository implements TaskRepository {
         description: data.description,
         priority: data.priority,
         dueDate: data.dueDate,
+        estimatedHours: data.estimatedHours,
         position: data.position,
       },
       select: taskSelect,

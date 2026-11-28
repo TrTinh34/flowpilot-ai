@@ -14,6 +14,7 @@ export interface CreateTaskRecordData {
   description: string;
   priority: TaskPriority;
   dueDate: Date | null;
+  estimatedHours?: number;
   position: number;
 }
 

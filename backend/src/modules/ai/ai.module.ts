@@ -3,8 +3,10 @@ import type { PrismaClient } from '../../generated/prisma/client.js';
 import { createTaskAccessRepository } from '../task/index.js';
 import { GenerateAiPlan, ReadAiPlan } from './application/ai-plan.use-cases.js';
 import type { AiProvider } from './application/ports/ai-provider.port.js';
+import { ConfirmAiPlan } from './application/confirm-ai-plan.js';
 import { ProcessAiPlan } from './application/process-ai-plan.js';
 import { createAiProvider, getAiProviderTimeoutMs } from './infrastructure/ai-provider.factory.js';
+import { PrismaAiConfirmUnitOfWork } from './infrastructure/prisma-ai-confirm.unit-of-work.js';
 import { createAiPlan, PrismaAiPlans } from './infrastructure/prisma-ai-plans.repository.js';
 import { createAiPlanRouter } from './presentation/ai-plan.routes.js';
 
@@ -28,6 +30,7 @@ export function createAiPlanModule(
   return createAiPlanRouter(
     generate,
     new ReadAiPlan(plans, createTaskAccessRepository(db)),
+    new ConfirmAiPlan(new PrismaAiConfirmUnitOfWork(db)),
     authenticate,
     enabled,
   );

@@ -13,7 +13,7 @@
 | Sprint 07 | Frontend Redesign · Core flows | Redesign Auth, Dashboard, Workspace, Projects, Task Lists và Kanban | COMPLETED | Timebox B · 6/6 task hoàn thành, đã nghiệm thu đóng Sprint | Sprint 06 | [Sprint 07](sprint-07-frontend-core-flows/README.md) |
 | Sprint 08 | Frontend Redesign · Collaboration & Quality | Collaboration, Notifications, AI, Settings, responsive accessibility và Visual QA (kèm Timebox R · Refinement) | COMPLETED | Timebox C · 6/6 task (`REDESIGN-11..16`) · Timebox R · 8/8 task (`REFINE-01..07`) hoàn thành, đã nghiệm thu đóng Sprint | Sprint 07 | [Sprint 08](sprint-08-frontend-collaboration-quality/README.md) |
 | Sprint 09 | Notifications, Dashboard & Audit Log | Thông báo real-time (Socket.IO + Outbox), Dashboard aggregation & Audit Log (`US-NOTI-01`, `US-DASH-01`) | COMPLETED | 7/7 task. Developer duyệt đóng ngày 2026-11-29. | Sprint 08 | [Sprint 09](sprint-09-notifications-dashboard-audit/README.md) |
-| Sprint 10 | AI Planning | Sinh draft AI, chỉnh sửa và xác nhận tạo task đúng quyền | IN_PROGRESS | 3/6 task, AI-01..03 COMPLETED | Sprint 09 | [Sprint 10](sprint-10-ai-planning/README.md) |
+| Sprint 10 | AI Planning | Sinh draft AI, chỉnh sửa và xác nhận tạo task đúng quyền | IN_PROGRESS | 4/6 task, AI-01..04 COMPLETED | Sprint 09 | [Sprint 10](sprint-10-ai-planning/README.md) |
 
 ## Nguồn quản lý
 
