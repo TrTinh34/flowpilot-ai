@@ -286,6 +286,38 @@ GitHub Actions (`ci.yml`) chạy tự động trên mỗi push/PR:
 
 ---
 
+## Deployment (Vercel Frontend + Render Backend)
+
+FlowPilot AI gồm **SPA Frontend** (React + Vite) và **Persistent Backend** (Express + Socket.IO + in-process workers `outboxWorker` / `aiPlanWorker` + PostgreSQL):
+
+- **Frontend** phù hợp deploy trên **Vercel** (`frontend/vercel.json` đã cấu hình SPA rewrite `/(.*) -> /index.html`).
+- **Backend** cần persistent Node.js server (Socket.IO và background workers chạy liên tục), không phù hợp Vercel Serverless Functions. Repo cung cấp sẵn Blueprint `render.yaml` cho **Render**.
+
+### 1. Deploy Backend trên Render
+
+1. Tạo Blueprint trên Render từ repo GitHub (đọc `render.yaml` ở root):
+   - Service `flowpilot-ai-backend` (`rootDir: backend`)
+   - Managed PostgreSQL `flowpilot-ai-db` (`databaseName: flowpilot_ai`)
+   - Build Command: `npm ci && npm run build` (tự chạy `prisma generate && tsc`)
+   - Start Command: `npm run db:migrate:deploy && npm start`
+   - Health Check: `/health`
+2. Điền các biến môi trường `sync: false` trong Render Dashboard:
+   - `FRONTEND_URL` & `CORS_ORIGIN`: URL Vercel frontend (ví dụ `https://<your-app>.vercel.app`)
+   - `AI_PROVIDER`, `AI_API_KEY`, `AI_MODEL`, `AI_TIMEOUT_MS`: cấu hình AI Planner (tùy chọn nếu chỉ dùng mock/heuristic)
+
+### 2. Deploy Frontend trên Vercel
+
+1. Import repo trên Vercel với **Root Directory** = `frontend` (Framework Preset: `Vite`).
+2. Cấu hình Environment Variables trên Vercel:
+   - `VITE_USE_MOCK_API=false`
+   - **Khuyến nghị (cùng domain để giữ cookie `refresh_token` với `SameSite=Lax`):**
+     - Đặt `VITE_API_BASE_URL=/api/v1` và `VITE_SOCKET_URL=https://<your-render-backend>.onrender.com`
+     - Thêm rule rewrite proxy lên đầu mảng `rewrites` trong `frontend/vercel.json` (trước rule `/(.*)`):
+       `{ "source": "/api/:path*", "destination": "https://<your-render-backend>.onrender.com/api/:path*" }`
+   - **Hoặc dùng custom subdomain cùng root domain** (ví dụ `app.example.com` và `api.example.com`) với `VITE_API_BASE_URL=https://api.example.com/api/v1`.
+
+---
+
 ## Development Status
 
 Tiến độ chi tiết từng Sprint được quản lý tại [Sprint Index](docs/sprints/README.md) và [Reports Index](docs/reports/README.md):
