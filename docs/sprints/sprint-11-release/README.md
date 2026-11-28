@@ -3,7 +3,7 @@
 ## Sprint Information
 
 - Ngày mở — 2026-11-29
-- Trạng thái — IN_REVIEW
+- Trạng thái — COMPLETED
 - Tiến độ — 5/5 task
 - Nguồn — [Release Roadmap](../../07-Backlog-Roadmap.md#product-backlog--roadmap) · [Test Plan & Release Gates](../../08-Test-Plan.md)
 
@@ -44,8 +44,8 @@ Theo [Product Backlog](../../07-Backlog-Roadmap.md#definition-of-done) và [Rele
 
 ## Sprint Review
 
-Hoàn tất kiểm thử hồi quy cuối cho toàn bộ MVP: Backend đạt `40/40` file / `162/162` test trên PostgreSQL test (`test:architecture` `5/5`), Frontend đạt `17/17` file / `107/107` test và build sạch fixture mock, Playwright E2E (`TC-E2E-01`) đạt `1/1`, OpenAPI lint đạt, `TC-PERF-01` đạt `overall p95 = 146.09 ms`, AI Evaluation 5 brief đạt `5/5` schema valid trên `gemini-3.5-flash-lite`, và `pg_dump`/`psql` restore smoke test đạt. GitHub Actions remote run và cloud deploy đánh dấu `NOT VERIFIED` ở local. Sprint đạt `5/5` task và chờ Developer Review. [Báo cáo Go/No-Go Release](../../reports/08-release/REL-INT-01-release-review.md)
+Hoàn tất kiểm thử hồi quy cuối cho toàn bộ MVP: Backend đạt `40/40` file / `162/162` test trên PostgreSQL test (`test:architecture` `5/5`), Frontend đạt `17/17` file / `107/107` test và build sạch fixture mock, Playwright E2E (`TC-E2E-01`) đạt `1/1`, OpenAPI lint đạt, `TC-PERF-01` đạt `overall p95 = 146.09 ms`, AI Evaluation 5 brief đạt `5/5` schema valid trên `gemini-3.5-flash-lite`, và `pg_dump`/`psql` restore smoke test đạt. Sprint đạt `5/5` task. Developer duyệt đóng Sprint ngày 2026-11-29. [Báo cáo Go/No-Go Release](../../reports/08-release/REL-INT-01-release-review.md)
 
 ## Sprint Retrospective
 
-Ghi sau khi đóng Sprint 11.
+Việc kiểm chứng sớm các gate bảo mật, Playwright E2E, benchmark `p95`, AI evaluation thật và backup/restore smoke giúp phát hiện kịp thời các chi tiết thực tế (redaction top-level trong Pino, `projects` redirect sau tạo, và hiện tượng bỏ dấu tiếng Việt ở model AI nhẹ) trước khi đẩy CI.

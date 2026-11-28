@@ -298,7 +298,7 @@ Tiến độ chi tiết từng Sprint được quản lý tại [Sprint Index](d
 | Sprint 05 (Collaboration — Comments & Attachments) | ✅ Completed |
 | Sprint 09 (Notifications Real-time, Dashboard & Audit Log) | ✅ Completed |
 | Sprint 10 (AI Planning — OpenAI / Gemini / Fake & Idempotent Confirm) | ✅ Completed |
-| Sprint 11 (Release — Security, Playwright E2E, Perf/AI Eval/Backup, CI) | 🔄 In Progress |
+| Sprint 11 (Release — Security, Playwright E2E, Perf/AI Eval/Backup, CI) | ✅ Completed |
 
 ---
 
