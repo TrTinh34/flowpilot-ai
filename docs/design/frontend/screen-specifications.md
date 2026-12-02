@@ -1,9 +1,27 @@
-# Screen Redesign Specifications · Design System V2
+# Screen Redesign Specifications · FlowPilot AI
 
-> Tài liệu chuẩn hóa cấu trúc, layout, trạng thái và tiêu chí nghiệm thu cho toàn bộ màn hình FlowPilot AI theo [Design System V2](design-system.md) và [Component Inventory](component-inventory.md).
+> Tài liệu chuẩn hóa cấu trúc, layout, trạng thái và tiêu chí nghiệm thu cho toàn bộ màn hình FlowPilot AI theo [Design System](design-system.md) và [Component Inventory](component-inventory.md).
 > Tuân thủ ranh giới dữ liệu tại [API Readiness Matrix](api-readiness-matrix.md).
 
 ---
+
+## Professional Project Management Workspace · 2026-12-03
+
+Implementation hiện hành dùng [Design System](design-system.md) và [report route matrix](../../reports/frontend-redesign/professional-workspace-redesign.md). Bảng này cập nhật presentation của các entry points. Các điều kiện về auth, data, quyền, thao tác và hồi quy ở spec lịch sử tiếp tục áp dụng.
+
+| Routes | Composition hiện hành |
+|---|---|
+| Auth `/login`, `/register` | Form surface có focus, cột hướng dẫn Brief → Plan → Board chỉ ở desktop. Mobile một cột. |
+| `/dashboard` | Header compact, workspace activity và project metrics ở vùng chính. My Tasks và Workspace Projects ở cột nội dung phụ. Completion ring cùng label/count thật. |
+| `/my-tasks`, `/projects/:projectId/tasks` | Toolbar search/filter và record list có nhãn cột. Mobile stack metadata. |
+| `/workspaces/:workspaceId/projects`, `/projects/:projectId` | Project rows có status và links, settings chia member management và project details. |
+| `/projects/:projectId/board` | Status counts từ board data, lane và move controls hợp nhất. Local scrolling, native drag và keyboard giữ nguyên. |
+| `/tasks/:taskId` | Task content và tabs cùng trục, properties tách riêng. Comments và attachments dùng grouping theo hàng. |
+| `/ai/planner` | Project picker, step rail gắn với phase thật, brief và draft workspace. Confirm dựa trên API. |
+| `/notifications`, `/workspaces`, `/settings/profile` | Feed toolbar, workspace/member panels và property rows dùng shared surface system. |
+| `/invitations/accept`, wildcard | Constrained action panel cho invite hoặc recovery. `/` vẫn redirect qua Dashboard guard. |
+
+## Historical acceptance · Visual A/B
 
 ## 1. Auth (`/login`, `/register`) — *REDESIGN-05 (KEEP)*
 
@@ -88,3 +106,15 @@
   - Reading width `max-w-[760px]`; `PageHeader`, `Avatar size="lg"`, read-only `Account details` card không lặp dữ liệu 2 lần, liên kết trực tiếp tới `Workspace settings` (`/workspaces`), **không** hứa hẹn tính năng chưa có hay hiển thị edit giả.
 - **Responsive & Accessibility (`REDESIGN-15`) & Visual QA (`REDESIGN-16`):**
   - Kiểm chứng toàn bộ viewport matrix (`360, 390, 768, 1024, 1280, 1440, 1920px`), `scrollWidth <= viewport + 1px`, contrast WCAG 2.2 AA (`>= 4.5:1` text, `>= 3:1` UI), zoom 200%, `prefers-reduced-motion`, keyboard-only navigation, và đối chiếu screenshot trước/sau.
+
+## Visual A · Shared shell và foundation
+
+Áp dụng [Design System](design-system.md) cho mọi route có shell. Shared PageHeader dùng hierarchy và alignment mới. Sidebar desktop hoặc drawer mobile phân biệt active route với context project. Các bố cục riêng triển khai theo [Visual Roadmap](../../sprints/frontend-visual-redesign/README.md).
+
+## Jira-inspired workspace · 2026-12-03
+
+- Dashboard hiển thị bốn số liệu assignment của trang đầu, biểu đồ từ project đang chọn, workspace projects, task queue và audit theo quyền.
+- Project directory mở Overview từ tên project. Overview tại /projects/:projectId/overview liên kết Board, Project Tasks và Settings. URL Settings tiếp tục là /projects/:projectId. Board và Project Tasks chia sẻ Create task dialog và điều kiện quyền.
+- My Tasks và Project Tasks hiển thị bảng. Search/status/priority tác động lên trang đang tải. Table và Kanban có cuộn ngang nội vùng trên màn hình hẹp.
+- AI Planner đặt brief và draft cạnh nhau trên desktop và xếp dọc trên mobile. Chỉ báo bước bám trạng thái generate, review và confirm hiện có.
+- Notifications có một Activity Inbox surface. Profile phân vùng account và workspace navigation. Auth dùng form surface riêng và cùng brand token. 404 đưa người dùng về Dashboard.

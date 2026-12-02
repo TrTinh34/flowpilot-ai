@@ -32,3 +32,18 @@
 3. Không viết `border` trơn — luôn dùng `border-border` hoặc `border-input`.
 4. Không viết `rounded-xl` cho card/panel — dùng `rounded-[var(--radius-md)]` (`8px`); `rounded-[var(--radius-lg)]` (`12px`) chỉ dùng cho modal/popover.
 5. Mọi async list/panel đều phải dùng `LoadingState`, `EmptyState`, `ErrorState` và form error dùng `FormErrorBanner`.
+
+## Visual A · Component contract hiện hành
+
+Bảng REFINE-04 ghi baseline lịch sử. Visual A dùng [Design System](design-system.md) làm SSOT. Button, Input, Select, Textarea và Tabs dùng semantic states/density chung. Dialog dùng header có ranh giới, scroll nội vùng, focus trap, Escape và restore focus. PageHeader, toolbar và data rows chia sẻ content edges. Empty compact dùng inset phẳng; Loading, Error và Badge giữ accessible semantics.
+
+## Professional Workspace · Shared composition
+
+`workspace-page`, `workspace-panel`, `workspace-toolbar` và `record-list` dùng chung giữa entry points. `PageHeader` giữ title/description/actions, `EmptyState` dùng semantic contrast. `Dialog` và drawer dùng cùng motion ngắn và vẫn trả focus. [Design System](design-system.md).
+
+## Jira-inspired workspace · Shared composition
+
+- **ProjectWorkspaceHeader** dùng cho Overview, Board, Project Tasks và Project Settings. Project identity, trạng thái Active/Archived và route links lấy từ cùng Project API.
+- **CreateProjectTask** dùng chung cho Board và Project Tasks. Parent route chỉ cung cấp action khi project đang Active và actor có quyền quản lý.
+- **TaskList** dùng native table, heading theo cột, vùng cuộn riêng và filters áp dụng cho trang dữ liệu đã tải.
+- **ProjectMetricsChart** dùng số liệu API thật, hiển thị completion ring và phân bố status/priority bằng số và thanh tỷ lệ.

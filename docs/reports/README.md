@@ -102,3 +102,21 @@ Xem [biên bản mở Sprint 02](02-workspace-project/sprint-02-kickoff.md) cho 
 | Sprint 9 — Notifications, Dashboard & Audit Log | `COMPLETED`, 7/7 task. Developer duyệt ngày 2026-11-29. [Sprint 09 Backlog](../sprints/sprint-09-notifications-dashboard-audit/README.md) · [Báo cáo kiểm thử tích hợp](06-notifications-dashboard/NOTI-DASH-INT-01-integration-review.md) |
 | Sprint 10 — AI Planning | `COMPLETED`, 6/6 task. Developer duyệt ngày 2026-11-29. [Sprint Backlog](../sprints/sprint-10-ai-planning/README.md) · [AI-01](07-ai-planning/AI-01-ai-plan-schema.md) · [AI-02](07-ai-planning/AI-02-ai-provider.md) · [AI-03](07-ai-planning/AI-03-ai-plan-api-worker.md) · [AI-04](07-ai-planning/AI-04-confirm-ai-plan.md) · [AI-05](frontend/AI-05-ai-planner-integration.md) · [AI-INT-01](07-ai-planning/AI-INT-01-integration-review.md) |
 | Sprint 11 — Release | `COMPLETED`, 5/5 task. Developer duyệt ngày 2026-11-29. [Sprint Backlog](../sprints/sprint-11-release/README.md) · [REL-01](08-release/REL-01-security-observability.md) · [REL-02](08-release/REL-02-playwright-e2e.md) · [REL-03](08-release/REL-03-perf-ai-eval-backup.md) · [REL-04](08-release/REL-04-prod-readiness-ci.md) · [REL-INT-01](08-release/REL-INT-01-release-review.md) |
+
+
+## Frontend Visual Redesign
+
+- [VDR-PLANNING · Visual Audit và Redesign Plan](frontend-redesign/visual-redesign-planning-report.md) · APPROVED 2026-12-03.
+- [Visual A Sprint Report](frontend-redesign/visual-a-sprint-report.md) · [VDR-01](frontend-redesign/VDR-01-visual-foundation.md) · [VDR-02](frontend-redesign/VDR-02-shared-ui.md) · [VDR-03](frontend-redesign/VDR-03-application-shell.md).
+
+- [Visual B Sprint Report](frontend-redesign/visual-b-sprint-report.md) · [VDR-04](frontend-redesign/VDR-04-dashboard-audit.md) · [VDR-05](frontend-redesign/VDR-05-project-workspace-kanban.md) · [VDR-06](frontend-redesign/VDR-06-task-management.md).
+
+- [Premium Dashboard Prototype](frontend-redesign/premium-dashboard-prototype.md) · SUPERSEDED.
+
+- [Professional Workspace Redesign](frontend-redesign/professional-workspace-redesign.md) · Implementation, AppRouter matrix, visual evidence và performance.
+
+- [Jira-inspired Workspace Rebuild](frontend-redesign/jira-inspired-workspace-rebuild.md) · Source delta, route matrix và browser evidence.
+
+- [ThreeUI Community](frontend/threeui-installation.md) · Cài package và kiểm chứng frontend.
+
+- [Dark mode](frontend/dark-mode.md) · Tùy chọn giao diện và kiểm chứng.

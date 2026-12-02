@@ -118,3 +118,10 @@
 
 ## Definition of Done
 Acceptance pass; backend authorization; migration reviewed (`prisma/migrations`); unit/integration tests (Vitest/Supertest/RTL); UI loading/error/empty states; API contract updated; PR self-review; CI green. Không có lỗi critical/high chưa xử lý. Mỗi sprint review lại scope. Nếu thiếu thời gian, bỏ attachment trước, sau đó dashboard nâng cao; giữ tenant isolation, Kanban và AI approval.
+
+
+## Frontend Visual Redesign · Initiative
+
+**IN_PROGRESS.** Project Owner duyệt roadmap 3 sprint và 10 task ngày 2026-12-03. Visual A đã nghiệm thu. Visual B đạt 3/3 task và READY_FOR_REVIEW. Visual C chờ phê duyệt riêng. [Initiative và Roadmap](sprints/frontend-visual-redesign/README.md) · [Planning Report](reports/frontend-redesign/visual-redesign-planning-report.md) · [Visual A Report](reports/frontend-redesign/visual-a-sprint-report.md) · [Visual B Report](reports/frontend-redesign/visual-b-sprint-report.md).
+
+- Cập nhật 2026-12-03 · Presentation layer theo hướng Jira-inspired workspace đã có implementation và browser evidence. Visual C và VDR-10 tiếp tục theo tiêu chí hiện hành. [Implementation Report](reports/frontend-redesign/jira-inspired-workspace-rebuild.md).
