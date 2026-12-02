@@ -7,3 +7,8 @@
 
 Build TypeScript/Vite và ESLint đạt. Playwright targeted theme đạt với Chrome, gồm kiểm overflow ở 360px. Full MVP E2E không chạy lại trong task này.
 Vitest đạt 112 bài trên 19 test files.
+
+## Nền panel đăng nhập và đăng ký
+
+Bản redesign dùng token sidebar cho panel bên phải, khiến nền xanh mất đi. Khôi phục indigo #3730A3 của phiên bản trước ở chế độ sáng và dùng indigo đậm #252359 ở chế độ tối. Panel tiếp tục ẩn dưới 1024px.
+Chrome xác nhận màu ở cả hai trang trong light/dark tại 1440px và bố cục vừa màn hình tại 360px. Build, ESLint và 112 Vitest tests đạt.

@@ -70,6 +70,8 @@
   --action-primary: #4338ca;
   --action-primary-hover: #3730a3;
   --action-primary-active: #312e81;
+  --auth-panel: #3730a3;
+  --auth-panel-foreground: #ffffff;
   --action-foreground: #ffffff;
   --action-link: var(--action-primary);
   --ai-text: #6d28d9;
@@ -182,6 +184,8 @@
   --action-primary: #a8adff;
   --action-primary-hover: #ced0ff;
   --action-primary-active: #949bfa;
+  --auth-panel: #252359;
+  --auth-panel-foreground: #eef0ff;
   --action-foreground: #111827;
   --nav-selected: #2c305c;
   --nav-selected-foreground: #ced0ff;
