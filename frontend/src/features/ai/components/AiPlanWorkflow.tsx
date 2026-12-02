@@ -3,7 +3,6 @@ import { CheckCircle2, Sparkles } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { EmptyState } from '@/components/common/EmptyState';
 import { ErrorState } from '@/components/common/ErrorState';
-import { LoadingState } from '@/components/common/LoadingState';
 import { Button } from '@/components/ui/button';
 import { projectOverviewKey } from '@/features/dashboard/api/dashboard.api';
 import type { Project } from '@/features/project/api/project.api';
@@ -13,9 +12,10 @@ import { confirmAiPlan, generateAiPlan } from '../api/ai.api';
 import { useAiPlanPolling } from '../hooks/useAiPlanPolling';
 import type { AiDraft } from '../types/ai.types';
 import { AiBriefForm } from './AiBriefForm';
+import { AiGenerationFeedback } from './AiGenerationFeedback';
 import { AiPlanDraftEditor } from './AiPlanDraftEditor';
 
-const steps = ['1. Brief', '2. Generate', '3. Review & Edit', '4. Confirmed'];
+const steps = ['Brief', 'Generate', 'Review & Edit', 'Confirmed'];
 const failureMessages: Record<string, string> = {
   AI_TIMEOUT: 'Plan generation timed out.',
   AI_INVALID_OUTPUT: 'The provider returned an invalid draft.',
@@ -63,28 +63,35 @@ export function AiPlanWorkflow({ project, revision }: { project: Project; revisi
   return (
     <>
       <nav aria-label="AI workflow steps">
-        <ol className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+        <ol className="planner-steps grid grid-cols-2 gap-2 border-b border-border pb-3 sm:grid-cols-4">
           {steps.map((step, index) => (
             <li
               key={step}
               aria-current={index === activeStep ? 'step' : undefined}
               className={cn(
-                'rounded-[var(--radius)] border px-3 py-2 text-xs font-medium',
+                'flex min-w-0 items-center gap-2 rounded-[var(--radius-md)] px-3 py-3 text-sm font-semibold',
                 index === activeStep
-                  ? 'border-[var(--ai-border)] bg-[var(--ai-bg)] text-[var(--ai-text)]'
-                  : 'border-border bg-card text-muted-foreground',
+                  ? 'bg-nav-selected text-nav-selected-foreground'
+                  : 'text-muted-foreground',
               )}
             >
-              {step}
+              <span
+                aria-hidden="true"
+                className="grid size-7 shrink-0 place-items-center rounded-full bg-card text-xs text-muted-foreground"
+              >
+                {index < activeStep ? (
+                  <CheckCircle2 className="size-4 text-action-link" />
+                ) : (
+                  index + 1
+                )}
+              </span>
+              <span>{step}</span>
             </li>
           ))}
         </ol>
       </nav>
-      <div className="grid min-w-0 items-start gap-6 lg:grid-cols-[minmax(0,21rem)_minmax(0,1fr)]">
-        <section
-          aria-label="Brief input"
-          className="min-w-0 rounded-[var(--radius-md)] border border-border bg-card p-4 sm:p-5"
-        >
+      <div className="grid min-w-0 items-start gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
+        <section aria-label="Brief input" className="workspace-panel min-w-0">
           <AiBriefForm
             busy={generating || confirm.isPending}
             canGenerate={!planId}
@@ -92,7 +99,7 @@ export function AiPlanWorkflow({ project, revision }: { project: Project; revisi
             onReset={reset}
           />
         </section>
-        <section aria-label="Plan workspace" className="min-w-0">
+        <section aria-label="Plan workspace" className="workspace-panel min-w-0">
           {!planId && generate.isIdle && (
             <EmptyState
               icon={Sparkles}
@@ -100,7 +107,7 @@ export function AiPlanWorkflow({ project, revision }: { project: Project; revisi
               description="Generate a draft, review the tasks, then confirm to add them to the project."
             />
           )}
-          {generating && <LoadingState label="Generating AI project plan" variant="cards" />}
+          {generating && <AiGenerationFeedback />}
           {generate.isError && (
             <ErrorState
               title="Could not start plan generation"

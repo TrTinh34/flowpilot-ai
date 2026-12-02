@@ -1,3 +1,4 @@
+import { ThemeToggle } from '@/components/common/ThemeToggle';
 import { type PropsWithChildren, useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Dialog, DropdownMenu } from 'radix-ui';
@@ -63,11 +64,13 @@ function ShellNavigation({
   ];
   const projectShortcuts = project
     ? [
+        { label: 'Overview', to: `/projects/${project.id}/overview`, icon: LayoutDashboard },
         { label: 'Tasks', to: `/projects/${project.id}/tasks`, icon: CheckSquare },
         { label: 'Board', to: `/projects/${project.id}/board`, icon: Columns3 },
         { label: 'Project settings', to: `/projects/${project.id}`, icon: Settings },
       ]
     : [];
+  const onProjectShortcut = !collapsed && projectShortcuts.some(({ to }) => to === pathname);
   const user = useAuthStore((state) => state.user);
 
   return (
@@ -75,26 +78,24 @@ function ShellNavigation({
       <Link
         to="/dashboard"
         aria-label="FlowPilot AI home"
-        className="flex h-[var(--topbar-height)] shrink-0 items-center justify-center px-3"
+        className="flex h-[var(--topbar-height)] shrink-0 items-center justify-center px-4"
       >
         <Logo className={cn('text-action-link', !collapsed && 'mr-auto')} showName={!collapsed} />
       </Link>
-      <div className="shrink-0 border-y border-border p-2">
+      <div className="shrink-0 border-b border-sidebar-border px-2.5 pt-1 pb-3">
         <WorkspaceSwitcher workspaces={workspaces} active={workspace} collapsed={collapsed} />
       </div>
-      <nav aria-label="Main navigation" className="flex-1 space-y-4 overflow-y-auto px-2 py-3">
+      <nav aria-label="Main navigation" className="flex-1 space-y-3 overflow-y-auto px-2.5 py-3">
         {groups.map(({ name, items }) => (
           <ul key={name} aria-label={name} className="space-y-0.5">
             {!collapsed && (
-              <li
-                aria-hidden="true"
-                className="px-2.5 pb-1 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground"
-              >
+              <li aria-hidden="true" className="sr-only">
                 {name}
               </li>
             )}
             {items.map(({ label, icon: Icon, to, contextActive }) => {
               const current = pathname === to && (label !== 'Projects' || Boolean(workspaceId));
+              const selected = current || (contextActive && !onProjectShortcut);
               return (
                 <li key={label}>
                   <Link
@@ -103,9 +104,9 @@ function ShellNavigation({
                     title={collapsed ? label : undefined}
                     aria-current={current ? 'page' : contextActive ? 'location' : undefined}
                     className={cn(
-                      'relative flex h-9 items-center gap-2.5 rounded-[var(--radius)] px-2.5 text-sm font-medium text-muted-foreground transition-colors duration-[var(--duration-ui)] hover:bg-muted hover:text-foreground',
-                      (current || contextActive) &&
-                        'bg-muted text-action-link before:absolute before:inset-y-1.5 before:left-0 before:w-0.5 before:rounded-full before:bg-action',
+                      'relative flex h-9 items-center gap-2.5 rounded-[var(--radius)] px-2.5 text-sm font-medium text-muted-foreground transition-colors duration-[var(--duration-ui)] hover:bg-card hover:text-foreground active:bg-nav-selected max-lg:h-11',
+                      selected &&
+                        'bg-nav-selected text-nav-selected-foreground before:absolute before:inset-y-2 before:left-0 before:w-0.5 before:rounded-full before:bg-action hover:bg-nav-selected hover:text-nav-selected-foreground',
                       collapsed && 'justify-center px-0',
                     )}
                   >
@@ -120,9 +121,9 @@ function ShellNavigation({
         {project && !collapsed && (
           <section
             aria-label="Current project shortcuts"
-            className="space-y-1 border-t border-border pt-3"
+            className="space-y-1 border-t border-sidebar-border pt-4"
           >
-            <p className="truncate px-2.5 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
+            <p className="truncate px-2.5 pb-1 text-xs font-semibold text-muted-foreground">
               {project.name}
             </p>
             <ul className="space-y-0.5">
@@ -134,8 +135,9 @@ function ShellNavigation({
                       to={to}
                       aria-current={active ? 'page' : undefined}
                       className={cn(
-                        'flex h-8 items-center gap-2 rounded-[var(--radius)] px-2.5 text-sm text-muted-foreground transition-colors duration-[var(--duration-ui)] hover:bg-muted hover:text-foreground',
-                        active && 'bg-muted font-medium text-action-link',
+                        'relative flex h-9 items-center gap-2.5 rounded-[var(--radius)] px-2.5 text-sm text-muted-foreground transition-colors duration-[var(--duration-ui)] hover:bg-card hover:text-foreground active:bg-nav-selected max-lg:h-11',
+                        active &&
+                          'bg-nav-selected font-medium text-nav-selected-foreground before:absolute before:inset-y-2 before:left-0 before:w-0.5 before:rounded-full before:bg-action hover:bg-nav-selected hover:text-nav-selected-foreground',
                       )}
                     >
                       <Icon className="size-3.5 shrink-0" aria-hidden="true" />
@@ -181,7 +183,7 @@ function AccountMenu() {
     <DropdownMenu.Root>
       <DropdownMenu.Trigger
         aria-label="User menu"
-        className="grid size-9 shrink-0 cursor-pointer place-items-center rounded-[var(--radius)] transition-colors hover:bg-muted"
+        className="grid size-9 max-lg:size-11 shrink-0 cursor-pointer place-items-center rounded-[var(--radius)] transition-colors hover:bg-muted"
       >
         <Avatar name={user?.displayName ?? 'User'} size="sm" tone="brand" />
       </DropdownMenu.Trigger>
@@ -209,7 +211,7 @@ function AccountMenu() {
             className={cn(item, 'text-[var(--color-error-text)]')}
           >
             <LogOut className="size-4" aria-hidden="true" />
-            {isLoggingOut ? 'Signing out…' : 'Sign out'}
+            {isLoggingOut ? 'Signing outâ€¦' : 'Sign out'}
           </DropdownMenu.Item>
         </DropdownMenu.Content>
       </DropdownMenu.Portal>
@@ -232,7 +234,10 @@ function Breadcrumbs({ context }: { context: ShellContext }) {
     <nav aria-label="Breadcrumb" className="min-w-0 flex-1">
       <ol className="flex min-w-0 items-center gap-1.5 text-sm">
         {crumbs.map(({ label, path }) => (
-          <li key={path} className="hidden min-w-0 max-w-44 items-center gap-1.5 sm:flex">
+          <li
+            key={path}
+            className="hidden min-w-0 max-w-36 items-center gap-1.5 sm:flex xl:max-w-48"
+          >
             <Link
               to={path}
               className="min-w-0 truncate text-muted-foreground transition-colors hover:text-foreground hover:underline"
@@ -276,7 +281,11 @@ export function AppShellLayout({ children }: PropsWithChildren) {
   }, []);
 
   return (
-    <div className="flex h-dvh w-full overflow-hidden bg-background text-foreground">
+    <div
+      className={cn(
+        'workspace-shell flex h-dvh w-full overflow-hidden bg-background text-foreground',
+      )}
+    >
       <a
         href="#main-content"
         onClick={(event) => {
@@ -291,21 +300,21 @@ export function AppShellLayout({ children }: PropsWithChildren) {
         id="desktop-sidebar"
         aria-label="Sidebar"
         className={cn(
-          'hidden shrink-0 border-r border-sidebar-border bg-sidebar transition-[width] duration-[var(--duration-ui)] ease-ui lg:block',
+          'workspace-sidebar hidden shrink-0 border-r border-sidebar-border bg-sidebar transition-[width] duration-[var(--duration-ui)] ease-ui lg:block',
           sidebarOpen ? 'w-[var(--sidebar-width)]' : 'w-[var(--sidebar-rail-width)]',
         )}
       >
         <ShellNavigation context={context} collapsed={!sidebarOpen} />
       </aside>
       <div className="flex min-w-0 flex-1 flex-col overflow-hidden">
-        <header className="flex h-[var(--topbar-height)] shrink-0 items-center gap-2 border-b border-border bg-card px-page-gutter sm:gap-3">
+        <header className="workspace-topbar flex h-[var(--topbar-height)] shrink-0 items-center gap-1 border-b border-border bg-card px-page-gutter sm:gap-2">
           <Dialog.Root open={drawerOpen} onOpenChange={(open) => setDrawer({ routeKey, open })}>
             <Dialog.Trigger asChild>
               <Button
                 type="button"
                 variant="ghost"
                 size="icon-sm"
-                className="lg:hidden"
+                className="size-11 lg:hidden"
                 aria-label="Open navigation menu"
               >
                 <Menu aria-hidden="true" />
@@ -313,7 +322,11 @@ export function AppShellLayout({ children }: PropsWithChildren) {
             </Dialog.Trigger>
             <Dialog.Portal>
               <Dialog.Overlay className="fixed inset-0 z-[var(--z-drawer)] bg-black/50 lg:hidden" />
-              <Dialog.Content className="fixed inset-y-0 left-0 z-[var(--z-modal)] w-72 max-w-[calc(100vw-1rem)] border-r border-border bg-sidebar shadow-[var(--shadow-dialog)] lg:hidden">
+              <Dialog.Content
+                className={cn(
+                  'workspace-sidebar fixed inset-y-0 left-0 z-[var(--z-modal)] w-72 max-w-[calc(100vw-1rem)] border-r border-border bg-sidebar shadow-[var(--shadow-dialog)] lg:hidden',
+                )}
+              >
                 <Dialog.Title className="sr-only">Navigation menu</Dialog.Title>
                 <Dialog.Description className="sr-only">
                   Switch workspaces or open an application section.
@@ -323,7 +336,7 @@ export function AppShellLayout({ children }: PropsWithChildren) {
                     type="button"
                     variant="ghost"
                     size="icon-sm"
-                    className="absolute right-2 top-3 z-[var(--z-sticky)]"
+                    className="absolute right-2 top-1.5 z-[var(--z-sticky)] size-11"
                     aria-label="Close navigation menu"
                   >
                     <X aria-hidden="true" />
@@ -350,6 +363,7 @@ export function AppShellLayout({ children }: PropsWithChildren) {
             )}
           </Button>
           <Breadcrumbs context={context} />
+          <ThemeToggle />
           <NotificationBell />
           <AccountMenu />
         </header>
@@ -357,7 +371,7 @@ export function AppShellLayout({ children }: PropsWithChildren) {
           id="main-content"
           ref={main}
           tabIndex={-1}
-          className="min-w-0 flex-1 overflow-y-auto focus:outline-none"
+          className="min-w-0 flex-1 overflow-y-auto focus-visible:outline-offset-[-2px]"
         >
           {children}
         </main>

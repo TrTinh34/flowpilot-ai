@@ -88,22 +88,22 @@ export function TaskDetail({ taskId }: { taskId: string }) {
     assignee?.user.displayName ?? (item.assigneeId ? 'Assigned member' : 'Unassigned');
 
   return (
-    <div className="w-full min-w-0 space-y-6 px-page-gutter py-6">
+    <div className="workspace-page">
       <PageHeader
         backLink={{ to: `/projects/${projectId}/tasks`, label: 'Back to project tasks' }}
         title={item.title}
         badge={<StatusBadge status={item.status} />}
       />
 
-      <div className="grid min-w-0 items-start gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(17rem,21rem)]">
-        <div className="min-w-0 space-y-5">
+      <div className="grid min-w-0 items-start gap-8 xl:grid-cols-[minmax(0,1fr)_minmax(16rem,20rem)]">
+        <div className="workspace-panel min-w-0 space-y-5">
           {item.description && (
-            <p className="whitespace-pre-wrap break-words rounded-[var(--radius-md)] border border-border bg-card p-4 text-sm leading-relaxed text-foreground">
+            <p className="text-editor leading-relaxed whitespace-pre-wrap wrap-anywhere text-foreground">
               {item.description}
             </p>
           )}
           <Tabs defaultValue="details">
-            <TabsList variant="line">
+            <TabsList variant="line" className="gap-3 sm:gap-5">
               <TabsTrigger value="details">Details</TabsTrigger>
               <TabsTrigger value="comments">Comments</TabsTrigger>
               <TabsTrigger value="attachments">Attachments</TabsTrigger>
@@ -124,7 +124,7 @@ export function TaskDetail({ taskId }: { taskId: string }) {
                 </p>
               )}
               {canEdit && (
-                <section className="space-y-4 rounded-[var(--radius-md)] border border-border bg-card p-4 sm:p-5">
+                <section className="space-y-4 pb-2">
                   <h2 className="text-section-title">Edit task</h2>
                   <TaskForm
                     key={item.version}
@@ -161,7 +161,7 @@ export function TaskDetail({ taskId }: { taskId: string }) {
               )}
 
               {!item.parentId && (
-                <section className="space-y-4 rounded-[var(--radius-md)] border border-border bg-card p-4 sm:p-5">
+                <section className="space-y-4 border-t border-border pt-5">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <h2 className="text-section-title">Subtasks</h2>
                     {canEdit && (
@@ -183,7 +183,7 @@ export function TaskDetail({ taskId }: { taskId: string }) {
                   {item.subtasks.length ? (
                     <TaskLinks tasks={item.subtasks} />
                   ) : (
-                    <EmptyState compact title="No subtasks yet." />
+                    <EmptyState compact headingLevel="h3" title="No subtasks yet." />
                   )}
                   {canEdit && subtaskFormOpen && (
                     <div className="space-y-3 border-t border-border pt-4">
@@ -215,34 +215,42 @@ export function TaskDetail({ taskId }: { taskId: string }) {
           </Tabs>
         </div>
 
-        <aside
-          aria-label="Task metadata"
-          className="order-first min-w-0 self-start rounded-[var(--radius-md)] border border-border bg-card p-4 lg:order-none"
-        >
-          <h2 className="mb-3 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-            Properties
-          </h2>
-          <dl className="space-y-3 text-sm">
-            <div className="flex items-center justify-between gap-2">
+        <aside aria-label="Task metadata" className="workspace-panel self-start">
+          <h2 className="text-card-title border-b border-border pb-3">Properties</h2>
+          <dl className="divide-y divide-border text-sm">
+            {access.data && (
+              <div className="flex items-center justify-between gap-2 py-2.5">
+                <dt className="text-muted-foreground">Project</dt>
+                <dd className="min-w-0 text-right">
+                  <Link
+                    to={`/projects/${item.projectId}/overview`}
+                    className="wrap-anywhere font-medium text-action-link hover:underline"
+                  >
+                    {access.data.project.name}
+                  </Link>
+                </dd>
+              </div>
+            )}
+            <div className="flex items-center justify-between gap-2 py-2.5">
               <dt className="text-muted-foreground">Status</dt>
               <dd>
                 <StatusBadge status={item.status} />
               </dd>
             </div>
-            <div className="flex items-center justify-between gap-2">
+            <div className="flex items-center justify-between gap-2 py-2.5">
               <dt className="text-muted-foreground">Priority</dt>
               <dd>
                 <PriorityBadge priority={item.priority} />
               </dd>
             </div>
-            <div className="flex items-center justify-between gap-2">
+            <div className="flex items-center justify-between gap-2 py-2.5">
               <dt className="text-muted-foreground">Assignee</dt>
               <dd className="flex min-w-0 items-center gap-1.5 font-medium text-foreground">
                 {item.assigneeId && <Avatar name={assigneeLabel} size="xs" />}
-                <span className="truncate">{assigneeLabel}</span>
+                <span className="wrap-anywhere text-right">{assigneeLabel}</span>
               </dd>
             </div>
-            <div className="flex items-center justify-between gap-2">
+            <div className="flex items-center justify-between gap-2 py-2.5">
               <dt className="text-muted-foreground">Due date</dt>
               <dd className="flex items-center gap-1 tabular-nums text-foreground">
                 {item.dueDate ? (
@@ -256,7 +264,7 @@ export function TaskDetail({ taskId }: { taskId: string }) {
               </dd>
             </div>
             {item.parentId && (
-              <div className="flex items-center justify-between gap-2 border-t border-border pt-3">
+              <div className="flex items-center justify-between gap-2 py-2.5">
                 <dt className="text-muted-foreground">Parent</dt>
                 <dd>
                   <Link

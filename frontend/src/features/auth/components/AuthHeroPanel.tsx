@@ -1,43 +1,43 @@
-﻿import { CheckCircle2, Circle, CircleDot, Columns3 } from 'lucide-react';
+import { ClipboardList, Columns3, Sparkles } from 'lucide-react';
 
-const preview = [
-  { title: 'Write the sprint plan', status: 'Done', icon: CheckCircle2 },
-  { title: 'Review onboarding flow', status: 'In progress', icon: CircleDot },
-  { title: 'Publish release notes', status: 'To do', icon: Circle },
+const workflow = [
+  {
+    title: 'Shape the brief',
+    description: 'Capture the work and its constraints.',
+    icon: ClipboardList,
+  },
+  {
+    title: 'Review the plan',
+    description: 'Edit the AI draft before creating tasks.',
+    icon: Sparkles,
+  },
+  {
+    title: 'Move work forward',
+    description: 'Keep ownership and progress visible on the board.',
+    icon: Columns3,
+  },
 ];
 
 export function AuthHeroPanel() {
   return (
-    <aside
-      aria-hidden="true"
-      className="hidden min-w-0 items-center justify-center border-l border-border bg-action-active px-12 py-12 text-action-foreground lg:flex xl:px-16"
-    >
-      <div className="w-full max-w-[440px] space-y-8">
-        <div className="space-y-3">
-          <p className="text-3xl font-semibold leading-tight tracking-tight">
-            Plan the sprint.
-            <br />
-            Keep work moving.
-          </p>
-          <p className="max-w-sm text-base leading-relaxed">
-            See tasks, decisions, and progress together in your team workspace.
-          </p>
-        </div>
-        <div className="rounded-[var(--radius-lg)] border border-border bg-card p-5 text-card-foreground shadow-[var(--shadow-dialog)]">
-          <div className="mb-4 flex items-center gap-2 text-sm font-semibold">
-            <Columns3 className="size-4 text-action-link" aria-hidden="true" />
-            Example sprint board
-          </div>
-          <ul className="divide-y divide-border rounded-[var(--radius-md)] border border-border">
-            {preview.map(({ title, status, icon: Icon }) => (
-              <li key={title} className="flex items-center gap-2.5 px-3 py-3 text-sm">
-                <Icon className="size-4 shrink-0 text-action-link" aria-hidden="true" />
-                <span className="min-w-0 flex-1">{title}</span>
-                <span className="shrink-0 text-xs text-muted-foreground">{status}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
+    <aside className="hidden min-w-0 items-center border-l border-border bg-sidebar px-10 py-12 lg:flex xl:px-16">
+      <div className="w-full max-w-lg space-y-7">
+        <h2 className="text-3xl font-semibold tracking-tight text-foreground">
+          From brief to board
+        </h2>
+        <ol className="record-list divide-y divide-border">
+          {workflow.map(({ title, description, icon: Icon }) => (
+            <li key={title} className="flex items-start gap-3 p-4">
+              <span className="grid size-9 shrink-0 place-items-center rounded-[var(--radius)] bg-nav-selected text-nav-selected-foreground">
+                <Icon className="size-4" aria-hidden="true" />
+              </span>
+              <div>
+                <p className="text-sm font-semibold">{title}</p>
+                <p className="text-secondary">{description}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
       </div>
     </aside>
   );

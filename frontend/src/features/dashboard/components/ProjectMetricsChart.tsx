@@ -1,5 +1,4 @@
 import { useQuery } from '@tanstack/react-query';
-import { CalendarClock, CalendarX, CheckCircle2, ListTodo } from 'lucide-react';
 import { EmptyState } from '@/components/common/EmptyState';
 import { ErrorState } from '@/components/common/ErrorState';
 import { LoadingState } from '@/components/common/LoadingState';
@@ -12,7 +11,6 @@ import {
 } from '@/features/task/types/task.types';
 import { extractApiErrorMessage } from '@/services/api-client';
 import { getDashboardMetrics, projectOverviewKey } from '../api/dashboard.api';
-import { StatCard } from './StatCard';
 
 const statuses = Object.keys(taskStatusLabels) as TaskStatus[];
 
@@ -28,7 +26,7 @@ export function ProjectMetricsChart({
     queryFn: ({ signal }) => getDashboardMetrics(projectId, signal),
   });
 
-  if (metrics.isPending) return <LoadingState label="Loading project metrics" variant="cards" />;
+  if (metrics.isPending) return <LoadingState label="Loading project metrics" variant="list" />;
   if (metrics.isError)
     return (
       <ErrorState
@@ -40,28 +38,48 @@ export function ProjectMetricsChart({
     );
 
   const data = metrics.data;
+  const summary = [
+    ['Total tasks', data.totalTasks],
+    ['Completed tasks', data.byStatus.DONE],
+    ['Overdue', data.overdue],
+    ['Due in 7 days', data.dueSoon],
+  ] as const;
+
   return (
-    <div className="space-y-4">
-      <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-        <StatCard label="Total tasks" value={data.totalTasks} icon={ListTodo} />
-        <StatCard
-          label="Completed tasks"
-          value={data.byStatus.DONE}
-          hint={`${data.completionRate}% completed`}
-          icon={CheckCircle2}
-        />
-        <StatCard label="Overdue" value={data.overdue} icon={CalendarX} />
-        <StatCard label="Due in 7 days" value={data.dueSoon} icon={CalendarClock} />
-      </div>
+    <div className="space-y-5">
+      <dl className="grid grid-cols-2 gap-x-4 gap-y-3 rounded-[var(--radius-md)] bg-muted px-3 py-3 md:grid-cols-4">
+        {summary.map(([label, value]) => (
+          <div key={label} className="min-w-0">
+            <dt className="text-caption">{label}</dt>
+            <dd className="mt-0.5 text-sm font-semibold tabular-nums">{value}</dd>
+          </div>
+        ))}
+      </dl>
       {data.totalTasks === 0 ? (
         <EmptyState compact headingLevel="h3" title="No tasks in this project yet." />
       ) : (
-        <div className="grid gap-4 sm:grid-cols-2">
-          <section className="space-y-3 rounded-[var(--radius-md)] border border-border bg-card p-4">
+        <div className="grid items-start gap-4 sm:grid-cols-2 xl:grid-cols-[minmax(0,0.95fr)_minmax(0,1fr)_minmax(0,1fr)]">
+          <div className="dashboard-progress min-w-0">
+            <div
+              className="dashboard-progress__ring"
+              aria-hidden="true"
+              style={{
+                background: `conic-gradient(var(--action-primary) ${data.completionRate}%, var(--border) 0)`,
+              }}
+            />
+            <p>
+              <strong className="tabular-nums">{data.completionRate}% completed</strong>
+              <span className="dashboard-progress__detail">
+                {data.byStatus.DONE} of {data.totalTasks} tasks
+              </span>
+            </p>
+          </div>
+
+          <section className="min-w-0 space-y-2 border-t border-border pt-2">
             <h3 className="text-card-title">By status</h3>
-            <dl className="space-y-3">
+            <dl className="space-y-2">
               {statuses.map((status) => (
-                <div key={status} className="relative flex items-center justify-between gap-2 pb-3">
+                <div key={status} className="relative flex items-center justify-between gap-2 pb-2">
                   <dt>
                     <StatusBadge status={status} />
                   </dt>
@@ -81,15 +99,29 @@ export function ProjectMetricsChart({
               ))}
             </dl>
           </section>
-          <section className="space-y-3 rounded-[var(--radius-md)] border border-border bg-card p-4">
+          <section className="min-w-0 space-y-2 border-t border-border pt-2">
             <h3 className="text-card-title">By priority</h3>
-            <dl className="divide-y divide-border">
+            <dl className="space-y-2">
               {taskPriorities.map((priority) => (
-                <div key={priority} className="flex items-center justify-between gap-2 py-2">
+                <div
+                  key={priority}
+                  className="relative flex items-center justify-between gap-2 pb-2"
+                >
                   <dt>
                     <PriorityBadge priority={priority} />
                   </dt>
-                  <dd className="text-sm tabular-nums">{data.byPriority[priority]}</dd>
+                  <dd className="text-sm tabular-nums">
+                    {data.byPriority[priority]}
+                    <span
+                      aria-hidden="true"
+                      className="absolute inset-x-0 bottom-0 h-1.5 overflow-hidden rounded-full bg-muted"
+                    >
+                      <span
+                        className="block h-full rounded-full bg-action"
+                        style={{ width: `${(data.byPriority[priority] / data.totalTasks) * 100}%` }}
+                      />
+                    </span>
+                  </dd>
                 </div>
               ))}
             </dl>

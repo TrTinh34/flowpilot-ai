@@ -6,7 +6,7 @@ import { useWorkspaceStore } from '@/app/store/workspace.store';
 import { cn } from '@/utils/cn.util';
 
 const itemClass =
-  'flex cursor-pointer items-center gap-2 rounded-[var(--radius-sm)] px-2.5 py-2 text-sm outline-offset-[-2px] data-[highlighted]:bg-muted';
+  'flex cursor-pointer items-center gap-2 rounded-[var(--radius-sm)] px-2.5 py-2 text-sm max-lg:min-h-11 outline-offset-[-2px] data-[highlighted]:bg-muted';
 
 export function WorkspaceSwitcher({
   workspaces,
@@ -24,7 +24,7 @@ export function WorkspaceSwitcher({
     <DropdownMenu.Root>
       <DropdownMenu.Trigger
         className={cn(
-          'flex h-9 w-full min-w-0 cursor-pointer items-center gap-2 rounded-[var(--radius)] border border-border bg-card px-2 text-left transition-colors hover:bg-muted',
+          'flex h-9 w-full min-w-0 cursor-pointer items-center gap-2 rounded-[var(--radius)] border border-sidebar-border bg-card px-2.5 text-left transition-colors duration-[var(--duration-ui)] hover:border-input active:bg-nav-selected data-[state=open]:bg-nav-selected max-lg:h-11',
           collapsed && 'justify-center px-0',
         )}
         aria-label={
@@ -34,13 +34,13 @@ export function WorkspaceSwitcher({
       >
         <span
           aria-hidden="true"
-          className="grid size-6 shrink-0 place-items-center rounded-[var(--radius-sm)] bg-action text-xs font-semibold text-action-foreground"
+          className="grid size-7 shrink-0 place-items-center rounded-[var(--radius)] bg-action text-xs font-semibold text-action-foreground"
         >
           {active?.name[0]?.toUpperCase() ?? <Building2 className="size-3.5" />}
         </span>
         {!collapsed && (
           <>
-            <span className="min-w-0 flex-1 truncate text-sm font-medium text-foreground">
+            <span className="min-w-0 flex-1 truncate text-sm font-semibold text-foreground">
               {active?.name ?? 'Select workspace'}
             </span>
             <span className="sr-only">, switch workspace</span>

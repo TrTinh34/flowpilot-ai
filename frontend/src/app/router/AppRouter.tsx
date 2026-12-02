@@ -21,6 +21,11 @@ const AcceptInvitePage = lazy(() =>
 const ProjectsPage = lazy(() =>
   import('@/pages/project/ProjectsPage').then((m) => ({ default: m.ProjectsPage })),
 );
+const ProjectOverviewPage = lazy(() =>
+  import('@/pages/project/ProjectOverviewPage').then(({ ProjectOverviewPage }) => ({
+    default: ProjectOverviewPage,
+  })),
+);
 const ProjectSettingsPage = lazy(() =>
   import('@/pages/project/ProjectSettingsPage').then((m) => ({
     default: m.ProjectSettingsPage,
@@ -79,6 +84,7 @@ export function AppRouter() {
             <Route path="/workspaces/:workspaceId/projects" element={<ProjectsPage />} />
             <Route path="/invitations/accept" element={<AcceptInvitePage />} />
             <Route path="/projects/:projectId" element={<ProjectSettingsPage />} />
+            <Route path="/projects/:projectId/overview" element={<ProjectOverviewPage />} />
             <Route path="/projects/:projectId/tasks" element={<ProjectTasksPage />} />
             <Route path="/projects/:projectId/board" element={<ProjectBoardPage />} />
             <Route path="/tasks/:taskId" element={<TaskDetailPage />} />

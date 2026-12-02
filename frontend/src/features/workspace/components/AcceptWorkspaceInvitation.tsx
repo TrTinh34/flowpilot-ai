@@ -37,8 +37,8 @@ export function AcceptWorkspaceInvitation() {
   }
 
   return (
-    <div className="mx-auto w-full max-w-lg px-page-gutter py-12">
-      <section className="space-y-4 rounded-[var(--radius-md)] border border-border bg-card p-5">
+    <div className="workspace-page [--workspace-page-max:40rem]">
+      <section className="workspace-panel space-y-5">
         <PageHeader
           title="Workspace invitation"
           description="Join the workspace with the account that received this invitation."

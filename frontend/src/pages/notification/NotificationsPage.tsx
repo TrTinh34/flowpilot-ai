@@ -67,7 +67,7 @@ export function NotificationsPage() {
   const hasNext = !demoEnabled && items.length >= PAGE_SIZE;
 
   return (
-    <div className="mx-auto w-full max-w-[820px] space-y-6 px-page-gutter py-6">
+    <div className="workspace-page [--workspace-page-max:64rem]">
       <PageHeader
         title="Notifications"
         description={
@@ -101,8 +101,8 @@ export function NotificationsPage() {
       ) : isLoading ? (
         <LoadingState label="Loading notifications" variant="list" />
       ) : (
-        <div className="space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-3">
+        <section className="workspace-panel space-y-4" aria-label="Activity inbox">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border pb-3">
             <Tabs
               value={filter}
               onValueChange={(value) => {
@@ -141,7 +141,7 @@ export function NotificationsPage() {
                   <h2 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
                     {heading}
                   </h2>
-                  <ul className="divide-y divide-border rounded-[var(--radius-md)] border border-border bg-card">
+                  <ul className="divide-y divide-border border-t border-border">
                     {entries.map((item) => {
                       const meta = TYPE_META[item.type];
                       const TypeIcon = meta.icon;
@@ -222,7 +222,7 @@ export function NotificationsPage() {
               )}
             </div>
           )}
-        </div>
+        </section>
       )}
     </div>
   );

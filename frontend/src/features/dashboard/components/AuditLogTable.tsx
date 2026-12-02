@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { isAxiosError } from 'axios';
+import { History } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { EmptyState } from '@/components/common/EmptyState';
 import { ErrorState } from '@/components/common/ErrorState';
@@ -30,10 +31,7 @@ export function AuditLogTable({ projectId, revision }: { projectId: string; revi
   const forbidden = isAxiosError(audit.error) && audit.error.response?.status === 403;
 
   return (
-    <section
-      aria-labelledby="audit-log"
-      className="min-w-0 space-y-3 rounded-[var(--radius-md)] border border-border bg-card p-4 sm:p-5"
-    >
+    <section aria-labelledby="audit-log" className="min-w-0 space-y-3 border-t border-border pt-4">
       <h3 id="audit-log" className="text-card-title">
         Audit log
       </h3>
@@ -53,9 +51,15 @@ export function AuditLogTable({ projectId, revision }: { projectId: string; revi
               {audit.data.data.map((event) => (
                 <li
                   key={event.id}
-                  className="flex min-w-0 flex-col gap-1 py-3 sm:flex-row sm:justify-between sm:gap-4"
+                  className="grid min-w-0 grid-cols-[auto_minmax(0,1fr)] items-start gap-x-3 gap-y-1 py-3 sm:grid-cols-[auto_minmax(0,1fr)_auto]"
                 >
-                  <div className="min-w-0 [overflow-wrap:anywhere]">
+                  <span
+                    className="grid size-8 place-items-center rounded-[var(--radius)] bg-muted text-muted-foreground"
+                    aria-hidden="true"
+                  >
+                    <History className="size-4" />
+                  </span>
+                  <div className="min-w-0 wrap-anywhere">
                     <p className="text-sm font-medium">
                       {actions[event.action] ?? event.action.replaceAll('_', ' ')}
                     </p>
@@ -70,7 +74,7 @@ export function AuditLogTable({ projectId, revision }: { projectId: string; revi
                     )}
                   </div>
                   <time
-                    className="shrink-0 text-xs tabular-nums text-muted-foreground"
+                    className="col-start-2 text-xs tabular-nums text-muted-foreground sm:col-start-3"
                     dateTime={event.createdAt}
                   >
                     {dateFormat.format(new Date(event.createdAt))}

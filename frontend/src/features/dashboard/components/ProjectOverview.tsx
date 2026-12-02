@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { EmptyState } from '@/components/common/EmptyState';
 import { ErrorState } from '@/components/common/ErrorState';
@@ -32,10 +33,23 @@ export function ProjectOverview({
   });
 
   return (
-    <section aria-labelledby="project-overview" className="min-w-0 space-y-4">
-      <h2 id="project-overview" className="text-section-title">
-        Project overview
-      </h2>
+    <section
+      aria-labelledby="project-overview"
+      className="dashboard-project min-w-0 space-y-5 border border-border bg-card p-4 sm:p-5"
+    >
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border pb-4">
+        <h2 id="project-overview" className="text-section-title">
+          Project overview
+        </h2>
+        {projectId && (
+          <Link
+            to={`/projects/${projectId}/board`}
+            className="text-sm font-medium text-action-link hover:underline"
+          >
+            Open board
+          </Link>
+        )}
+      </div>
       {projects.isPending && <LoadingState label="Loading projects for overview" variant="list" />}
       {projects.isError && (
         <ErrorState
@@ -48,7 +62,7 @@ export function ProjectOverview({
       {projects.isSuccess && (
         <>
           {projectId ? (
-            <div className="grid max-w-sm gap-1.5">
+            <div className="grid min-w-0 max-w-sm gap-1.5">
               <label htmlFor="overview-project" className="text-sm font-medium">
                 Project
               </label>

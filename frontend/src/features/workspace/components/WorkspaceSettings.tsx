@@ -93,7 +93,7 @@ export function WorkspaceSettings() {
   }
 
   return (
-    <div className="w-full min-w-0 space-y-6 px-page-gutter py-6">
+    <div className="workspace-page">
       <PageHeader
         title="Workspace settings"
         description="Manage workspace access and membership."
@@ -107,8 +107,11 @@ export function WorkspaceSettings() {
         }
       />
       <div className="grid min-w-0 items-start gap-5 lg:grid-cols-[minmax(14rem,18rem)_minmax(0,1fr)]">
-        <section className="space-y-4 rounded-[var(--radius-md)] border border-border bg-card p-4">
-          <h2 className="text-section-title">Workspaces</h2>
+        <section
+          aria-label="Workspace directory"
+          className="workspace-panel space-y-4 lg:sticky lg:top-4"
+        >
+          <h2 className="text-section-title border-b border-border pb-3">Workspaces</h2>
           {workspaces.isPending && <LoadingState label="Loading workspaces" />}
           {workspaces.isError && (
             <ErrorState
@@ -163,7 +166,7 @@ export function WorkspaceSettings() {
 
         {workspaceId && (
           <div className="min-w-0 space-y-5">
-            <section className="space-y-3 rounded-[var(--radius-md)] border border-border bg-card p-4 sm:p-5">
+            <section className="workspace-panel space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border pb-3">
                 <div className="min-w-0 space-y-0.5">
                   <h2 className="text-section-title">Members</h2>
@@ -198,7 +201,7 @@ export function WorkspaceSettings() {
                 ))}
             </section>
             {canInvite && (
-              <section className="space-y-3 rounded-[var(--radius-md)] border border-border bg-card p-4 sm:p-5">
+              <section className="workspace-panel space-y-3">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div className="space-y-0.5">
                     <h2 className="text-section-title">Invitations</h2>

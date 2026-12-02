@@ -96,7 +96,7 @@ export function AiPlanner() {
   const revision = useAuthStore((store) => store.sessionRevision);
   const { workspace } = useShellContext();
   return (
-    <div className="w-full min-w-0 space-y-6 px-page-gutter py-6">
+    <div className="workspace-page">
       <PageHeader title="AI Planner" description={workspace?.name} />
       {workspace ? (
         <WorkspacePlanner

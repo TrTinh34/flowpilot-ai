@@ -21,14 +21,14 @@ export function EmptyState({
   return (
     <section
       className={cn(
-        'flex flex-col items-start gap-2.5 rounded-[var(--radius-md)] border border-border bg-card',
-        compact ? 'p-4' : 'p-6',
+        'flex min-w-0 flex-col items-start gap-3 rounded-[var(--radius-md)]',
+        compact ? 'bg-muted/60 p-3 sm:p-4' : 'workspace-panel border-dashed',
       )}
     >
-      <span className="grid size-9 place-items-center rounded-[var(--radius)] border border-border bg-muted text-muted-foreground">
+      <span className="grid size-9 place-items-center rounded-[var(--radius)] bg-nav-selected text-nav-selected-foreground">
         <Icon className="size-4" aria-hidden="true" />
       </span>
-      <div className="space-y-1">
+      <div className="min-w-0 space-y-1 wrap-anywhere">
         <Heading className={compact ? 'text-card-title font-semibold' : 'text-section-title'}>
           {title}
         </Heading>

@@ -1,13 +1,12 @@
 import { useId, useRef, useState, type FormEvent } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { Link } from 'react-router-dom';
 import { useAuthStore } from '@/app/store/auth.store';
 import { Avatar } from '@/components/common/Avatar';
 import { EmptyState } from '@/components/common/EmptyState';
 import { ErrorState } from '@/components/common/ErrorState';
 import { FormErrorBanner } from '@/components/common/FormErrorBanner';
 import { LoadingState } from '@/components/common/LoadingState';
-import { PageHeader } from '@/components/common/PageHeader';
+import { ProjectWorkspaceHeader } from '@/features/project/components/ProjectWorkspaceHeader';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Dialog } from '@/components/ui/dialog';
@@ -100,34 +99,8 @@ export function ProjectSettings({ projectId }: { projectId: string }) {
   }
 
   return (
-    <div className="w-full min-w-0 space-y-6 px-page-gutter py-6">
-      <PageHeader
-        backLink={{
-          to: workspaceId ? `/workspaces/${workspaceId}/projects` : '/workspaces',
-          label: 'Back to projects',
-        }}
-        title={project?.name ?? 'Project settings'}
-        description={project?.status === 'ARCHIVED' ? 'Archived · read-only' : undefined}
-        badge={
-          project && (
-            <Badge tone={project.status === 'ACTIVE' ? 'success' : 'neutral'}>
-              {project.status === 'ACTIVE' ? 'Active' : 'Archived'}
-            </Badge>
-          )
-        }
-        actions={
-          project && (
-            <>
-              <Button asChild variant="outline">
-                <Link to={`/projects/${project.id}/tasks`}>Project tasks</Link>
-              </Button>
-              <Button asChild variant="outline">
-                <Link to={`/projects/${project.id}/board`}>Open board</Link>
-              </Button>
-            </>
-          )
-        }
-      />
+    <div className="workspace-page">
+      <ProjectWorkspaceHeader project={project} section="settings" />
       {detail.isPending && <LoadingState label="Loading project" variant="detail" />}
       {detail.isError && (
         <ErrorState
@@ -137,8 +110,8 @@ export function ProjectSettings({ projectId }: { projectId: string }) {
         />
       )}
       {project && detail.isSuccess && (
-        <div className="grid items-start gap-5 xl:grid-cols-[minmax(0,1fr)_minmax(18rem,24rem)]">
-          <section className="min-w-0 space-y-4 rounded-[var(--radius-md)] border border-border bg-card p-4 sm:p-5">
+        <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)]">
+          <section className="workspace-panel min-w-0 space-y-4">
             <h2 className="text-section-title">Project members</h2>
             {detail.data.data.length ? (
               <ul className="divide-y divide-border">
@@ -148,7 +121,7 @@ export function ProjectSettings({ projectId }: { projectId: string }) {
                     className="flex min-w-0 flex-wrap items-center gap-3 py-3 first:pt-1 last:pb-1"
                   >
                     <Avatar name={member.user.displayName} size="sm" tone="subtle" />
-                    <span className="min-w-0 flex-1 break-words text-sm font-medium text-foreground">
+                    <span className="min-w-0 flex-1 wrap-anywhere text-sm font-medium text-foreground">
                       {member.user.displayName}
                     </span>
                     <Badge tone={member.role === 'MANAGER' ? 'primary' : 'neutral'}>
@@ -197,7 +170,7 @@ export function ProjectSettings({ projectId }: { projectId: string }) {
             )}
             <FormErrorBanner message={errors.member} />
           </section>
-          <section className="min-w-0 space-y-4 rounded-[var(--radius-md)] border border-border bg-card p-4 sm:p-5">
+          <section className="workspace-panel min-w-0 space-y-4">
             <h2 className="text-section-title">Project details</h2>
             <div className="flex items-center gap-2 text-sm">
               <span className="text-muted-foreground">Status:</span>
@@ -211,7 +184,7 @@ export function ProjectSettings({ projectId }: { projectId: string }) {
                   key={project.name}
                   ref={nameForm}
                   noValidate
-                  className="space-y-3"
+                  className="space-y-4"
                   onSubmit={(event) => {
                     event.preventDefault();
                     save('ACTIVE');

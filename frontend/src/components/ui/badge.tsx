@@ -5,7 +5,7 @@ export type BadgeTone = 'neutral' | 'primary' | 'success' | 'info' | 'warning' |
 
 const toneClasses: Record<BadgeTone, string> = {
   neutral: 'border-border bg-muted text-muted-foreground',
-  primary: 'border-action/25 bg-action/10 text-action-link',
+  primary: 'border-action/25 bg-nav-selected text-nav-selected-foreground',
   success:
     'border-[var(--color-success-border)] bg-[var(--color-success-bg)] text-[var(--success-text)]',
   info: 'border-[var(--color-info-border)] bg-[var(--color-info-bg)] text-[var(--info-text)]',

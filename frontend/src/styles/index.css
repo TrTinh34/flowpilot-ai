@@ -1,16 +1,16 @@
 @import 'tailwindcss';
 
 /* ============================================================
-   FlowPilot AI — Global Design System V2
-   REFINE-03 — Semantic Status/Priority, Shell, Z-index & Focus
+   FlowPilot AI â€” Global Design System Â· Visual A
+   REFINE-03 â€” Semantic Status/Priority, Shell, Z-index & Focus
    ============================================================ */
 
 /* ------------------------------------------------------------
    Tailwind v4 theme: brand + static palette extensions
    ------------------------------------------------------------ */
 @theme static {
-  --color-primary: #6366f1;
-  --color-primary-hover: #4f46e5;
+  --color-primary: #0f766e;
+  --color-primary-hover: #4338ca;
   --color-secondary: #8b5cf6;
   --color-accent-ai: #8b5cf6;
   --color-success: #22c55e;
@@ -35,6 +35,8 @@
   --color-ring: var(--focus-ring);
   --color-sidebar: var(--sidebar-bg);
   --color-sidebar-border: var(--sidebar-border);
+  --color-nav-selected: var(--nav-selected);
+  --color-nav-selected-foreground: var(--nav-selected-foreground);
   --color-action: var(--action-primary);
   --color-action-hover: var(--action-primary-hover);
   --color-action-active: var(--action-primary-active);
@@ -49,25 +51,25 @@
 }
 
 /* ------------------------------------------------------------
-   Light theme — CSS custom properties
+   Light theme â€” CSS custom properties
    ------------------------------------------------------------ */
 :root {
   /* Surfaces */
-  --background: #f8fafc;
+  --background: #f7f8fc;
   --surface: #ffffff;
-  --surface-secondary: #f1f5f9;
-  --border: #e2e8f0;
+  --surface-secondary: #eff1f8;
+  --border: #dce1ed;
   --control-border: #64748b;
 
   /* Text */
-  --foreground: #0f172a;
-  --foreground-secondary: #475569;
-  --foreground-muted: #64748b;
+  --foreground: #171c33;
+  --foreground-secondary: #414a65;
+  --foreground-muted: #4b5571;
 
   /* Brand */
-  --action-primary: #4f46e5;
-  --action-primary-hover: #4338ca;
-  --action-primary-active: #3730a3;
+  --action-primary: #4338ca;
+  --action-primary-hover: #3730a3;
+  --action-primary-active: #312e81;
   --action-foreground: #ffffff;
   --action-link: var(--action-primary);
   --ai-text: #6d28d9;
@@ -93,15 +95,18 @@
   --priority-high-border: #fed7aa;
 
   /* Layout & Shell */
-  --sidebar-bg: var(--surface);
+  --sidebar-bg: #f1f3fa;
+  --nav-selected: #e2e3fb;
+  --nav-selected-foreground: #312e81;
+  color-scheme: light;
   --sidebar-border: var(--border);
-  --sidebar-width: 240px;
+  --sidebar-width: 208px;
   --sidebar-rail-width: 64px;
   --topbar-height: 56px;
   --page-gutter: 1rem;
   --space-section: 1.5rem;
   --space-page-section: 2rem;
-  --duration-ui: 150ms;
+  --duration-ui: 160ms;
   --shadow-popover: 0 4px 12px rgb(15 23 42 / 0.08);
   --shadow-dialog: 0 12px 28px rgb(15 23 42 / 0.16);
 
@@ -121,11 +126,11 @@
   /* Radius */
   --radius-sm: 4px;
   --radius: 6px;
-  --radius-md: 8px;
+  --radius-md: 10px;
   --radius-lg: 12px;
 
   /* Chart colors */
-  --chart-1: #6366f1;
+  --chart-1: #0f766e;
   --chart-2: #8b5cf6;
   --chart-3: #22c55e;
   --chart-4: #f59e0b;
@@ -147,7 +152,7 @@
   --destructive: var(--color-error-text);
   --destructive-hover: #991b1b;
   --destructive-active: #7f1d1d;
-  --destructive-foreground: var(--action-foreground);
+  --destructive-foreground: #ffffff;
   --input: var(--control-border);
   --ring: var(--focus-ring);
 }
@@ -165,17 +170,24 @@
 }
 
 /* ------------------------------------------------------------
-   Dark theme — override CSS custom properties
+   Dark theme â€” override CSS custom properties
    ------------------------------------------------------------ */
 .dark {
   /* Surfaces */
-  --background: #09090b;
-  --surface: #18181b;
-  --surface-secondary: #111113;
-  --border: #27272a;
-  --control-border: #71717a;
-  --action-link: #a5b4fc;
-  --focus-ring: #a5b4fc;
+  --background: #131524;
+  --surface: #1b1e31;
+  --surface-secondary: #171a2c;
+  --border: #363c55;
+  --control-border: #80808a;
+  --action-primary: #a8adff;
+  --action-primary-hover: #ced0ff;
+  --action-primary-active: #949bfa;
+  --action-foreground: #111827;
+  --nav-selected: #2c305c;
+  --nav-selected-foreground: #ced0ff;
+  color-scheme: dark;
+  --action-link: #a8adff;
+  --focus-ring: #a8adff;
   --success-text: #86efac;
   --warning-text: #fcd34d;
   --color-error-text: #fca5a5;
@@ -185,11 +197,11 @@
   --ai-border: #4c1d95;
 
   /* Text */
-  --foreground: #fafafa;
-  --foreground-secondary: #a1a1aa;
-  --foreground-muted: #a1a1aa;
+  --foreground: #eef0ff;
+  --foreground-secondary: #bcc3df;
+  --foreground-muted: #bcc3df;
 
-  /* Semantic — dark adjustments */
+  /* Semantic â€” dark adjustments */
   --color-success-bg: #052e16;
   --color-success-border: #166534;
   --color-warning-bg: #1c1407;
@@ -205,22 +217,22 @@
   --priority-high-border: #9a3412;
 
   /* Layout */
-  --sidebar-bg: #111113;
-  --sidebar-border: #27272a;
+  --sidebar-bg: #171a2c;
+  --sidebar-border: #363c55;
 
-  /* shadcn/ui baseline — dark */
-  --card: #18181b;
-  --card-foreground: #fafafa;
-  --popover: #18181b;
-  --popover-foreground: #fafafa;
-  --primary: #818cf8;
+  /* shadcn/ui baseline â€” dark */
+  --card: #1b1e31;
+  --card-foreground: #eef0ff;
+  --popover: #1b1e31;
+  --popover-foreground: #eef0ff;
+  --primary: #949bfa;
   --primary-foreground: #1e1b4b;
-  --secondary: #27272a;
-  --secondary-foreground: #fafafa;
-  --muted: #27272a;
-  --muted-foreground: #a1a1aa;
-  --accent: #27272a;
-  --accent-foreground: #fafafa;
+  --secondary: #363c55;
+  --secondary-foreground: #eef0ff;
+  --muted: #363c55;
+  --muted-foreground: #bcc3df;
+  --accent: #363c55;
+  --accent-foreground: #eef0ff;
   --destructive: #f87171;
   --destructive-hover: #fca5a5;
   --destructive-active: #fecaca;
@@ -230,7 +242,7 @@
 }
 
 /* ------------------------------------------------------------
-   Root and app shell — ensure full-viewport coverage.
+   Root and app shell â€” ensure full-viewport coverage.
    ------------------------------------------------------------ */
 html,
 body {
@@ -274,7 +286,7 @@ body {
 }
 
 /* ------------------------------------------------------------
-   Focus styles — visible for keyboard navigation (WCAG 2.2)
+   Focus styles â€” visible for keyboard navigation (WCAG 2.2)
    ------------------------------------------------------------ */
 :focus-visible {
   outline: var(--focus-ring-width) solid var(--focus-ring);
@@ -297,6 +309,18 @@ body {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+@media (pointer: coarse) {
+  [data-slot='button']:not([data-variant='link']),
+  [data-slot='input'],
+  [data-slot='select'] {
+    min-height: 2.75rem;
+  }
+
+  [data-slot='button'][data-size^='icon'] {
+    min-width: 2.75rem;
   }
 }
 
@@ -325,15 +349,27 @@ body {
 }
 
 .text-card-title {
-  font-size: 0.9375rem;
-  line-height: 1.5;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
   font-weight: 500;
 }
 
 .text-body {
-  font-size: 1rem;
-  line-height: 1.5rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
   font-weight: 400;
+}
+
+.text-editor {
+  font-size: 0.9375rem;
+  line-height: 1.5rem;
+}
+
+.text-metric {
+  font-size: 1.75rem;
+  line-height: 2rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
 }
 
 .text-secondary {
@@ -351,7 +387,7 @@ body {
 }
 
 /* ------------------------------------------------------------
-   Visually hidden — for screen readers
+   Visually hidden â€” for screen readers
    ------------------------------------------------------------ */
 .sr-only {
   position: absolute;
@@ -363,4 +399,139 @@ body {
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
   border-width: 0;
+}
+
+/* Workspace layout and reusable record surfaces. */
+.workspace-page {
+  width: 100%;
+  max-width: var(--workspace-page-max, 105rem);
+  min-width: 0;
+  margin-inline: auto;
+  padding: 1.5rem var(--page-gutter) 2.5rem;
+}
+.workspace-page > * + * {
+  margin-block-start: 1.375rem;
+}
+.workspace-page-header {
+  padding-block: 0.375rem 1.125rem;
+}
+.workspace-page-header h1 {
+  letter-spacing: -0.038em;
+}
+.workspace-topbar {
+  background: var(--surface);
+}
+.workspace-sidebar {
+  background: var(--sidebar-bg);
+}
+.workspace-section-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+.workspace-panel,
+.record-list,
+.dashboard-project {
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+}
+.workspace-panel {
+  padding: clamp(0.875rem, 2vw, 1.25rem);
+}
+.workspace-toolbar {
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  padding: 0.75rem;
+}
+.workspace-column-labels {
+  background: var(--muted);
+  color: var(--muted-foreground);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+.dashboard-workspace-grid {
+  display: grid;
+  min-width: 0;
+  gap: 1rem;
+}
+.dashboard-progress {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+}
+.dashboard-progress strong {
+  font-size: 1.25rem;
+}
+.dashboard-progress__detail {
+  display: block;
+  color: var(--muted-foreground);
+  font-size: 0.8125rem;
+}
+.dashboard-progress__ring {
+  width: clamp(3.5rem, 7vw, 6rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  position: relative;
+  flex: none;
+}
+.dashboard-progress__ring::after {
+  position: absolute;
+  inset: 0.65rem;
+  border-radius: inherit;
+  background: var(--surface);
+  content: '';
+}
+@media (min-width: 68rem) {
+  .dashboard-workspace-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-slot='dialog-content'][data-state='open'],
+  .workspace-sidebar[data-state='open'] {
+    animation: workspace-dialog-enter 160ms ease-out both;
+  }
+}
+@keyframes workspace-dialog-enter {
+  from {
+    opacity: 0.4;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.dashboard-metrics > * {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+.dashboard-project {
+  grid-column: 1 / -1;
+}
+.task-table {
+  width: 100%;
+  min-width: 38rem;
+  text-align: start;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+.task-table th,
+.task-table td {
+  padding: 0.625rem 0.75rem;
+  text-align: start;
+  border-bottom: 1px solid var(--border);
+}
+.task-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+.task-table tbody tr:hover,
+.task-table tbody tr:focus-within {
+  background: var(--muted);
 }

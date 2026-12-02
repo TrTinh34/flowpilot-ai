@@ -164,7 +164,7 @@ export function AttachmentUploader({ taskId, canWrite }: { taskId: string; canWr
         <EmptyState compact icon={Paperclip} title="No attachments yet." />
       )}
       {visible.length > 0 && (
-        <ul className="divide-y divide-border rounded-[var(--radius-md)] border border-border bg-card px-4">
+        <ul className="record-list divide-y divide-border px-3">
           {visible.map((file) => {
             const isImage = file.mimeType.startsWith('image/');
             const Icon = isImage ? ImageIcon : FileText;

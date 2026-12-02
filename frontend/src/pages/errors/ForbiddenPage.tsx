@@ -4,7 +4,7 @@ import { Button } from '@/components/ui/button';
 
 export function ForbiddenPage() {
   return (
-    <main className="flex min-h-dvh w-full flex-col items-center justify-center gap-4 px-page-gutter text-center">
+    <main className="flex min-h-dvh w-full flex-col items-start justify-center gap-4 bg-background px-page-gutter sm:mx-auto sm:max-w-xl">
       <span className="grid size-12 place-items-center rounded-full border border-[var(--color-error-border)] bg-[var(--color-error-bg)] text-[var(--color-error-text)]">
         <ShieldAlert className="size-6" aria-hidden="true" />
       </span>

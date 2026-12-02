@@ -52,11 +52,11 @@ export function ProjectsForWorkspace({ workspaceId }: { workspaceId: string }) {
   }
 
   return (
-    <div className="w-full min-w-0 space-y-6 px-page-gutter py-6">
+    <div className="workspace-page">
       <PageHeader
         backLink={{ to: `/workspaces?workspace=${workspaceId}`, label: 'Back to workspace' }}
         title={directory.data ? `Projects · ${directory.data.workspace.name}` : 'Projects'}
-        description="Browse projects and open their tasks or settings."
+        description="Browse projects and open their overview, tasks, or board."
         actions={
           canCreate && <CreateProjectDialog members={directory.data.data} onCreate={create} />
         }
@@ -68,7 +68,7 @@ export function ProjectsForWorkspace({ workspaceId }: { workspaceId: string }) {
           onRetry={() => void directory.refetch()}
         />
       )}
-      {projects.isPending && <LoadingState label="Loading projects" variant="cards" />}
+      {projects.isPending && <LoadingState label="Loading projects" variant="list" />}
       {projects.isError && (
         <ErrorState
           title="Could not load projects"
@@ -79,8 +79,8 @@ export function ProjectsForWorkspace({ workspaceId }: { workspaceId: string }) {
       {projects.isSuccess &&
         (pageProjects.length > 0 ? (
           <section className="space-y-4" aria-label="Workspace projects">
-            <div className="flex flex-wrap items-end gap-3 rounded-[var(--radius-md)] border border-border bg-card p-3">
-              <div className="grid w-full min-w-0 gap-1.5 sm:max-w-xs">
+            <div className="workspace-toolbar grid gap-3 sm:grid-cols-[minmax(0,22rem)_minmax(10rem,14rem)] sm:items-end">
+              <div className="grid w-full min-w-0 gap-1.5">
                 <Label htmlFor={searchId} className="text-xs font-medium text-muted-foreground">
                   Search this page
                 </Label>
@@ -100,7 +100,7 @@ export function ProjectsForWorkspace({ workspaceId }: { workspaceId: string }) {
                   />
                 </div>
               </div>
-              <div className="grid min-w-[10rem] gap-1.5">
+              <div className="grid min-w-0 gap-1.5">
                 <Label htmlFor={statusId} className="text-xs font-medium text-muted-foreground">
                   Project status
                 </Label>
@@ -120,11 +120,21 @@ export function ProjectsForWorkspace({ workspaceId }: { workspaceId: string }) {
               {matching.length} of {pageProjects.length} projects on this page
             </p>
             {matching.length > 0 ? (
-              <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-                {matching.map((project) => (
-                  <ProjectCard key={project.id} project={project} />
-                ))}
-              </ul>
+              <div className="record-list">
+                <div
+                  aria-hidden="true"
+                  className="workspace-column-labels grid grid-cols-[1fr_auto] rounded-t-[var(--radius-md)] border-b border-border px-3 py-2 sm:grid-cols-[minmax(0,1fr)_7rem_9rem] sm:px-4"
+                >
+                  <span>Project</span>
+                  <span>Status</span>
+                  <span className="hidden sm:block">Views</span>
+                </div>
+                <ul className="divide-y divide-border">
+                  {matching.map((project) => (
+                    <ProjectCard key={project.id} project={project} />
+                  ))}
+                </ul>
+              </div>
             ) : (
               <EmptyState
                 compact

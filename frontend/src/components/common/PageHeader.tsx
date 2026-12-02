@@ -16,25 +16,27 @@ export function PageHeader({
   badge?: ReactNode;
 }) {
   return (
-    <header className="space-y-2">
+    <header className="workspace-page-header min-w-0 space-y-3 border-b border-border">
       {backLink && (
         <Link
           to={backLink.to}
-          className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground transition-colors hover:text-action-link"
+          className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground transition-colors duration-[var(--duration-ui)] hover:text-action-link hover:underline"
         >
           <ArrowLeft className="size-3.5" aria-hidden="true" />
           <span>{backLink.label}</span>
         </Link>
       )}
-      <div className="flex flex-wrap items-start justify-between gap-4">
-        <div className="min-w-0 space-y-1">
+      <div className="flex flex-wrap items-start justify-between gap-x-6 gap-y-3">
+        <div className="min-w-0 flex-[1_1_16rem] space-y-1">
           <div className="flex flex-wrap items-center gap-2.5">
-            <h1 className="text-page-title break-words">{title}</h1>
+            <h1 className="text-page-title min-w-0 wrap-anywhere">{title}</h1>
             {badge}
           </div>
           {description && <p className="text-secondary">{description}</p>}
         </div>
-        {actions && <div className="flex max-w-full flex-wrap items-center gap-2">{actions}</div>}
+        {actions && (
+          <div className="flex max-w-full flex-wrap items-center gap-2 sm:pt-1">{actions}</div>
+        )}
       </div>
     </header>
   );

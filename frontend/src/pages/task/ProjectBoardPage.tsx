@@ -1,17 +1,15 @@
 import axios from 'axios';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { Settings } from 'lucide-react';
-import { Link, useParams } from 'react-router-dom';
+import { useParams } from 'react-router-dom';
 import { useAuthStore } from '@/app/store/auth.store';
 import { ErrorState } from '@/components/common/ErrorState';
 import { FormErrorBanner } from '@/components/common/FormErrorBanner';
 import { LoadingState } from '@/components/common/LoadingState';
-import { PageHeader } from '@/components/common/PageHeader';
-import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
+import { ProjectWorkspaceHeader } from '@/features/project/components/ProjectWorkspaceHeader';
+import { CreateProjectTask } from '@/features/task/components/CreateProjectTask';
 import { loadBoardTasks, moveBoardTask } from '@/features/board/api/board.api';
-import { KanbanBoard } from '@/features/board/components/KanbanBoard';
 import { boardColumns } from '@/features/board/types/board.types';
+import { KanbanBoard } from '@/features/board/components/KanbanBoard';
 import { getProjectMembers } from '@/features/project/api/project.api';
 import { projectOverviewKey } from '@/features/dashboard/api/dashboard.api';
 import type { Task, TaskStatus } from '@/features/task/types/task.types';
@@ -88,27 +86,22 @@ function ProjectBoard({ projectId }: { projectId: string }) {
     move.error.response?.data?.code === 'TASK_VERSION_CONFLICT';
 
   return (
-    <div className="w-full min-w-0 space-y-5 px-page-gutter py-6">
-      <PageHeader
-        backLink={{ to: `/projects/${projectId}/tasks`, label: 'Project tasks' }}
-        title="Kanban"
-        description={access.data?.project.name}
-        badge={
-          access.data?.project.status === 'ARCHIVED' && (
-            <Badge tone="neutral">Archived · read-only</Badge>
-          )
-        }
+    <div className="workspace-page">
+      <ProjectWorkspaceHeader
+        project={access.data?.project}
+        section="board"
         actions={
-          <Button asChild variant="outline">
-            <Link to={`/projects/${projectId}`}>
-              <Settings aria-hidden="true" />
-              Project settings
-            </Link>
-          </Button>
+          access.isSuccess &&
+          access.data.canManage &&
+          access.data.project.status === 'ACTIVE' && (
+            <CreateProjectTask projectId={projectId} members={access.data.data} />
+          )
         }
       />
       {(board.isPending || access.isPending) && (
-        <LoadingState label="Loading board" variant="board" />
+        <div className="min-w-0 overflow-x-auto">
+          <LoadingState label="Loading board" variant="board" />
+        </div>
       )}
       {(board.isError || access.isError) && (
         <ErrorState

@@ -18,7 +18,7 @@ function Input({ className, type, controlSize = 'default', ...props }: InputProp
       data-slot="input"
       className={cn(
         'w-full min-w-0 rounded-[var(--radius)] border border-input bg-card text-foreground placeholder:text-muted-foreground',
-        'transition-colors duration-[var(--duration-ui)] ease-ui focus-visible:border-ring focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring',
+        'transition-colors duration-[var(--duration-ui)] ease-ui enabled:hover:border-ring focus-visible:border-ring focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring',
         'aria-invalid:border-danger-action disabled:cursor-not-allowed disabled:bg-muted disabled:opacity-60',
         'file:inline-flex file:h-7 file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground',
         sizeClasses[controlSize],

@@ -52,7 +52,7 @@ export function TaskForm({ initial, members, onSubmit, pending, label }: Props) 
   }
 
   return (
-    <form className="grid max-w-xl gap-4" noValidate onSubmit={submit}>
+    <form className="grid min-w-0 max-w-xl gap-4" noValidate onSubmit={submit}>
       <FieldLabel label="Task title" htmlFor={titleId}>
         <Input
           id={titleId}
@@ -80,11 +80,12 @@ export function TaskForm({ initial, members, onSubmit, pending, label }: Props) 
           id={descriptionId}
           name="description"
           rows={3}
+          className="text-editor"
           defaultValue={initial?.description}
           placeholder="Add context, acceptance notes, or links…"
         />
       </FieldLabel>
-      <div className="grid gap-3 sm:grid-cols-3">
+      <div className="grid min-w-0 gap-3 md:grid-cols-3">
         <FieldLabel label="Priority" htmlFor={priorityId}>
           <Select id={priorityId} name="priority" defaultValue={initial?.priority ?? 'MEDIUM'}>
             {taskPriorities.map((priority) => (
@@ -113,7 +114,7 @@ export function TaskForm({ initial, members, onSubmit, pending, label }: Props) 
           />
         </FieldLabel>
       </div>
-      <div className="flex justify-start">
+      <div className="flex justify-start border-t border-border pt-3">
         <Button type="submit" disabled={pending}>
           {pending ? 'Saving…' : label}
         </Button>

@@ -9,7 +9,8 @@ import { Label } from '@/components/ui/label';
 import { Select } from '@/components/ui/select';
 import type { Task } from '../types/task.types';
 import { taskPriorities, taskStatusLabels } from '../types/task.types';
-import { TaskMetadata } from './TaskMetadata';
+import { PriorityBadge } from '@/components/common/PriorityBadge';
+import { StatusBadge } from '@/components/common/StatusBadge';
 
 export function TaskList({
   tasks,
@@ -37,7 +38,7 @@ export function TaskList({
   return (
     <section aria-label="Task list" className="space-y-4">
       <div
-        className="grid gap-3 rounded-[var(--radius-md)] border border-border bg-card p-3 sm:grid-cols-[minmax(0,1fr)_auto_auto] sm:items-end"
+        className="workspace-toolbar grid gap-3 sm:grid-cols-[minmax(0,1fr)_auto_auto] sm:items-end"
         aria-describedby={summaryId}
       >
         <div className="grid min-w-0 gap-1.5">
@@ -103,47 +104,77 @@ export function TaskList({
         {visible.length} of {tasks.length} tasks on this page
       </p>
       {visible.length > 0 ? (
-        <ul className="divide-y divide-border rounded-[var(--radius-md)] border border-border bg-card">
-          {visible.map((task) => {
-            const assigneeName = task.assigneeId
-              ? (assignees?.get(task.assigneeId) ?? 'Assigned member')
-              : 'Unassigned';
-            return (
-              <li
-                key={task.id}
-                className="flex min-w-0 flex-col gap-2.5 px-4 py-3.5 transition-colors duration-[var(--duration-ui)] hover:bg-muted/40 md:flex-row md:items-center md:justify-between"
-              >
-                <div className="min-w-0 space-y-1">
-                  <Link
-                    to={`/tasks/${task.id}`}
-                    className="block break-words text-sm font-semibold text-foreground transition-colors hover:text-action-link hover:underline"
-                  >
-                    {task.title}
-                  </Link>
-                  <div className="flex flex-wrap items-center gap-3 text-xs text-muted-foreground">
-                    {showProject && (
+        <div
+          className="record-list overflow-x-auto"
+          role="region"
+          aria-label="Task table"
+          tabIndex={0}
+        >
+          <table className="task-table text-sm" aria-label="Tasks on this page">
+            <thead className="workspace-column-labels">
+              <tr>
+                <th scope="col">Task</th>
+                {showProject && <th scope="col">Project</th>}
+                <th scope="col">Status</th>
+                <th scope="col">Priority</th>
+                {assignees && <th scope="col">Assignee</th>}
+                <th scope="col">Due date</th>
+              </tr>
+            </thead>
+            <tbody>
+              {visible.map((task) => {
+                const assigneeName = task.assigneeId
+                  ? (assignees?.get(task.assigneeId) ?? 'Assigned member')
+                  : 'Unassigned';
+                return (
+                  <tr key={task.id}>
+                    <td className="w-full min-w-40 wrap-anywhere">
                       <Link
-                        to={`/projects/${task.projectId}`}
-                        className="inline-flex items-center gap-1 font-medium text-action-link hover:underline"
-                        aria-label={`Open project for ${task.title}`}
+                        to={`/tasks/${task.id}`}
+                        className="font-semibold hover:text-action-link hover:underline"
                       >
-                        <FolderKanban className="size-3.5" aria-hidden="true" />
-                        Open project
+                        {task.title}
                       </Link>
+                    </td>
+                    {showProject && (
+                      <td className="whitespace-nowrap">
+                        <Link
+                          to={`/projects/${task.projectId}`}
+                          className="inline-flex items-center gap-1.5 font-medium text-action-link hover:underline"
+                          aria-label={`Open project for ${task.title}`}
+                        >
+                          <FolderKanban className="size-3.5" aria-hidden="true" />
+                          Open project
+                        </Link>
+                      </td>
                     )}
+                    <td className="whitespace-nowrap">
+                      <StatusBadge status={task.status} />
+                    </td>
+                    <td className="whitespace-nowrap">
+                      <PriorityBadge priority={task.priority} />
+                    </td>
                     {assignees && (
-                      <span className="inline-flex items-center gap-1.5">
-                        {task.assigneeId && <Avatar name={assigneeName} size="xs" />}
-                        <span>{assigneeName}</span>
-                      </span>
+                      <td className="min-w-28">
+                        <span className="inline-flex items-center gap-1.5 wrap-anywhere">
+                          {task.assigneeId && <Avatar name={assigneeName} size="xs" />}
+                          {assigneeName}
+                        </span>
+                      </td>
                     )}
-                  </div>
-                </div>
-                <TaskMetadata task={task} />
-              </li>
-            );
-          })}
-        </ul>
+                    <td className="whitespace-nowrap tabular-nums text-muted-foreground">
+                      {task.dueDate ? (
+                        <time dateTime={task.dueDate}>Due {task.dueDate.slice(0, 10)}</time>
+                      ) : (
+                        '—'
+                      )}
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
       ) : (
         <EmptyState
           compact

@@ -11,6 +11,7 @@ interface Props {
   task: Task;
   canMove: boolean;
   pending: boolean;
+  dragging: boolean;
   index: number;
   count: number;
   onMove: (status: TaskStatus, position?: number) => void;
@@ -26,6 +27,7 @@ export function KanbanCard({
   task,
   canMove,
   pending,
+  dragging,
   index,
   count,
   onMove,
@@ -41,7 +43,8 @@ export function KanbanCard({
 
   return (
     <li
-      className="min-w-0 space-y-2.5 rounded-[var(--radius-md)] border border-border bg-card p-3 shadow-xs transition-colors duration-[var(--duration-ui)] hover:border-control-border/60 data-[drop-target=true]:border-action data-[drop-target=true]:ring-2 data-[drop-target=true]:ring-action"
+      className="min-w-0 space-y-2 rounded-[var(--radius-md)] border border-border bg-card p-3 data-[dragging=true]:opacity-60 transition-colors duration-[var(--duration-ui)] hover:border-input data-[drop-target=true]:border-action data-[drop-target=true]:ring-2 data-[drop-target=true]:ring-action"
+      data-dragging={dragging}
       data-drop-target={dropTarget}
       draggable={enabled}
       onDragStart={(event) => {
@@ -74,18 +77,18 @@ export function KanbanCard({
         )}
         <Link
           to={`/tasks/${task.id}`}
-          className="min-w-0 flex-1 break-words text-sm font-semibold leading-snug text-foreground transition-colors hover:text-action-link hover:underline"
+          className="min-w-0 flex-1 wrap-anywhere text-sm font-semibold leading-snug text-foreground transition-colors hover:text-action-link hover:underline"
         >
           {task.title}
         </Link>
       </div>
       <TaskMetadata task={task} showStatus={false} />
-      <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
+      <div className="flex items-center gap-1.5 border-t border-border pt-2 text-xs text-muted-foreground">
         {task.assigneeId && <Avatar name={resolvedAssignee} size="xs" />}
-        <span className="min-w-0 truncate">{resolvedAssignee}</span>
+        <span className="min-w-0 wrap-anywhere">{resolvedAssignee}</span>
       </div>
       {canMove && (
-        <div className="flex flex-nowrap items-center gap-1.5 border-t border-border pt-2">
+        <div className="flex flex-nowrap items-center gap-1.5 rounded-[var(--radius)] border border-border bg-card p-1">
           <label className="sr-only" htmlFor={`move-${task.id}`}>
             Move {task.title} to column
           </label>

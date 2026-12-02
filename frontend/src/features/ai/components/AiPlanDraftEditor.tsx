@@ -55,9 +55,9 @@ export function AiPlanDraftEditor({
           <fieldset
             key={field.id}
             disabled={confirming}
-            className="min-w-0 space-y-3 rounded-[var(--radius-md)] border border-border bg-card p-4"
+            className="min-w-0 space-y-3 border-t border-border bg-muted/60 px-3 pb-4 sm:px-4"
           >
-            <legend className="px-1 text-sm font-semibold">Task {index + 1}</legend>
+            <legend className="mb-2 px-2 text-sm font-semibold">Task {index + 1}</legend>
             <FieldLabel label="Title" htmlFor={`${prefix}-title`}>
               <Input
                 id={`${prefix}-title`}

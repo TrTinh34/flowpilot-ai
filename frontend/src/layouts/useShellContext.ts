@@ -60,7 +60,9 @@ export function useShellContext() {
       ? 'Board'
       : projectRoute?.params['*'] === 'tasks'
         ? 'Tasks'
-        : 'Project settings';
+        : projectRoute?.params['*'] === 'overview'
+          ? 'Project overview'
+          : 'Project settings';
 
   return {
     workspaces,

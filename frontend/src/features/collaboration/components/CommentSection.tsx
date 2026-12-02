@@ -112,10 +112,7 @@ export function CommentSection({ taskId, canWrite, members }: Props) {
         </Button>
       )}
       {canWrite && (
-        <form
-          onSubmit={submit}
-          className="space-y-3 rounded-[var(--radius-md)] border border-border bg-card p-4"
-        >
+        <form onSubmit={submit} className="space-y-3 rounded-[var(--radius-md)] bg-muted p-3">
           <div className="grid gap-1.5">
             <Label htmlFor={inputId}>Add a comment</Label>
             <Textarea
@@ -129,7 +126,7 @@ export function CommentSection({ taskId, canWrite, members }: Props) {
             />
           </div>
           {members.length > 0 && (
-            <details className="rounded-[var(--radius)] border border-border bg-muted/40 px-3 py-2">
+            <details className="rounded-[var(--radius)] bg-muted px-3 py-2">
               <summary className="flex cursor-pointer items-center justify-between gap-2 text-sm font-medium text-foreground">
                 Mention project members
                 {mentionIds.length > 0 && <Badge tone="primary">{mentionIds.length}</Badge>}

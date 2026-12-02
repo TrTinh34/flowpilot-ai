@@ -26,7 +26,7 @@ export function FormErrorBanner({ message, className }: FormErrorBannerProps) {
       ref={banner}
       tabIndex={-1}
       className={cn(
-        'flex items-start gap-2.5 rounded-md border px-3.5 py-3',
+        'flex items-start gap-2.5 rounded-[var(--radius)] border px-3.5 py-3',
         'border-[var(--color-error-border)] bg-[var(--color-error-bg)]',
         className,
       )}

@@ -63,7 +63,7 @@ export function NotificationBell() {
         onClick={() => setOpen((v) => !v)}
         aria-label={`Notifications${unreadCount > 0 ? `, ${unreadCount} unread` : ''}`}
         aria-expanded={open}
-        className="relative"
+        className="relative max-lg:size-11"
       >
         <Bell aria-hidden="true" />
         {unreadCount > 0 && (

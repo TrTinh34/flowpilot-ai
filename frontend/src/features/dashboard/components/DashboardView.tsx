@@ -1,14 +1,23 @@
 import { useQuery } from '@tanstack/react-query';
-import { CheckCircle2, CheckSquare, Clock, Columns3, FolderKanban, ListTodo } from 'lucide-react';
+import {
+  CheckCircle2,
+  CircleAlert,
+  CheckSquare,
+  Clock,
+  Columns3,
+  FolderKanban,
+  ListTodo,
+  Sparkles,
+} from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useAuthStore } from '@/app/store/auth.store';
 import { EmptyState } from '@/components/common/EmptyState';
 import { ErrorState } from '@/components/common/ErrorState';
 import { LoadingState } from '@/components/common/LoadingState';
-import { PageHeader } from '@/components/common/PageHeader';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { ProjectOverview } from './ProjectOverview';
+import { PageHeader } from '@/components/common/PageHeader';
 import { DashboardDemo } from '@/features/dashboard/components/DashboardDemo';
 import { StatCard } from '@/features/dashboard/components/StatCard';
 import { listProjects } from '@/features/project/api/project.api';
@@ -42,126 +51,79 @@ export function DashboardView() {
     ...assigned.filter((task) => task.status === 'DONE'),
   ].slice(0, 5);
   const projectList = projects.data?.data ?? [];
-  const activeProjectCount = projectList.filter(({ status }) => status === 'ACTIVE').length;
+  const today = new Date().toISOString().slice(0, 10);
+  const overdueCount = due.filter(({ dueDate }) => dueDate && dueDate.slice(0, 10) < today).length;
 
   return (
-    <div className="w-full min-w-0 space-y-6 px-page-gutter py-6">
+    <div className="workspace-page dashboard-page">
       <PageHeader
-        title="Dashboard"
+        title="Workspace Dashboard"
         description={workspace?.name}
         actions={
           <>
             <Button asChild variant="outline">
-              {workspaceId ? (
-                <Link to={`/workspaces/${workspaceId}/projects`}>Projects</Link>
-              ) : (
-                <Link to="/workspaces">Workspaces</Link>
-              )}
+              <Link to="/my-tasks">Open My Tasks</Link>
             </Button>
             <Button asChild>
-              <Link to="/my-tasks">Open My Tasks</Link>
+              <Link to="/ai/planner">
+                <Sparkles aria-hidden="true" /> Open AI Planner
+              </Link>
             </Button>
           </>
         }
       />
-
-      {(myTasks.isSuccess || projects.isSuccess) && (
-        <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-          <StatCard
-            label="Assigned to me"
-            value={assigned.length}
-            hint="Current page"
-            icon={ListTodo}
-          />
-          <StatCard
-            label="Open tasks"
-            value={openTasks.length}
-            hint={`${due.length} with due date`}
-            icon={Clock}
-            toneClass="bg-[var(--color-info-bg)] text-[var(--info-text)]"
-          />
-          <StatCard
-            label="Completed"
-            value={completedCount}
-            hint="Current page"
-            icon={CheckCircle2}
-            toneClass="bg-[var(--color-success-bg)] text-[var(--success-text)]"
-          />
-          <StatCard
-            label="Workspace projects"
-            value={projectList.length}
-            hint={workspaceId ? `${activeProjectCount} active on page` : 'Select a workspace'}
-            icon={FolderKanban}
-          />
-        </div>
-      )}
-
-      {workspaceId && (
-        <ProjectOverview
-          key={`${revision}:${workspaceId}`}
-          workspaceId={workspaceId}
-          revision={revision}
+      <section
+        aria-label="Workspace metrics"
+        className="dashboard-metrics grid grid-cols-2 gap-3 lg:grid-cols-4"
+      >
+        <StatCard
+          label="Assigned to me"
+          value={myTasks.isSuccess ? assigned.length : undefined}
+          hint="Current page"
+          icon={ListTodo}
         />
-      )}
-
-      <div className="grid items-start gap-5 lg:grid-cols-2">
-        <section
-          aria-labelledby="dashboard-my-tasks"
-          className="min-w-0 rounded-[var(--radius-md)] border border-border bg-card p-4 sm:p-5"
-        >
-          <div className="flex items-center justify-between gap-2">
-            <h2 id="dashboard-my-tasks" className="text-section-title">
-              My Tasks
-            </h2>
-            {myTasks.isSuccess && assigned.length > 0 && (
-              <Link to="/my-tasks" className="text-xs font-medium text-action-link hover:underline">
-                View all
-              </Link>
-            )}
-          </div>
-          {myTasks.isPending && (
-            <div className="mt-3">
-              <LoadingState label="Loading assigned tasks" variant="list" />
-            </div>
-          )}
-          {myTasks.isError && (
-            <div className="mt-3">
-              <ErrorState
-                title="Could not load assigned tasks"
-                message={extractApiErrorMessage(myTasks.error)}
-                onRetry={() => void myTasks.refetch()}
-              />
-            </div>
-          )}
-          {myTasks.isSuccess &&
-            (preview.length ? (
-              <ul className="mt-3 divide-y divide-border">
-                {preview.map((task) => (
-                  <li
-                    key={task.id}
-                    className="flex min-w-0 flex-col gap-2 py-3 sm:flex-row sm:items-center sm:justify-between"
-                  >
-                    <Link
-                      to={`/tasks/${task.id}`}
-                      className="min-w-0 break-words text-sm font-medium text-foreground transition-colors hover:text-action-link hover:underline"
-                    >
-                      {task.title}
-                    </Link>
-                    <TaskMetadata task={task} />
-                  </li>
-                ))}
-              </ul>
-            ) : (
-              <div className="mt-3">
-                <EmptyState compact headingLevel="h3" title="No tasks assigned to you yet." />
-              </div>
-            ))}
-        </section>
-
-        <section
-          aria-labelledby="dashboard-projects"
-          className="min-w-0 rounded-[var(--radius-md)] border border-border bg-card p-4 sm:p-5"
-        >
+        <StatCard
+          label="Open tasks"
+          value={myTasks.isSuccess ? openTasks.length : undefined}
+          hint={
+            myTasks.isSuccess
+              ? `${due.length} with due date`
+              : myTasks.isError
+                ? 'Unavailable'
+                : 'Loading'
+          }
+          icon={Clock}
+          toneClass="bg-[var(--color-info-bg)] text-[var(--info-text)]"
+        />
+        <StatCard
+          label="Completed"
+          value={myTasks.isSuccess ? completedCount : undefined}
+          hint="Current page"
+          icon={CheckCircle2}
+          toneClass="bg-[var(--color-success-bg)] text-[var(--success-text)]"
+        />
+        <StatCard
+          label="Overdue"
+          value={myTasks.isSuccess ? overdueCount : undefined}
+          hint="Assigned tasks on this page"
+          icon={CircleAlert}
+          toneClass="bg-[var(--color-error-bg)] text-[var(--color-error-text)]"
+        />
+      </section>
+      <div className="dashboard-workspace-grid">
+        {workspaceId ? (
+          <ProjectOverview
+            key={`${revision}:${workspaceId}`}
+            workspaceId={workspaceId}
+            revision={revision}
+          />
+        ) : (
+          <section className="dashboard-project space-y-5 border border-border bg-card p-4 sm:p-5">
+            <h2 className="text-section-title border-b border-border pb-4">Project overview</h2>
+            <p className="text-secondary">Select a workspace to view project progress.</p>
+          </section>
+        )}
+        <section aria-labelledby="dashboard-projects" className="workspace-panel min-w-0">
           <div className="flex items-center justify-between gap-2">
             <h2 id="dashboard-projects" className="text-section-title">
               Workspace projects
@@ -171,7 +133,7 @@ export function DashboardView() {
                 to={`/workspaces/${workspaceId}/projects`}
                 className="text-xs font-medium text-action-link hover:underline"
               >
-                Browse all
+                Projects
               </Link>
             )}
           </div>
@@ -185,7 +147,7 @@ export function DashboardView() {
                 description="Create or join a workspace to organize projects."
                 action={
                   <Button asChild variant="outline" size="sm">
-                    <Link to="/workspaces">Manage workspaces</Link>
+                    <Link to="/workspaces">Workspaces</Link>
                   </Button>
                 }
               />
@@ -216,8 +178,8 @@ export function DashboardView() {
                   >
                     <div className="flex min-w-0 items-center gap-2.5">
                       <Link
-                        to={`/projects/${project.id}`}
-                        className="min-w-0 break-words text-sm font-medium text-foreground transition-colors hover:text-action-link hover:underline"
+                        to={`/projects/${project.id}/overview`}
+                        className="min-w-0 wrap-anywhere text-sm font-medium text-foreground transition-colors hover:text-action-link hover:underline"
                       >
                         {project.name}
                       </Link>
@@ -259,6 +221,55 @@ export function DashboardView() {
                     </Button>
                   }
                 />
+              </div>
+            ))}
+        </section>
+        <section aria-labelledby="dashboard-my-tasks" className="workspace-panel min-w-0">
+          <div className="flex items-center justify-between gap-2">
+            <h2 id="dashboard-my-tasks" className="text-section-title">
+              My Tasks
+            </h2>
+            {myTasks.isSuccess && assigned.length > 0 && (
+              <Link to="/my-tasks" className="text-xs font-medium text-action-link hover:underline">
+                View all
+              </Link>
+            )}
+          </div>
+          {myTasks.isPending && (
+            <div className="mt-3">
+              <LoadingState label="Loading assigned tasks" variant="list" />
+            </div>
+          )}
+          {myTasks.isError && (
+            <div className="mt-3">
+              <ErrorState
+                title="Could not load assigned tasks"
+                message={extractApiErrorMessage(myTasks.error)}
+                onRetry={() => void myTasks.refetch()}
+              />
+            </div>
+          )}
+          {myTasks.isSuccess &&
+            (preview.length ? (
+              <ul className="mt-3 divide-y divide-border">
+                {preview.map((task) => (
+                  <li
+                    key={task.id}
+                    className="flex min-w-0 flex-col gap-2 py-3 sm:flex-row sm:items-center sm:justify-between"
+                  >
+                    <Link
+                      to={`/tasks/${task.id}`}
+                      className="min-w-0 wrap-anywhere text-sm font-medium text-foreground transition-colors hover:text-action-link hover:underline"
+                    >
+                      {task.title}
+                    </Link>
+                    <TaskMetadata task={task} />
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <div className="mt-3">
+                <EmptyState compact headingLevel="h3" title="No tasks assigned to you yet." />
               </div>
             ))}
         </section>

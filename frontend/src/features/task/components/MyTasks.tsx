@@ -19,7 +19,7 @@ export function MyTasks() {
     queryFn: () => listMyTasks(page),
   });
   return (
-    <div className="w-full min-w-0 space-y-6 px-page-gutter py-6">
+    <div className="workspace-page">
       <PageHeader title="My Tasks" description="Tasks assigned to you across your projects." />
       {tasks.isPending && <LoadingState label="Loading assigned tasks" variant="list" />}
       {tasks.isError && (

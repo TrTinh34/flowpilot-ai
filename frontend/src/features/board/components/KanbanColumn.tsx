@@ -16,6 +16,7 @@ interface KanbanColumnProps {
   canMove: (task: Task) => boolean;
   pending: boolean;
   canDrop: boolean;
+  dragTaskId?: string;
   dropTarget: string | null;
   assignees?: ReadonlyMap<string, string>;
   onColumnDragOver: () => void;
@@ -34,6 +35,7 @@ export function KanbanColumn({
   canMove,
   pending,
   canDrop,
+  dragTaskId,
   dropTarget,
   assignees,
   onColumnDragOver,
@@ -47,7 +49,7 @@ export function KanbanColumn({
   return (
     <section
       aria-label={label}
-      className="flex min-h-64 min-w-0 flex-col rounded-[var(--radius-md)] border border-border bg-muted/60 p-3 transition-colors data-[drop-target=true]:border-action data-[drop-target=true]:ring-1 data-[drop-target=true]:ring-action"
+      className="flex min-h-64 min-w-0 flex-col rounded-[var(--radius-md)] border border-border bg-muted p-2.5 transition-colors duration-[var(--duration-ui)] data-[drop-target=true]:border-action data-[drop-target=true]:ring-1 data-[drop-target=true]:ring-action"
       data-drop-target={dropTarget === status}
       onDragOver={(event) => {
         if (canDrop) {
@@ -69,7 +71,7 @@ export function KanbanColumn({
         onColumnDrop();
       }}
     >
-      <header className="mb-3 flex items-center justify-between gap-2 px-0.5">
+      <header className="mb-2 flex items-center gap-2 px-1 py-2">
         <div className="flex min-w-0 items-center gap-2">
           <span
             aria-hidden="true"
@@ -77,12 +79,12 @@ export function KanbanColumn({
           />
           <h2 className="truncate text-sm font-semibold text-foreground">{label}</h2>
         </div>
-        <span className="rounded-full border border-border bg-card px-2 py-0.5 text-xs font-medium tabular-nums text-muted-foreground">
+        <span className="rounded-full bg-card px-2 py-0.5 text-xs font-medium tabular-nums text-muted-foreground">
           {tasks.length}
         </span>
       </header>
       {tasks.length === 0 ? (
-        <div className="grid flex-1 place-items-center rounded-[var(--radius)] border border-dashed border-border p-4 text-center text-xs text-muted-foreground">
+        <div className="grid min-h-28 place-items-center rounded-[var(--radius)] border border-dashed border-input/45 p-3 text-center text-xs text-muted-foreground">
           No tasks
         </div>
       ) : (
@@ -95,6 +97,7 @@ export function KanbanColumn({
               count={tasks.length}
               canMove={canMove(task)}
               pending={pending}
+              dragging={dragTaskId === task.id}
               acceptsDrop={canDrop}
               assigneeName={task.assigneeId ? assignees?.get(task.assigneeId) : undefined}
               dropTarget={dropTarget === task.id}

@@ -60,11 +60,15 @@ it('shows live links, workspace projects, and a genuine empty state with Demo di
     'href',
     '/workspaces/studio/projects',
   );
+  expect(screen.getByRole('link', { name: 'Open AI Planner' })).toHaveAttribute(
+    'href',
+    '/ai/planner',
+  );
   expect(screen.getByRole('link', { name: 'Open My Tasks' })).toHaveAttribute('href', '/my-tasks');
   expect(await screen.findByText('No tasks assigned to you yet.')).toBeVisible();
   expect(await screen.findByRole('link', { name: 'Launch Platform' })).toHaveAttribute(
     'href',
-    '/projects/proj-1',
+    '/projects/proj-1/overview',
   );
   expect(await screen.findByText('No tasks in this project yet.')).toBeVisible();
   expect(screen.queryByText('Demo')).not.toBeInTheDocument();

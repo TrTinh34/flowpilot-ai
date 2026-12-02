@@ -1,18 +1,17 @@
 import { cva } from 'class-variance-authority';
 
 export const buttonVariants = cva(
-  "inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 rounded-[var(--radius)] text-sm font-medium whitespace-nowrap transition-colors duration-[var(--duration-ui)] ease-ui select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  "inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 rounded-[var(--radius)] text-sm font-semibold whitespace-nowrap transition-colors duration-[var(--duration-ui)] ease-ui select-none motion-safe:active:translate-y-px focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
     variants: {
       variant: {
-        default:
-          'bg-action text-action-foreground shadow-xs hover:bg-action-hover active:bg-action-active',
+        default: 'bg-action text-action-foreground hover:bg-action-hover active:bg-action-active',
         destructive:
-          'bg-danger-action text-danger-foreground shadow-xs hover:bg-danger-hover active:bg-danger-active',
+          'bg-danger-action text-danger-foreground hover:bg-danger-hover active:bg-danger-active',
         outline:
-          'border border-border bg-card text-card-foreground shadow-xs hover:bg-muted hover:text-foreground',
-        secondary: 'bg-muted text-foreground hover:bg-muted/80',
-        ghost: 'text-muted-foreground hover:bg-muted hover:text-foreground',
+          'border border-input bg-card text-card-foreground hover:bg-muted hover:text-foreground active:bg-nav-selected',
+        secondary: 'bg-muted text-foreground hover:bg-card active:bg-nav-selected',
+        ghost: 'text-muted-foreground hover:bg-muted hover:text-foreground active:bg-nav-selected',
         link: 'text-action-link underline-offset-4 hover:underline p-0 h-auto',
       },
       size: {

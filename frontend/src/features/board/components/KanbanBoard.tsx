@@ -48,10 +48,11 @@ export function KanbanBoard({ tasks, canMove, pending, onMove, assignees }: Prop
     <div
       role="region"
       aria-label="Kanban columns"
+      aria-busy={pending}
       tabIndex={0}
-      className="min-w-0 overflow-x-auto pb-2 focus-visible:outline-offset-[-2px]"
+      className="relative min-w-0 overflow-x-auto pb-3 focus-visible:outline-offset-[-2px]"
     >
-      <div className="grid min-w-[68rem] grid-cols-4 gap-4">
+      <div className="grid min-w-[64rem] grid-cols-4 gap-4">
         {boardColumns.map(({ status, label }) => {
           const column = tasks.filter((task) => task.status === status);
           return (
@@ -63,6 +64,7 @@ export function KanbanBoard({ tasks, canMove, pending, onMove, assignees }: Prop
               canMove={canMove}
               pending={pending}
               canDrop={canDrop}
+              dragTaskId={dragged?.id}
               dropTarget={dropTarget}
               assignees={assignees}
               onColumnDragOver={() => setDropTarget(status)}

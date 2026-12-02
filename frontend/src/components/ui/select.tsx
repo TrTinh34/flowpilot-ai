@@ -16,7 +16,7 @@ export function Select({ className, controlSize = 'default', children, ...props 
       data-slot="select"
       className={cn(
         'w-full min-w-0 cursor-pointer rounded-[var(--radius)] border border-input bg-card text-foreground',
-        'transition-colors duration-[var(--duration-ui)] ease-ui focus-visible:border-ring focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring',
+        'transition-colors duration-[var(--duration-ui)] ease-ui enabled:hover:border-ring focus-visible:border-ring focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring',
         'aria-invalid:border-danger-action disabled:cursor-not-allowed disabled:bg-muted disabled:opacity-60',
         sizeClasses[controlSize],
         className,
