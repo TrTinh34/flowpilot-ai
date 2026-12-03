@@ -123,7 +123,7 @@ export function AiPlannerStudio({
               <div className="flex items-center justify-between">
                 <span className="text-xs font-semibold text-on-surface">Project brief</span>
                 <span className="font-mono text-[11px] text-outline tabular-nums">
-                  {briefLength} / 8000
+                  {briefLength} / 20000
                 </span>
               </div>
               <Textarea
