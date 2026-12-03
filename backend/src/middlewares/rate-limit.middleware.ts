@@ -5,6 +5,7 @@ const rateLimitOptions = {
   windowMs: 60_000,
   standardHeaders: 'draft-8' as const,
   legacyHeaders: false,
+  skip: () => process.env.NODE_ENV === 'test' && process.env.DISABLE_RATE_LIMIT === 'true',
   handler: ((req, res) => {
     res.status(429).json({
       code: ERROR_CODES.RATE_LIMITED,

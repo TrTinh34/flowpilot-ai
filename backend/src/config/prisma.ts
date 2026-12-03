@@ -21,7 +21,16 @@ export async function checkDatabaseConnection(): Promise<boolean> {
   }
 }
 
+let disconnectPromise: Promise<void> | null = null;
+
 export async function disconnectDatabase(): Promise<void> {
-  await prisma.$disconnect();
-  await pool.end();
+  if (!disconnectPromise) {
+    disconnectPromise = (async () => {
+      await prisma.$disconnect();
+      if (!pool.ending && !pool.ended) {
+        await pool.end();
+      }
+    })();
+  }
+  return disconnectPromise;
 }

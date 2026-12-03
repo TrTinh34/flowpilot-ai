@@ -115,7 +115,7 @@ async function cleanupFixtures(emails: string[]) {
   process.env.JWT_ACCESS_SECRET = process.env.JWT_ACCESS_SECRET || randomBytes(32).toString('hex');
 
   const prismaModPath = pathToFileURL(path.join(backendDir, 'dist/config/prisma.js')).href;
-  const { prisma, disconnectDatabase } = (await import(prismaModPath)) as {
+  const { prisma } = (await import(prismaModPath)) as {
     prisma: {
       user: {
         findMany: (args: unknown) => Promise<Array<{ id: string }>>;
@@ -197,10 +197,19 @@ async function cleanupFixtures(emails: string[]) {
     await prisma.notification.deleteMany({ where: { userId: { in: userIds } } });
     await prisma.refreshToken.deleteMany({ where: { userId: { in: userIds } } });
     await prisma.user.deleteMany({ where: { id: { in: userIds } } });
-  } finally {
-    await disconnectDatabase();
+  } catch {
+    // Best-effort cleanup
   }
 }
+
+test.afterAll(async () => {
+  if (!process.env.DATABASE_URL) return;
+  const prismaModPath = pathToFileURL(path.join(backendDir, 'dist/config/prisma.js')).href;
+  const { disconnectDatabase } = (await import(prismaModPath)) as {
+    disconnectDatabase: () => Promise<void>;
+  };
+  await disconnectDatabase();
+});
 
 test('TC-E2E-01: Owner invites Member, creates Project & AI Plan, Member moves task & mentions Owner, live Notification & Dashboard update', async ({
   browser,
