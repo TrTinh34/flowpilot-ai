@@ -290,7 +290,9 @@ GitHub Actions (`ci.yml`) chạy tự động trên mỗi push/PR:
 
 FlowPilot AI gồm **SPA Frontend** (React + Vite) và **Persistent Backend** (Express + Socket.IO + in-process workers `outboxWorker` / `aiPlanWorker` + PostgreSQL):
 
-- **Frontend** phù hợp deploy trên **Vercel** (`frontend/vercel.json` đã cấu hình SPA rewrite `/(.*) -> /index.html`).
+- **Frontend** phù hợp deploy trên **Vercel**:
+  - **Frontend V2 (khuyên dùng):** `Root Directory` = `frontend-v2`, đã cấu hình sẵn `frontend-v2/vercel.json` (rewrite `/api/:path*` và `/health` sang Render, kèm SPA fallback `/(.*) -> /index.html`).
+  - **Frontend V1 (legacy):** `Root Directory` = `frontend`, cấu hình tại `frontend/vercel.json`.
 - **Backend** cần persistent Node.js server (Socket.IO và background workers chạy liên tục), không phù hợp Vercel Serverless Functions. Repo cung cấp sẵn Blueprint `render.yaml` cho **Render**.
 
 ### 1. Deploy Backend trên Render
@@ -302,19 +304,25 @@ FlowPilot AI gồm **SPA Frontend** (React + Vite) và **Persistent Backend** (E
    - Start Command: `npm run db:migrate:deploy && npm start`
    - Health Check: `/health`
 2. Điền các biến môi trường `sync: false` trong Render Dashboard:
-   - `FRONTEND_URL` & `CORS_ORIGIN`: URL Vercel frontend (ví dụ `https://<your-app>.vercel.app`)
-   - `AI_PROVIDER`, `AI_API_KEY`, `AI_MODEL`, `AI_TIMEOUT_MS`: cấu hình AI Planner (tùy chọn nếu chỉ dùng mock/heuristic)
+   - `FRONTEND_URL` & `CORS_ORIGIN`: URL Vercel frontend (ví dụ `https://flowpilot-ai-v2-omega.vercel.app`)
+   - `AI_PROVIDER` (`gemini` | `openai` | `fake`), `AI_API_KEY`, `AI_MODEL`, `AI_TIMEOUT_MS` (mặc định `30000` ms): cấu hình AI Planner
+   - `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASS`, `EMAIL_FROM` *(tùy chọn)*: cấu hình gửi email mời vào Workspace thật qua SMTP (nếu bỏ trống sẽ dùng log dev/preview)
 
 ### 2. Deploy Frontend trên Vercel
 
-1. Import repo trên Vercel với **Root Directory** = `frontend` (Framework Preset: `Vite`).
-2. Cấu hình Environment Variables trên Vercel:
-   - `VITE_USE_MOCK_API=false`
-   - **Khuyến nghị (cùng domain để giữ cookie `refresh_token` với `SameSite=Lax`):**
-     - Đặt `VITE_API_BASE_URL=/api/v1` và `VITE_SOCKET_URL=https://<your-render-backend>.onrender.com`
-     - Thêm rule rewrite proxy lên đầu mảng `rewrites` trong `frontend/vercel.json` (trước rule `/(.*)`):
-       `{ "source": "/api/:path*", "destination": "https://<your-render-backend>.onrender.com/api/:path*" }`
+1. Import repo trên Vercel với **Root Directory** = `frontend-v2` (hoặc `frontend` cho bản V1), **Framework Preset** = `Vite`.
+2. Cấu hình Environment Variables trên Vercel (chọn **Type = Config** cho biến `VITE_*`):
+   - **Khuyến nghị (dùng rewrite cùng domain trong `frontend-v2/vercel.json` để giữ cookie `refresh_token` `HttpOnly`):**
+     - `VITE_API_BASE_URL=/api/v1`
+     - `VITE_SOCKET_URL=https://<your-render-backend>.onrender.com`
+   - **Với Frontend V1 (`frontend/`):** thêm `VITE_USE_MOCK_API=false`.
    - **Hoặc dùng custom subdomain cùng root domain** (ví dụ `app.example.com` và `api.example.com`) với `VITE_API_BASE_URL=https://api.example.com/api/v1`.
+
+### 3. Giới hạn & Khả năng AI Planner (`backend/src/modules/ai/`)
+
+- **Đầu vào:** Văn bản thuần (`brief`) từ `1` đến `20.000` ký tự (single-turn, chưa đọc file/ảnh hay task cũ làm ngữ cảnh).
+- **Đầu ra:** `1` đến `30` tasks nháp (`title`, `description`, `priority`, `estimatedHours`, `dueDate`), tối đa `8.000` output tokens, timeout mặc định `30s`.
+- **Confirm:** Tạo hàng loạt task vào trạng thái `TODO` trong 1 transaction atomic kèm Audit Log và idempotent.
 
 ---
 
@@ -331,6 +339,8 @@ Tiến độ chi tiết từng Sprint được quản lý tại [Sprint Index](d
 | Sprint 09 (Notifications Real-time, Dashboard & Audit Log) | ✅ Completed |
 | Sprint 10 (AI Planning — OpenAI / Gemini / Fake & Idempotent Confirm) | ✅ Completed |
 | Sprint 11 (Release — Security, Playwright E2E, Perf/AI Eval/Backup, CI) | ✅ Completed |
+| Frontend V2 Stitch Rebuild (`V2-S1`–`V2-S5`) | ✅ Completed |
+| Frontend V2 (`V2-S6`: Responsive, Performance & Quality Audit) | 🔄 In Review |
 
 ---
 
