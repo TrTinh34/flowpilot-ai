@@ -7,7 +7,7 @@ import type { GenerateAiPlan, ReadAiPlan } from '../application/ai-plan.use-case
 import { validateAiPlanDraft } from '../application/ai-plan-output.validator.js';
 import type { ConfirmAiPlan } from '../application/confirm-ai-plan.js';
 
-const briefSchema = z.strictObject({ brief: z.string().max(8000).trim().min(1) });
+const briefSchema = z.strictObject({ brief: z.string().max(20000).trim().min(1) });
 const uuid = z.uuid();
 
 export function createAiPlanRouter(

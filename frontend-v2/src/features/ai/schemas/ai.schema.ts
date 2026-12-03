@@ -4,7 +4,7 @@ import { taskPriorities } from '@/features/task/types/task.types';
 export const aiBriefSchema = z.object({
   brief: z
     .string()
-    .max(20000, 'Use at most 8000 characters.')
+    .max(20000, 'Use at most 20000 characters.')
     .trim()
     .min(1, 'Enter a project brief.'),
 });
