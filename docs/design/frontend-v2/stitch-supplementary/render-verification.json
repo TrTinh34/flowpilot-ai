@@ -1,0 +1,98 @@
+{
+  "renderedAt": "2026-12-03T02:15:05.915Z",
+  "note": "Browser-rendered visual references generated from downloaded Stitch supplementary HTML via Playwright Chrome.",
+  "totalRendered": 8,
+  "overflowCount": 0,
+  "results": [
+    {
+      "title": "Accept Workspace Invitation",
+      "screenId": "node_1702486399175533911",
+      "viewport": "1280x1024",
+      "horizontalOverflow": false,
+      "consoleErrorsCount": 1,
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ],
+      "pageErrorsCount": 0,
+      "failedRequestsCount": 0,
+      "sha256": "1b3e3775f5fc853b7c834741007239078b709784dcaa20937fa34116dc02e9b6"
+    },
+    {
+      "title": "Project Settings & Members",
+      "screenId": "node_14575335942323146415",
+      "viewport": "1280x1024",
+      "horizontalOverflow": false,
+      "consoleErrorsCount": 0,
+      "consoleErrors": [],
+      "pageErrorsCount": 0,
+      "failedRequestsCount": 0,
+      "sha256": "c81a98c879a15442cb80d5e11e5e912ba4c69d7e02d62191bfaf3b766e5ac022"
+    },
+    {
+      "title": "Create Workspace Dialog",
+      "screenId": "node_17445018703779777062",
+      "viewport": "1280x1024",
+      "horizontalOverflow": false,
+      "consoleErrorsCount": 0,
+      "consoleErrors": [],
+      "pageErrorsCount": 0,
+      "failedRequestsCount": 0,
+      "sha256": "8aff67a741df817b34691850856e8d33a81e584ff0189cf0e5a3f63c0b1dca7e"
+    },
+    {
+      "title": "Transfer Workspace Ownership Dialog",
+      "screenId": "node_4091287132688375654",
+      "viewport": "1280x1024",
+      "horizontalOverflow": false,
+      "consoleErrorsCount": 0,
+      "consoleErrors": [],
+      "pageErrorsCount": 0,
+      "failedRequestsCount": 0,
+      "sha256": "f2c28123e5661052edb5b2d195ccad3e0fd02d7a7d0e7727f75becebd985fdde"
+    },
+    {
+      "title": "Standalone Task Detail",
+      "screenId": "node_17427687818414898472",
+      "viewport": "1280x1182",
+      "horizontalOverflow": false,
+      "consoleErrorsCount": 0,
+      "consoleErrors": [],
+      "pageErrorsCount": 0,
+      "failedRequestsCount": 0,
+      "sha256": "b014941505250f2025f9cffdee13633b454459ad5b81c718fac9565b2db28010"
+    },
+    {
+      "title": "404 Not Found",
+      "screenId": "node_17287546827666827362",
+      "viewport": "1280x1024",
+      "horizontalOverflow": false,
+      "consoleErrorsCount": 0,
+      "consoleErrors": [],
+      "pageErrorsCount": 0,
+      "failedRequestsCount": 0,
+      "sha256": "b4eec462918de9e1e07b8662442900803f0dbbc0059c55f594eacc0ad72d7419"
+    },
+    {
+      "title": "Mobile — AI Planner Studio",
+      "screenId": "node_15714772317172296810",
+      "viewport": "390x884",
+      "horizontalOverflow": false,
+      "consoleErrorsCount": 0,
+      "consoleErrors": [],
+      "pageErrorsCount": 0,
+      "failedRequestsCount": 0,
+      "sha256": "b1d42fc75d4553e658ca810dcb8e39e4f8322736ca3551551c53d93bf02b847d"
+    },
+    {
+      "title": "Mobile — Task Detail",
+      "screenId": "node_11605790043842963174",
+      "viewport": "390x914",
+      "horizontalOverflow": false,
+      "consoleErrorsCount": 0,
+      "consoleErrors": [],
+      "pageErrorsCount": 0,
+      "failedRequestsCount": 0,
+      "sha256": "9c6c0cbf998c3a97bea90cc5891971a6a3b5bfdcadbe7f6e6918b6d61de98f85"
+    }
+  ]
+}

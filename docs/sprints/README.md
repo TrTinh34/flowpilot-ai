@@ -40,3 +40,4 @@ Dùng [Sprint Template](SPRINT-TEMPLATE.md) và [Task Template](TASK-TEMPLATE.md
 ## Initiative đang triển khai
 
 - [Frontend Visual Redesign](frontend-visual-redesign/README.md) · Visual A COMPLETED sau nghiệm thu. Visual B 3/3 task READY_FOR_REVIEW. Visual C chờ phê duyệt. [Visual A](frontend-visual-redesign/visual-a/README.md) · [Visual B](frontend-visual-redesign/visual-b/README.md).
+- [Stitch-Driven Frontend V2 Rebuild](frontend-v2/README.md) (`FRONTEND-V2-STITCH`) · `V2-S0` & `V2-S1` `COMPLETED`. `V2-S2` (`V2-S2-01..04`) `IN_REVIEW`. `V2-S3..V2-S7` `PENDING`.

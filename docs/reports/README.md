@@ -120,3 +120,9 @@ Xem [biên bản mở Sprint 02](02-workspace-project/sprint-02-kickoff.md) cho 
 - [ThreeUI Community](frontend/threeui-installation.md) · Cài package và kiểm chứng frontend.
 
 - [Dark mode](frontend/dark-mode.md) · Tùy chọn giao diện và kiểm chứng.
+
+## Frontend V2 (Stitch-Driven Rebuild)
+
+- [Stitch Design Import & Frontend V2 Preparation](frontend-v2/stitch-import-and-preparation-report.md) · `V2-S0-01..03` `COMPLETED` (`DEC-V2-001`).
+- [V2-S1 Foundation & Application Shell](frontend-v2/V2-S1-foundation-shell-report.md) · `V2-S1-01..04` `COMPLETED` (Conditional checks verified in `V2-S2`).
+- [V2-S2 Authentication & Workspace](frontend-v2/V2-S2-auth-workspace-report.md) · `V2-S2-01..04` `IN_REVIEW` (typecheck, lint, 17/17 Vitest tests, build, live Backend + Playwright E2E).

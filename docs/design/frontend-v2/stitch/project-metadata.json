@@ -1,0 +1,19 @@
+{
+  "importTimestamp": "2026-12-03T01:18:56.848Z",
+  "source": "Google Stitch MCP (https://stitch.googleapis.com/mcp)",
+  "projectName": "FlowPilot AI Workspace",
+  "projectId": "2173119911819084062",
+  "projectResource": "projects/2173119911819084062",
+  "projectType": "DESIGN_V2",
+  "visibility": "PRIVATE",
+  "createTime": "2026-12-03T00:46:11.660882Z",
+  "updateTime": "2026-12-03T00:59:24.592007Z",
+  "designSystemResource": "assets/canvas_node_node_13644822330102625119",
+  "designSystemName": "FlowPilot AI - Design System",
+  "screenCount": 18,
+  "desktopScreens": 16,
+  "mobileScreens": 2,
+  "knownLimitations": [
+    "Screen-level screenshot fields returned empty {} from list_screens/get_screen; visual references are browser-rendered screenshots captured from the imported Stitch HTML at exact viewports (1280x1024 and 390x884)."
+  ]
+}

@@ -60,6 +60,14 @@ Postman CLI is installed on this device, and can be used for API Engineering wor
 - Chạy `npm --prefix frontend run typecheck`, `lint`, `test`, `build` trước khi đóng Task.
 - Reports frontend: `docs/reports/frontend/`.
 
+## Kiến trúc Frontend V2 (`frontend-v2/`, Stitch-Driven)
+
+- Áp dụng toàn bộ quy tắc Feature-based Architecture, Auth Security (in-memory JWT, HttpOnly refresh cookie), Testing (Vitest + RTL + Playwright) và Quality Gates như Frontend V1.
+- **Official Visual Source of Truth (`DEC-V2-002`):** Sử dụng Stitch Design System ([design-system.md](docs/design/frontend-v2/stitch/design-system.md), [manifest.json](docs/design/frontend-v2/stitch/manifest.json)) và các Stitch screens đã duyệt trong [docs/design/frontend-v2/](docs/design/frontend-v2/README.md). Không áp dụng palette/font/sidebar V1 cho `frontend-v2/`.
+- **Backend Scope Freeze (`DEC-V2-003`):** Không tạo fake API/success cho unsupported Stitch features.
+- Chạy `npm --prefix frontend-v2 run typecheck`, `lint`, `test`, `build` trước khi đóng Task V2.
+- Reports frontend V2: `docs/reports/frontend-v2/`.
+
 
 
 - Tổ chức code backend theo business feature bên trong **Modular Monolith** (`backend/src/modules/<feature>/`).

@@ -125,3 +125,16 @@ Acceptance pass; backend authorization; migration reviewed (`prisma/migrations`)
 **IN_PROGRESS.** Project Owner duyệt roadmap 3 sprint và 10 task ngày 2026-12-03. Visual A đã nghiệm thu. Visual B đạt 3/3 task và READY_FOR_REVIEW. Visual C chờ phê duyệt riêng. [Initiative và Roadmap](sprints/frontend-visual-redesign/README.md) · [Planning Report](reports/frontend-redesign/visual-redesign-planning-report.md) · [Visual A Report](reports/frontend-redesign/visual-a-sprint-report.md) · [Visual B Report](reports/frontend-redesign/visual-b-sprint-report.md).
 
 - Cập nhật 2026-12-03 · Presentation layer theo hướng Jira-inspired workspace đã có implementation và browser evidence. Visual C và VDR-10 tiếp tục theo tiêu chí hiện hành. [Implementation Report](reports/frontend-redesign/jira-inspired-workspace-rebuild.md).
+
+## Stitch-Driven Frontend V2 Rebuild · Initiative (`FRONTEND-V2-STITCH`)
+
+**IN_PROGRESS (`DEC-V2-001`..`DEC-V2-006` APPROVED 2026-12-03).** `V2-S0` (`COMPLETED`) · `V2-S1` (`IN_PROGRESS`) · `V2-S2..V2-S7` (`PENDING`). [Initiative & Roadmap](sprints/frontend-v2/README.md) · [Decision Log](sprints/frontend-v2/decisions.md) · [Coverage Audit](design/frontend-v2/coverage-audit.md) · [V2-S0 Report](reports/frontend-v2/stitch-import-and-preparation-report.md).
+
+### Backlog Future Enhancements (Deferred by `DEC-V2-003` Backend Scope Freeze)
+- **Enterprise SSO (SAML):** Hỗ trợ đăng nhập SAML SSO trên màn Login.
+- **Global Search API (`⌘K`):** Full-text search backend across workspaces, projects và tasks (V2 MVP dùng client-side Command Palette theo `DEC-V2-004`).
+- **Delete Project (`DELETE /api/v1/projects/:projectId`):** Hỗ trợ xóa project trong Project Settings Danger Zone.
+- **Update Workspace Details (`PATCH /api/v1/workspaces/:workspaceId`):** Hỗ trợ cập nhật tên/thông tin workspace trong Workspace Settings.
+- **User Profile Update & Change Password (`PATCH /auth/me`, `POST /auth/change-password`):** Hỗ trợ chỉnh sửa profile và đổi mật khẩu.
+- **Decline Workspace Invitation (`POST /api/v1/invitations/decline`):** Hỗ trợ từ chối lời mời workspace trên màn `/invitations/accept`.
+- **Remove Project Member (`DELETE /api/v1/projects/:projectId/members/:userId`):** Hỗ trợ xóa thành viên khỏi project trên màn Project Settings & Members.

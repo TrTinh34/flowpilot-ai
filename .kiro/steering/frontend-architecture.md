@@ -59,10 +59,8 @@ Frontend áp dụng **Feature-based Architecture** kết hợp Layered Architect
 
 Tokens định nghĩa trong `src/styles/index.css` dưới dạng CSS custom properties.
 
-Màu brand:
-- `--primary`: `#6366F1` (oklch tương đương)
-- `--secondary`: `#8B5CF6`
-- `--accent`: `#A78BFA` (AI features)
+- **Frontend V1 (`frontend/`):** `--primary: #6366F1`, `--secondary: #8B5CF6`, `--accent: #A78BFA`.
+- **Frontend V2 (`frontend-v2/` — Stitch SSOT):** Light `--primary: #00433D` (Deep Forest Teal), `--secondary: #A73918` (Warm Terracotta), `--background: #FBF9F6` (Warm Alabaster) theo [Stitch Design System](../../docs/design/frontend-v2/stitch/design-system.md).
 
 Dùng Tailwind utility classes tham chiếu tokens. Không hardcode màu hex trong components.
 

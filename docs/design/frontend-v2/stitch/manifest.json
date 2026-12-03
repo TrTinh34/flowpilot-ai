@@ -1,0 +1,553 @@
+{
+  "version": 1,
+  "components": [
+    {
+      "name": "Button",
+      "category": "Actions",
+      "variants": [
+        {
+          "name": "Primary",
+          "html": "<div class=\"flex flex-wrap items-center gap-4\">\n      <div class=\"flex flex-col items-center gap-1\">\n        <span class=\"font-label text-label-sm text-light-outline\">Default</span>\n        <!-- COMPONENT: button-primary -->\n        <button\n          data-component-id=\"button-primary\"\n          data-component-type=\"button\"\n          data-component-variant=\"primary\"\n          type=\"button\"\n          class=\"inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change\"\n        >\n          <span class=\"font-label text-label-lg\" data-design-text-token=\"label-lg\">Confirm Plan</span>\n        </button>\n      </div>\n\n      <div class=\"flex flex-col items-center gap-1\">\n        <span class=\"font-label text-label-sm text-light-outline\">Secondary</span>\n        <!-- COMPONENT: button-secondary -->\n        <button\n          data-component-id=\"button-secondary\"\n          data-component-type=\"button\"\n          data-component-variant=\"secondary\"\n          type=\"button\"\n          class=\"inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change\"\n        >\n          <span class=\"font-label text-label-lg\" data-design-text-token=\"label-lg\">Save Draft</span>\n        </button>\n      </div>\n\n      <div class=\"flex flex-col items-center gap-1\">\n        <span class=\"font-label text-label-sm text-light-outline\">Tertiary</span>\n        <!-- COMPONENT: button-tertiary -->\n        <button\n          data-component-id=\"button-tertiary\"\n          data-component-type=\"button\"\n          data-component-variant=\"tertiary\"\n          type=\"button\"\n          class=\"inline-flex items-center justify-center gap-2 px-3 py-2 rounded text-light-primary hover:bg-light-surface-variant focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change\"\n        >\n          <span class=\"font-label text-label-lg\" data-design-text-token=\"label-lg\">Cancel</span>\n        </button>\n      </div>\n\n      <div class=\"flex flex-col items-center gap-1\">\n        <span class=\"font-label text-label-sm text-light-outline\">Destructive</span>\n        <!-- COMPONENT: button-destructive -->\n        <button\n          data-component-id=\"button-destructive\"\n          data-component-type=\"button\"\n          data-component-variant=\"destructive\"\n          type=\"button\"\n          class=\"inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-light-error text-light-on-error hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-error focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change\"\n        >\n          <span class=\"font-label text-label-lg\" data-design-text-token=\"label-lg\">Delete Project</span>\n        </button>\n      </div>\n\n      <div class=\"flex flex-col items-center gap-1\">\n        <span class=\"font-label text-label-sm text-light-outline\">Disabled</span>\n        <!-- COMPONENT: button-primary-disabled -->\n        <button\n          data-component-id=\"button-primary-disabled\"\n          data-component-type=\"button\"\n          data-component-variant=\"primary\"\n          type=\"button\"\n          disabled\n          class=\"inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-light-surface-container-highest text-light-outline cursor-not-allowed\"\n        >\n          <span class=\"font-label text-label-lg\" data-design-text-token=\"label-lg\">Unavailable</span>\n        </button>\n      </div>\n    </div>"
+        },
+        {
+          "html": "<div class=\"flex flex-wrap items-center gap-4\">\n      <!-- COMPONENT: button-icon -->\n      <button\n        data-component-id=\"button-icon\"\n        data-component-type=\"button\"\n        data-component-variant=\"icon\"\n        type=\"button\"\n        aria-label=\"Close panel\"\n        class=\"inline-flex items-center justify-center w-9 h-9 rounded text-light-on-surface-variant hover:bg-light-surface-container-high hover:text-light-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change\"\n      >\n        <span class=\"material-symbols-outlined text-[20px]\">close</span>\n      </button>\n    </div>",
+          "name": "Icon"
+        },
+        {
+          "html": "<div class=\"flex flex-wrap items-center gap-4\">\n      <!-- COMPONENT: button-with-icon -->\n      <button\n        data-component-id=\"button-with-icon\"\n        data-component-type=\"button\"\n        data-component-variant=\"with-icon\"\n        type=\"button\"\n        class=\"inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change\"\n      >\n        <span class=\"material-symbols-outlined text-[18px]\" aria-hidden=\"true\">auto_awesome</span>\n        <span class=\"font-label text-label-lg\" data-design-text-token=\"label-lg\">Generate Plan</span>\n      </button>\n    </div>",
+          "name": "With Icon"
+        }
+      ],
+      "filePath": "components/button.html",
+      "id": "button"
+    },
+    {
+      "name": "Card",
+      "variants": [
+        {
+          "name": "Elevated",
+          "html": "<div class=\"flex flex-wrap items-center gap-4\">\n      <!-- COMPONENT: card-elevated -->\n      <article\n        data-component-id=\"card-elevated\"\n        data-component-type=\"card\"\n        data-component-variant=\"elevated\"\n        class=\"w-full max-w-sm rounded-lg bg-light-surface-container-lowest border border-light-outline-variant/60 p-5 shadow-sm flex flex-col gap-3\"\n      >\n        <header class=\"flex flex-col gap-1\">\n          <h3 class=\"font-headline text-headline-sm text-light-on-surface\" data-design-text-token=\"headline-sm\">Q4 Platform Migration</h3>\n          <p class=\"font-body text-body-sm text-light-on-surface-variant\" data-design-text-token=\"body-sm\">Core Infrastructure</p>\n        </header>\n        <div>\n          <p class=\"font-body text-body-md text-light-on-surface-variant\" data-design-text-token=\"body-md\">18 of 24 tasks completed. Next milestone due Dec 12.</p>\n        </div>\n      </article>\n    </div>"
+        },
+        {
+          "html": "<div class=\"flex flex-wrap items-center gap-4\">\n      <!-- COMPONENT: card-action -->\n      <article\n        data-component-id=\"card-action\"\n        data-component-type=\"card\"\n        data-component-variant=\"action\"\n        class=\"w-full max-w-sm rounded-lg bg-light-surface-container-lowest border border-light-outline-variant/60 p-5 shadow-sm flex flex-col gap-4\"\n      >\n        <header class=\"flex flex-col gap-1\">\n          <h3 class=\"font-headline text-headline-sm text-light-on-surface\" data-design-text-token=\"headline-sm\">Mobile Checkout V2</h3>\n          <p class=\"font-body text-body-sm text-light-on-surface-variant\" data-design-text-token=\"body-sm\">Draft plan ready for review</p>\n        </header>\n        <div>\n          <p class=\"font-body text-body-md text-light-on-surface-variant\" data-design-text-token=\"body-md\">AI Planner proposed 14 structured tasks across 3 phases.</p>\n        </div>\n        <footer class=\"flex items-center justify-end gap-2 pt-2 border-t border-light-outline-variant/40\">\n          <button type=\"button\" class=\"px-3 py-1.5 rounded text-light-primary hover:bg-light-surface-variant font-label text-label-md\">\n            <span data-design-text-token=\"label-md\">Inspect Draft</span>\n          </button>\n        </footer>\n      </article>\n    </div>",
+          "name": "Action"
+        },
+        {
+          "name": "Interactive",
+          "html": "<div class=\"flex flex-wrap items-center gap-4\">\n      <!-- COMPONENT: card-interactive -->\n      <a\n        href=\"#project\"\n        data-component-id=\"card-interactive\"\n        data-component-type=\"card\"\n        data-component-variant=\"interactive\"\n        class=\"w-full max-w-sm rounded-lg bg-light-surface-container-lowest border border-light-outline-variant/70 p-5 hover:border-light-primary hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change flex flex-col gap-3\"\n      >\n        <header class=\"flex flex-col gap-1\">\n          <h3 class=\"font-headline text-headline-sm text-light-on-surface\" data-design-text-token=\"headline-sm\">Design System Refresh</h3>\n          <p class=\"font-body text-body-sm text-light-on-surface-variant\" data-design-text-token=\"body-sm\">Active · 68% complete</p>\n        </header>\n        <div>\n          <p class=\"font-body text-body-md text-light-on-surface-variant\" data-design-text-token=\"body-md\">Open project overview and Kanban board.</p>\n        </div>\n      </a>\n\n      <!-- COMPONENT: card-interactive-2 -->\n      <div\n        role=\"button\"\n        tabindex=\"0\"\n        data-component-id=\"card-interactive-2\"\n        data-component-type=\"card\"\n        data-component-variant=\"interactive\"\n        class=\"w-full max-w-sm rounded-md bg-light-surface-container-lowest border border-light-outline-variant/70 p-4 hover:border-light-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change flex flex-col gap-2 cursor-pointer\"\n      >\n        <header class=\"flex flex-col gap-1\">\n          <h3 class=\"font-title text-title-md text-light-on-surface\" data-design-text-token=\"title-md\">Implement webhook retry queue</h3>\n          <p class=\"font-mono text-mono-sm text-light-outline\" data-design-text-token=\"mono-sm\">FP-142</p>\n        </header>\n        <div>\n          <p class=\"font-body text-body-sm text-light-on-surface-variant\" data-design-text-token=\"body-sm\">Due Dec 6 · Assigned to Maya Lin</p>\n        </div>\n      </div>\n    </div>"
+        }
+      ],
+      "filePath": "components/card.html",
+      "id": "card",
+      "category": "Containment"
+    },
+    {
+      "variants": [
+        {
+          "html": "<div class=\"flex flex-wrap items-center gap-3\">\n      <!-- COMPONENT: chip-action -->\n      <button\n        data-component-id=\"chip-action\"\n        data-component-type=\"chip\"\n        data-component-variant=\"action\"\n        type=\"button\"\n        class=\"inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-light-surface-container-low text-light-on-surface-variant border border-light-outline-variant/60 hover:bg-light-surface-container-high focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change\"\n      >\n        <span class=\"font-label text-label-md\" data-design-text-token=\"label-md\">In Progress</span>\n      </button>\n\n      <!-- COMPONENT: chip-filter-selected -->\n      <button\n        data-component-id=\"chip-filter-selected\"\n        data-component-type=\"chip\"\n        data-component-variant=\"filter\"\n        aria-pressed=\"true\"\n        type=\"button\"\n        class=\"inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-light-primary text-light-on-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change\"\n      >\n        <span class=\"font-label text-label-md\" data-design-text-token=\"label-md\">High Priority</span>\n      </button>\n    </div>",
+          "name": "Action &amp; Filter"
+        },
+        {
+          "html": "<div class=\"flex flex-wrap items-center gap-3\">\n      <!-- COMPONENT: chip-input -->\n      <span\n        data-component-id=\"chip-input\"\n        data-component-type=\"chip\"\n        data-component-variant=\"input\"\n        class=\"inline-flex items-center gap-1.5 pl-3 pr-1.5 py-1 rounded-full bg-light-surface-variant text-light-on-surface-variant\"\n      >\n        <span class=\"font-label text-label-md\" data-design-text-token=\"label-md\">maya@northstar.io</span>\n        <button type=\"button\" aria-label=\"Remove maya@northstar.io\" class=\"inline-flex items-center justify-center w-5 h-5 rounded-full hover:bg-light-surface-container-high text-light-on-surface-variant\">\n          <span class=\"material-symbols-outlined text-[14px]\">close</span>\n        </button>\n      </span>\n    </div>",
+          "name": "Input"
+        },
+        {
+          "name": "With Icon",
+          "html": "<div class=\"flex flex-wrap items-center gap-3\">\n      <!-- COMPONENT: chip-with-icon -->\n      <button\n        data-component-id=\"chip-with-icon\"\n        data-component-type=\"chip\"\n        data-component-variant=\"with-icon\"\n        type=\"button\"\n        class=\"inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:border-light-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change\"\n      >\n        <span class=\"material-symbols-outlined text-[16px] text-light-primary\" aria-hidden=\"true\">auto_awesome</span>\n        <span class=\"font-label text-label-md\" data-design-text-token=\"label-md\">Launch mobile beta</span>\n      </button>\n    </div>"
+        }
+      ],
+      "name": "Chip",
+      "filePath": "components/chip.html",
+      "category": "Feedback",
+      "id": "chip"
+    },
+    {
+      "category": "Forms",
+      "name": "Input Field",
+      "id": "input-field",
+      "variants": [
+        {
+          "html": "<div class=\"flex flex-wrap items-start gap-6\">\n      <!-- COMPONENT: input-field-text -->\n      <label data-component-id=\"input-field-text\" data-component-type=\"input-field\" data-component-variant=\"text\" class=\"flex flex-col gap-1.5 w-full max-w-sm\">\n        <span class=\"font-label text-label-md text-light-on-surface\" data-design-text-token=\"label-md\">Task title</span>\n        <input type=\"text\" placeholder=\"e.g., Finalize API rate limiting\" aria-describedby=\"input-field-text-1-hint\" class=\"w-full rounded bg-light-surface-container-lowest border border-light-outline-variant px-3.5 py-2.5 font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none\">\n        <span id=\"input-field-text-1-hint\" class=\"font-body text-body-sm text-light-on-surface-variant\" data-design-text-token=\"body-sm\">Keep titles concise and action-oriented.</span>\n      </label>\n\n      <!-- COMPONENT: input-field-error -->\n      <label data-component-id=\"input-field-error\" data-component-type=\"input-field\" data-component-variant=\"text\" class=\"flex flex-col gap-1.5 w-full max-w-sm\">\n        <span class=\"font-label text-label-md text-light-on-surface\" data-design-text-token=\"label-md\">Project key</span>\n        <input type=\"text\" value=\"FP\" aria-invalid=\"true\" aria-describedby=\"input-text-1-error\" class=\"w-full rounded bg-light-surface-container-lowest border border-light-error px-3.5 py-2.5 font-body text-body-md text-light-on-surface focus:border-light-error focus:ring-1 focus:ring-light-error focus:outline-none\">\n        <span id=\"input-text-1-error\" role=\"alert\" class=\"font-body text-body-sm text-light-error\" data-design-text-token=\"body-sm\">Project key must be at least 3 characters.</span>\n      </label>\n    </div>",
+          "name": "Text"
+        },
+        {
+          "name": "With Icon",
+          "html": "<div class=\"flex flex-wrap items-start gap-6\">\n      <!-- COMPONENT: input-field-icon -->\n      <label data-component-id=\"input-field-icon\" data-component-type=\"input-field\" data-component-variant=\"with-icon\" class=\"flex flex-col gap-1.5 w-full max-w-sm\">\n        <span class=\"font-label text-label-md text-light-on-surface\" data-design-text-token=\"label-md\">Work email</span>\n        <div class=\"relative flex items-center\">\n          <span aria-hidden=\"true\" class=\"material-symbols-outlined text-[18px] text-light-outline absolute left-3 pointer-events-none\">mail</span>\n          <input type=\"email\" placeholder=\"alex@northstar.io\" inputmode=\"email\" class=\"w-full rounded bg-light-surface-container-lowest border border-light-outline-variant pl-10 pr-3.5 py-2.5 font-body text-body-md text-light-on-surface placeholder:text-light-outline focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none\">\n        </div>\n        <span class=\"font-body text-body-sm text-light-on-surface-variant\" data-design-text-token=\"body-sm\">Use your organization email address.</span>\n      </label>\n    </div>"
+        }
+      ],
+      "filePath": "components/input-field.html"
+    },
+    {
+      "variants": [
+        {
+          "name": "Standard",
+          "html": "<div class=\"w-full\">\n      <!-- COMPONENT: table-standard -->\n      <div\n        data-component-id=\"table-standard\"\n        data-component-type=\"table\"\n        data-component-variant=\"standard\"\n        class=\"w-full overflow-x-auto rounded-lg bg-light-surface-container-lowest border border-light-outline-variant/60\"\n      >\n        <table class=\"w-full text-left border-collapse\">\n          <thead class=\"bg-light-surface-container-low border-b border-light-outline-variant/60\">\n            <tr>\n              <th scope=\"col\" class=\"px-4 py-3 font-label text-label-md text-light-on-surface-variant\">\n                <span data-design-text-token=\"label-md\">Task</span>\n              </th>\n              <th scope=\"col\" class=\"px-4 py-3 font-label text-label-md text-light-on-surface-variant\">\n                <span data-design-text-token=\"label-md\">Status</span>\n              </th>\n              <th scope=\"col\" class=\"px-4 py-3 font-label text-label-md text-light-on-surface-variant\">\n                <span data-design-text-token=\"label-md\">Due</span>\n              </th>\n            </tr>\n          </thead>\n          <tbody class=\"divide-y divide-light-outline-variant/40\">\n            <tr class=\"hover:bg-light-surface-container-low/60 transition-colors duration-state-change\">\n              <td class=\"px-4 py-3\">\n                <span class=\"font-body text-body-md text-light-on-surface font-medium\" data-design-text-token=\"body-md\">Configure OAuth2 token refresh</span>\n              </td>\n              <td class=\"px-4 py-3\">\n                <span class=\"inline-flex items-center px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm\" data-design-text-token=\"label-sm\">In Progress</span>\n              </td>\n              <td class=\"px-4 py-3\">\n                <span class=\"font-mono text-mono-sm text-light-on-surface-variant tabular-nums\" data-design-text-token=\"mono-sm\">Dec 06</span>\n              </td>\n            </tr>\n          </tbody>\n        </table>\n      </div>\n    </div>"
+        }
+      ],
+      "filePath": "components/table.html",
+      "name": "Table",
+      "id": "table",
+      "category": "Navigation"
+    }
+  ],
+  "isGeneratingComponents": false,
+  "source": "harness",
+  "identity": {
+    "voice": "- **Tone of voice:** Direct, clear, and collaborative—like a sharp senior product lead. Avoid marketing buzzwords (\"Reimagine\", \"Seamlessly\", \"Elevate\").\n- **Capitalisation:** Sentence case for all headings, labels, buttons, and navigation items; title case only for proper nouns (workspace names, project names, and \"AI Planner\").\n- **Terminology:** Use consistent domain terms: *Workspace*, *Project*, *Task*, *Subtask*, *Status* (`To Do`, `In Progress`, `In Review`, `Done`), *Priority* (`Urgent`, `High`, `Medium`, `Low`), and *AI Planner*.\n- **Button & action labels:** Verb-first outcomes (`Generate Plan`, `Confirm 12 Tasks`, `Create Task`, `Move to In Review`).\n- **Numbers & dates:** Use `tabular-nums` everywhere. Dates use `Dec 4` or `Dec 4, 2026`; relative times use `2h ago`, `Just now`.",
+    "description": "FlowPilot AI is an AI-powered project management and team collaboration web application built for clarity, momentum, and low-friction planning. Rather than mimicking dark, dense developer dashboards, FlowPilot AI pairs a warm alabaster paper canvas with deep forest teal authority and terracotta energy. The visual language feels like an architectural studio desk: calm tonal layering, crisp geometric typography, and generous breathing room around high-leverage decisions—especially when turning natural-language briefs into structured project plans.",
+    "name": "FlowPilot AI — Design System",
+    "statement": "Warm, editorial, precision-crafted design system for FlowPilot AI's AI-powered project management and team collaboration workspace."
+  },
+  "designMd": "---\nname: \"FlowPilot AI — Design System\"\ndescription: \"Warm, editorial, precision-crafted design system for FlowPilot AI's AI-powered project management and team collaboration workspace.\"\n---\n\n## Overview\n\nFlowPilot AI is an AI-powered project management and team collaboration web application built for clarity, momentum, and low-friction planning. Rather than mimicking dark, dense developer dashboards, FlowPilot AI pairs a warm alabaster paper canvas with deep forest teal authority and terracotta energy. The visual language feels like an architectural studio desk: calm tonal layering, crisp geometric typography, and generous breathing room around high-leverage decisions—especially when turning natural-language briefs into structured project plans.\n\n## Colors\n\nThe palette anchors on **Deep Forest Teal** (`#00433D` / `#0F5C54`) for primary actions, active workspace context, and AI planning confidence, paired with **Warm Terracotta** (`#A73918` / `#FE7952`) for high-priority alerts, overdue indicators, and focal highlights. Surfaces step cleanly across warm alabaster tones (`#FBF9F6` to `#E4E2DF`) so hierarchy emerges from surface warmth rather than heavy borders.\n\n- **Primary:** Deep Forest Teal (`#00433D` in light mode) communicates focus, reliability, and intelligent structure.\n- **Secondary:** Warm Terracotta (`#A73918` in light mode) draws immediate attention to urgent priorities and key moments without harsh neon saturation.\n- **Semantic Status:** Emerald (`#1B6B46`) for completed/on-track states, Amber (`#9A5B00`) for in-review/attention states, and Crimson (`#BA1A1A`) for overdue/error states.\n\n```yaml\ncolors:\n  success: \"#1B6B46\"\n  on-success: \"#FFFFFF\"\n  success-container: \"#D3F4E2\"\n  on-success-container: \"#0B3B24\"\n  warning: \"#9A5B00\"\n  on-warning: \"#FFFFFF\"\n  warning-container: \"#FFE8C2\"\n  on-warning-container: \"#4D2C00\"\n  light:\n    primary: \"#00433D\"\n    on-primary: \"#FFFFFF\"\n    primary-container: \"#0F5C54\"\n    on-primary-container: \"#8FD2C7\"\n    secondary: \"#A73918\"\n    on-secondary: \"#FFFFFF\"\n    secondary-container: \"#FE7952\"\n    on-secondary-container: \"#6C1900\"\n    tertiary: \"#5E2D1A\"\n    on-tertiary: \"#FFFFFF\"\n    tertiary-container: \"#7A432E\"\n    on-tertiary-container: \"#FFB398\"\n    error: \"#BA1A1A\"\n    on-error: \"#FFFFFF\"\n    error-container: \"#FFDAD6\"\n    on-error-container: \"#93000A\"\n    background: \"#FBF9F6\"\n    on-background: \"#1B1C1A\"\n    surface: \"#FBF9F6\"\n    surface-dim: \"#DBDAD7\"\n    surface-bright: \"#FBF9F6\"\n    surface-container-lowest: \"#FFFFFF\"\n    surface-container-low: \"#F5F3F0\"\n    surface-container: \"#EFEEEB\"\n    surface-container-high: \"#EAE8E5\"\n    surface-container-highest: \"#E4E2DF\"\n    on-surface: \"#1B1C1A\"\n    surface-variant: \"#DBE5E2\"\n    on-surface-variant: \"#3F4947\"\n    outline: \"#6F7977\"\n    outline-variant: \"#BEC9C6\"\n    inverse-surface: \"#30312F\"\n    inverse-on-surface: \"#F2F0ED\"\n    inverse-primary: \"#90D3C8\"\n  dark:\n    primary: \"#90D3C8\"\n    on-primary: \"#003732\"\n    primary-container: \"#0F5C54\"\n    on-primary-container: \"#8FD2C7\"\n    secondary: \"#FFB5A0\"\n    on-secondary: \"#601500\"\n    secondary-container: \"#8A2403\"\n    on-secondary-container: \"#FFA085\"\n    tertiary: \"#FFB59A\"\n    on-tertiary: \"#512310\"\n    tertiary-container: \"#7A432E\"\n    on-tertiary-container: \"#FFB398\"\n    error: \"#FFB4AB\"\n    on-error: \"#690005\"\n    error-container: \"#93000A\"\n    on-error-container: \"#FFDAD6\"\n    background: \"#131412\"\n    on-background: \"#E4E2DF\"\n    surface: \"#131412\"\n    surface-dim: \"#131412\"\n    surface-bright: \"#393938\"\n    surface-container-lowest: \"#0E0E0D\"\n    surface-container-low: \"#1B1C1A\"\n    surface-container: \"#1F201E\"\n    surface-container-high: \"#2A2A28\"\n    surface-container-highest: \"#343533\"\n    on-surface: \"#E4E2DF\"\n    surface-variant: \"#3F4947\"\n    on-surface-variant: \"#BEC9C6\"\n    outline: \"#899390\"\n    outline-variant: \"#3F4947\"\n    inverse-surface: \"#E4E2DF\"\n    inverse-on-surface: \"#30312F\"\n    inverse-primary: \"#226960\"\n```\n\n## Typography\n\nFlowPilot AI pairs **Space Grotesk** for display and section headlines with **Instrument Sans** for crisp, legible UI and body copy, and **Space Mono** for task IDs, timestamps, and tabular metrics. All numeric figures, progress percentages, and dates use `tabular-nums`.\n\n```yaml\ntypography:\n  display-lg:\n    fontFamily: \"Space Grotesk\"\n    fontSize: 40px\n    fontWeight: 700\n    lineHeight: 46px\n    letterSpacing: -0.75px\n  display-lg-mobile:\n    fontFamily: \"Space Grotesk\"\n    fontSize: 30px\n    fontWeight: 700\n    lineHeight: 36px\n    letterSpacing: -0.5px\n  headline-lg:\n    fontFamily: \"Space Grotesk\"\n    fontSize: 28px\n    fontWeight: 600\n    lineHeight: 34px\n    letterSpacing: -0.4px\n  headline-md:\n    fontFamily: \"Space Grotesk\"\n    fontSize: 22px\n    fontWeight: 600\n    lineHeight: 28px\n    letterSpacing: -0.25px\n  headline-sm:\n    fontFamily: \"Space Grotesk\"\n    fontSize: 18px\n    fontWeight: 600\n    lineHeight: 24px\n    letterSpacing: -0.15px\n  title-md:\n    fontFamily: \"Instrument Sans\"\n    fontSize: 16px\n    fontWeight: 600\n    lineHeight: 22px\n    letterSpacing: 0px\n  body-lg:\n    fontFamily: \"Instrument Sans\"\n    fontSize: 15px\n    fontWeight: 400\n    lineHeight: 23px\n    letterSpacing: 0px\n  body-md:\n    fontFamily: \"Instrument Sans\"\n    fontSize: 14px\n    fontWeight: 400\n    lineHeight: 20px\n    letterSpacing: 0px\n  body-sm:\n    fontFamily: \"Instrument Sans\"\n    fontSize: 12px\n    fontWeight: 400\n    lineHeight: 18px\n    letterSpacing: 0.1px\n  label-lg:\n    fontFamily: \"Instrument Sans\"\n    fontSize: 14px\n    fontWeight: 600\n    lineHeight: 20px\n    letterSpacing: 0.1px\n  label-md:\n    fontFamily: \"Instrument Sans\"\n    fontSize: 12px\n    fontWeight: 600\n    lineHeight: 16px\n    letterSpacing: 0.2px\n  label-sm:\n    fontFamily: \"Instrument Sans\"\n    fontSize: 11px\n    fontWeight: 600\n    lineHeight: 14px\n    letterSpacing: 0.3px\n  mono-sm:\n    fontFamily: \"Space Mono\"\n    fontSize: 12px\n    fontWeight: 400\n    lineHeight: 16px\n    letterSpacing: 0px\n```\n\n## Layout & Spacing\n\nDesktop screens (`1280px`+) use a **Top Command Bar** shell (workspace switcher, primary navigation destinations, global search, AI Planner CTA, notifications, and profile) paired with a contextual project sub-bar when inside a project. Content sits in a fluid `max-w-[1440px]` workspace grid with `24px` page margins and `16px`–`24px` gutters. A strict `4px` base unit (`8px` primary rhythm) governs all spacing. On tablet (`768px`) and mobile (`390px`), multi-column bento grids collapse to single-column stacks, Kanban columns become horizontally scrollable or tabbed by status, and primary navigation moves to a compact top bar + bottom sheet drawer.\n\n```yaml\nspacing:\n  gutter-xs: 4px\n  gutter-sm: 8px\n  gutter-md: 16px\n  gutter-lg: 24px\n  gutter-xl: 32px\n  section: 40px\n  page-margin: 24px\n```\n\n## Elevation & Depth\n\nHierarchy relies on **tonal surface layering** (`surface` → `surface-container-low` → `surface-container-lowest`) and **whisper-quiet hairline borders** (`outline-variant` at low visual weight) rather than heavy drop shadows. Interactive overlays—such as the Task Inspector drawer, dropdown menus, and confirmation dialogs—use subtle ambient shadows (`0 8px 24px -4px rgba(27, 28, 26, 0.08)`) to float cleanly above the alabaster workspace.\n\n## Shapes\n\nSoft tactile rounds create an approachable yet precise feel: `8px` default for buttons and inputs, `16px` for primary cards and bento modules, `12px` for Kanban task cards and nested containers, and `9999px` pill geometry for status chips, priority badges, and user avatars.\n\n```yaml\nrounded:\n  sm: 6px\n  DEFAULT: 8px\n  md: 12px\n  lg: 16px\n  xl: 24px\n  full: 9999px\n```\n\n## Motion & Micro-interaction\n\nMotion is crisp, purposeful, and understated. Hover and focus transitions resolve in `100ms` so controls feel immediate; drawers and modal surfaces decelerate smoothly over `220ms`; nothing loops purely for decoration. Respect `prefers-reduced-motion` and animate only `transform`, `opacity`, and color properties.\n\n```yaml\nmotion:\n  state-change:\n    duration: 100ms\n    delay: 0ms\n    timingFunction: ease-out\n  surface-enter:\n    duration: 220ms\n    delay: 0ms\n    timingFunction: cubic-bezier(0.2, 0, 0, 1)\n  surface-exit:\n    duration: 150ms\n    delay: 0ms\n    timingFunction: cubic-bezier(0.3, 0, 1, 1)\n```\n\n## Voice & Content Strategy\n\n- **Tone of voice:** Direct, clear, and collaborative—like a sharp senior product lead. Avoid marketing buzzwords (\"Reimagine\", \"Seamlessly\", \"Elevate\").\n- **Capitalisation:** Sentence case for all headings, labels, buttons, and navigation items; title case only for proper nouns (workspace names, project names, and \"AI Planner\").\n- **Terminology:** Use consistent domain terms: *Workspace*, *Project*, *Task*, *Subtask*, *Status* (`To Do`, `In Progress`, `In Review`, `Done`), *Priority* (`Urgent`, `High`, `Medium`, `Low`), and *AI Planner*.\n- **Button & action labels:** Verb-first outcomes (`Generate Plan`, `Confirm 12 Tasks`, `Create Task`, `Move to In Review`).\n- **Numbers & dates:** Use `tabular-nums` everywhere. Dates use `Dec 4` or `Dec 4, 2026`; relative times use `2h ago`, `Just now`.\n\n## Components\n\nComponent implementations live as individual HTML sticker sheet files in\n`components/`. Each file contains the canonical, styled HTML components with\n`<!-- COMPONENT: name -->` comment markers. Read each file before use.\n\n- **Button** → `@components/button.html` — `button-primary`, `button-icon`, `button-with-icon`\n- **Card** → `@components/card.html` — `card-elevated`, `card-action`, `card-interactive`, `card-interactive-2`\n- **Chip** → `@components/chip.html` — `chip-action`, `chip-input`, `chip-with-icon`\n- **Input Field** → `@components/input-field.html` — `input-field-text`, `input-field-icon`\n- **Table** → `@components/table.html` — `table-standard`, `table-interactive`, `table-selectable`\n",
+  "tokens": {
+    "surface": {
+      "dark": {
+        "background": "#131412",
+        "surface": "#1F201E",
+        "onSurface": "#BEC9C6",
+        "outline": "#3F4947",
+        "foreground": "#E4E2DF"
+      },
+      "light": {
+        "foreground": "#1B1C1A",
+        "outline": "#BEC9C6",
+        "onSurface": "#3F4947",
+        "background": "#FBF9F6",
+        "surface": "#EFEEEB"
+      }
+    },
+    "radius": [
+      {
+        "value": "8px",
+        "id": "DEFAULT",
+        "name": "DEFAULT"
+      },
+      {
+        "id": "full",
+        "name": "full",
+        "value": "9999px"
+      },
+      {
+        "value": "16px",
+        "name": "lg",
+        "id": "lg"
+      },
+      {
+        "id": "md",
+        "name": "md",
+        "value": "12px"
+      },
+      {
+        "name": "sm",
+        "id": "sm",
+        "value": "6px"
+      },
+      {
+        "name": "xl",
+        "id": "xl",
+        "value": "24px"
+      }
+    ],
+    "spacing": [
+      {
+        "name": "gutter-lg",
+        "id": "gutter-lg",
+        "value": "24px"
+      },
+      {
+        "value": "16px",
+        "id": "gutter-md",
+        "name": "gutter-md"
+      },
+      {
+        "value": "8px",
+        "id": "gutter-sm",
+        "name": "gutter-sm"
+      },
+      {
+        "value": "32px",
+        "name": "gutter-xl",
+        "id": "gutter-xl"
+      },
+      {
+        "value": "4px",
+        "name": "gutter-xs",
+        "id": "gutter-xs"
+      },
+      {
+        "name": "page-margin",
+        "value": "24px",
+        "id": "page-margin"
+      },
+      {
+        "name": "section",
+        "id": "section",
+        "value": "40px"
+      }
+    ],
+    "type": [
+      {
+        "weight": 400,
+        "letterSpacing": "0px",
+        "lineHeight": "23px",
+        "family": "Instrument Sans",
+        "name": "Body LG",
+        "id": "body-lg",
+        "size": "15px"
+      },
+      {
+        "letterSpacing": "0px",
+        "family": "Instrument Sans",
+        "id": "body-md",
+        "lineHeight": "20px",
+        "weight": 400,
+        "size": "14px",
+        "name": "Body MD"
+      },
+      {
+        "weight": 400,
+        "letterSpacing": "0.1px",
+        "id": "body-sm",
+        "name": "Body SM",
+        "size": "12px",
+        "lineHeight": "18px",
+        "family": "Instrument Sans"
+      },
+      {
+        "weight": 700,
+        "id": "display-lg",
+        "lineHeight": "46px",
+        "size": "40px",
+        "family": "Space Grotesk",
+        "letterSpacing": "-0.75px",
+        "name": "Display LG"
+      },
+      {
+        "lineHeight": "34px",
+        "name": "Headline LG",
+        "size": "28px",
+        "weight": 600,
+        "id": "headline-lg",
+        "letterSpacing": "-0.4px",
+        "family": "Space Grotesk"
+      },
+      {
+        "weight": 600,
+        "lineHeight": "28px",
+        "size": "22px",
+        "id": "headline-md",
+        "family": "Space Grotesk",
+        "letterSpacing": "-0.25px",
+        "name": "Headline MD"
+      },
+      {
+        "id": "headline-sm",
+        "lineHeight": "24px",
+        "weight": 600,
+        "size": "18px",
+        "name": "Headline SM",
+        "letterSpacing": "-0.15px",
+        "family": "Space Grotesk"
+      },
+      {
+        "family": "Instrument Sans",
+        "letterSpacing": "0.1px",
+        "lineHeight": "20px",
+        "weight": 600,
+        "name": "Label LG",
+        "id": "label-lg",
+        "size": "14px"
+      },
+      {
+        "weight": 600,
+        "id": "label-md",
+        "lineHeight": "16px",
+        "letterSpacing": "0.2px",
+        "family": "Instrument Sans",
+        "size": "12px",
+        "name": "Label MD"
+      },
+      {
+        "id": "label-sm",
+        "name": "Label SM",
+        "weight": 600,
+        "size": "11px",
+        "family": "Instrument Sans",
+        "letterSpacing": "0.3px",
+        "lineHeight": "14px"
+      },
+      {
+        "lineHeight": "16px",
+        "letterSpacing": "0px",
+        "family": "Space Mono",
+        "id": "mono-sm",
+        "name": "Mono SM",
+        "weight": 400,
+        "size": "12px"
+      },
+      {
+        "name": "Title MD",
+        "letterSpacing": "0px",
+        "weight": 600,
+        "id": "title-md",
+        "size": "16px",
+        "lineHeight": "22px",
+        "family": "Instrument Sans"
+      }
+    ],
+    "colors": [
+      {
+        "foreground": "#E4E2DF",
+        "name": "Background",
+        "id": "background",
+        "tones": [
+          "#FBF9F6",
+          "#131412"
+        ],
+        "role": "background",
+        "value": "#131412"
+      },
+      {
+        "value": "#FFB4AB",
+        "tones": [
+          "#BA1A1A",
+          "#FFB4AB"
+        ],
+        "role": "error",
+        "foreground": "#690005",
+        "id": "error",
+        "name": "Error"
+      },
+      {
+        "name": "Error Container",
+        "id": "error-container",
+        "role": "error-container",
+        "foreground": "#FFDAD6",
+        "tones": [
+          "#FFDAD6",
+          "#93000A"
+        ],
+        "value": "#93000A"
+      },
+      {
+        "role": "inverse-primary",
+        "name": "Inverse Primary",
+        "id": "inverse-primary",
+        "value": "#226960",
+        "tones": [
+          "#90D3C8",
+          "#226960"
+        ]
+      },
+      {
+        "tones": [
+          "#30312F",
+          "#E4E2DF"
+        ],
+        "value": "#E4E2DF",
+        "foreground": "#30312F",
+        "name": "Inverse Surface",
+        "id": "inverse-surface",
+        "role": "inverse-surface"
+      },
+      {
+        "id": "outline",
+        "role": "outline",
+        "value": "#899390",
+        "tones": [
+          "#6F7977",
+          "#899390"
+        ],
+        "name": "Outline"
+      },
+      {
+        "name": "Outline Variant",
+        "tones": [
+          "#BEC9C6",
+          "#3F4947"
+        ],
+        "role": "outline-variant",
+        "value": "#3F4947",
+        "id": "outline-variant"
+      },
+      {
+        "foreground": "#003732",
+        "tones": [
+          "#00433D",
+          "#90D3C8"
+        ],
+        "value": "#90D3C8",
+        "name": "Primary",
+        "id": "primary",
+        "role": "primary"
+      },
+      {
+        "name": "Primary Container",
+        "foreground": "#8FD2C7",
+        "role": "primary-container",
+        "id": "primary-container",
+        "value": "#0F5C54"
+      },
+      {
+        "role": "secondary",
+        "id": "secondary",
+        "value": "#FFB5A0",
+        "name": "Secondary",
+        "tones": [
+          "#A73918",
+          "#FFB5A0"
+        ],
+        "foreground": "#601500"
+      },
+      {
+        "tones": [
+          "#FE7952",
+          "#8A2403"
+        ],
+        "value": "#8A2403",
+        "foreground": "#FFA085",
+        "name": "Secondary Container",
+        "id": "secondary-container",
+        "role": "secondary-container"
+      },
+      {
+        "value": "#131412",
+        "tones": [
+          "#FBF9F6",
+          "#131412"
+        ],
+        "id": "surface",
+        "role": "surface",
+        "name": "Surface",
+        "foreground": "#E4E2DF"
+      },
+      {
+        "value": "#393938",
+        "tones": [
+          "#FBF9F6",
+          "#393938"
+        ],
+        "role": "surface-bright",
+        "id": "surface-bright",
+        "name": "Surface Bright"
+      },
+      {
+        "tones": [
+          "#EFEEEB",
+          "#1F201E"
+        ],
+        "value": "#1F201E",
+        "id": "surface-container",
+        "name": "Surface Container",
+        "role": "surface-container"
+      },
+      {
+        "value": "#2A2A28",
+        "tones": [
+          "#EAE8E5",
+          "#2A2A28"
+        ],
+        "id": "surface-container-high",
+        "role": "surface-container-high",
+        "name": "Surface Container High"
+      },
+      {
+        "value": "#343533",
+        "tones": [
+          "#E4E2DF",
+          "#343533"
+        ],
+        "id": "surface-container-highest",
+        "role": "surface-container-highest",
+        "name": "Surface Container Highest"
+      },
+      {
+        "id": "surface-container-low",
+        "value": "#1B1C1A",
+        "tones": [
+          "#F5F3F0",
+          "#1B1C1A"
+        ],
+        "role": "surface-container-low",
+        "name": "Surface Container Low"
+      },
+      {
+        "role": "surface-container-lowest",
+        "value": "#0E0E0D",
+        "tones": [
+          "#FFFFFF",
+          "#0E0E0D"
+        ],
+        "name": "Surface Container Lowest",
+        "id": "surface-container-lowest"
+      },
+      {
+        "id": "surface-dim",
+        "value": "#131412",
+        "role": "surface-dim",
+        "tones": [
+          "#DBDAD7",
+          "#131412"
+        ],
+        "name": "Surface Dim"
+      },
+      {
+        "name": "Surface Variant",
+        "foreground": "#BEC9C6",
+        "role": "surface-variant",
+        "tones": [
+          "#DBE5E2",
+          "#3F4947"
+        ],
+        "value": "#3F4947",
+        "id": "surface-variant"
+      },
+      {
+        "name": "Tertiary",
+        "id": "tertiary",
+        "role": "tertiary",
+        "foreground": "#512310",
+        "tones": [
+          "#5E2D1A",
+          "#FFB59A"
+        ],
+        "value": "#FFB59A"
+      },
+      {
+        "role": "tertiary-container",
+        "value": "#7A432E",
+        "foreground": "#FFB398",
+        "name": "Tertiary Container",
+        "id": "tertiary-container"
+      },
+      {
+        "foreground": "#FFFFFF",
+        "id": "success",
+        "name": "Success",
+        "value": "#1B6B46",
+        "role": "success"
+      },
+      {
+        "role": "success-container",
+        "name": "Success Container",
+        "id": "success-container",
+        "foreground": "#0B3B24",
+        "value": "#D3F4E2"
+      },
+      {
+        "foreground": "#FFFFFF",
+        "id": "warning",
+        "value": "#9A5B00",
+        "role": "warning",
+        "name": "Warning"
+      },
+      {
+        "foreground": "#4D2C00",
+        "value": "#FFE8C2",
+        "id": "warning-container",
+        "name": "Warning Container",
+        "role": "warning-container"
+      }
+    ]
+  }
+}

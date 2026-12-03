@@ -1,0 +1,166 @@
+{
+  "syncedAt": "2026-12-03T02:15:05.912Z",
+  "projectId": "2173119911819084062",
+  "designSystem": "assets/canvas_node_node_13644822330102625119",
+  "approvalStatus": "APPROVED",
+  "screens": [
+    {
+      "gap": "3.1 Accept Invitation (/invitations/accept)",
+      "title": "Accept Workspace Invitation",
+      "screenId": "node_1702486399175533911",
+      "screenResource": "projects/2173119911819084062/screens/node_1702486399175533911",
+      "htmlResource": "projects/2173119911819084062/files/node_1702486399175533911",
+      "localHtmlPath": "docs/design/frontend-v2/stitch-supplementary/screens/supp-01-accept-invitation__node_1702486399175533911.html",
+      "localScreenshotPath": "docs/design/frontend-v2/stitch-supplementary/screenshots/supp-01-accept-invitation__node_1702486399175533911.png",
+      "viewport": "1280x1024",
+      "deviceType": "DESKTOP",
+      "bytes": 17817,
+      "sha256": "4dedfe8d55813e9a5491125300fdb520d8a65370fa0326405f5991bb1e460461",
+      "supersedes": "50b56ccb9eaa431ab33977902ae94dc8",
+      "approvalStatus": "APPROVED"
+    },
+    {
+      "gap": "3.2 Project Members (Project Settings)",
+      "title": "Project Settings & Members",
+      "screenId": "node_14575335942323146415",
+      "screenResource": "projects/2173119911819084062/screens/node_14575335942323146415",
+      "htmlResource": "projects/2173119911819084062/files/node_14575335942323146415",
+      "localHtmlPath": "docs/design/frontend-v2/stitch-supplementary/screens/supp-02-project-settings-members__node_14575335942323146415.html",
+      "localScreenshotPath": "docs/design/frontend-v2/stitch-supplementary/screenshots/supp-02-project-settings-members__node_14575335942323146415.png",
+      "viewport": "1280x1024",
+      "deviceType": "DESKTOP",
+      "bytes": 24896,
+      "sha256": "aa766d862be10d2edac9d5564e5d9331be36e51910e93b02bfc93f5869cb9382",
+      "supersedes": "5734896d154a42b89ddab66a38543ef0",
+      "approvalStatus": "APPROVED"
+    },
+    {
+      "gap": "3.3 Create Workspace Dialog",
+      "title": "Create Workspace Dialog",
+      "screenId": "node_17445018703779777062",
+      "screenResource": "projects/2173119911819084062/screens/node_17445018703779777062",
+      "htmlResource": "projects/2173119911819084062/files/node_17445018703779777062",
+      "localHtmlPath": "docs/design/frontend-v2/stitch-supplementary/screens/supp-03-create-workspace-dialog__node_17445018703779777062.html",
+      "localScreenshotPath": "docs/design/frontend-v2/stitch-supplementary/screenshots/supp-03-create-workspace-dialog__node_17445018703779777062.png",
+      "viewport": "1280x1024",
+      "deviceType": "DESKTOP",
+      "bytes": 13146,
+      "sha256": "31c243f544e24c04686154dc791fadc56b77b8d9bfd720a4053db1f3fa56b065",
+      "supersedes": "716220e1282944e9b591754cd72e515f",
+      "approvalStatus": "APPROVED"
+    },
+    {
+      "gap": "3.3 Transfer Ownership Dialog",
+      "title": "Transfer Workspace Ownership Dialog",
+      "screenId": "node_4091287132688375654",
+      "screenResource": "projects/2173119911819084062/screens/node_4091287132688375654",
+      "htmlResource": "projects/2173119911819084062/files/node_4091287132688375654",
+      "localHtmlPath": "docs/design/frontend-v2/stitch-supplementary/screens/supp-04-transfer-ownership-dialog__node_4091287132688375654.html",
+      "localScreenshotPath": "docs/design/frontend-v2/stitch-supplementary/screenshots/supp-04-transfer-ownership-dialog__node_4091287132688375654.png",
+      "viewport": "1280x1024",
+      "deviceType": "DESKTOP",
+      "bytes": 13828,
+      "sha256": "a890ff063d8d9b58f8dee1922179707c661c6835efce31a9c82eaa7d3ff11151",
+      "supersedes": "716220e1282944e9b591754cd72e515f",
+      "approvalStatus": "APPROVED"
+    },
+    {
+      "gap": "3.4 Standalone Task Detail (/tasks/:taskId)",
+      "title": "Standalone Task Detail",
+      "screenId": "node_17427687818414898472",
+      "screenResource": "projects/2173119911819084062/screens/node_17427687818414898472",
+      "htmlResource": "projects/2173119911819084062/files/node_17427687818414898472",
+      "localHtmlPath": "docs/design/frontend-v2/stitch-supplementary/screens/supp-05-standalone-task-detail__node_17427687818414898472.html",
+      "localScreenshotPath": "docs/design/frontend-v2/stitch-supplementary/screenshots/supp-05-standalone-task-detail__node_17427687818414898472.png",
+      "viewport": "1280x1182",
+      "deviceType": "DESKTOP",
+      "bytes": 20264,
+      "sha256": "503cbbe501f55c75cc36280b8072e4ba0166cfb6df9429f59c90b26049d4d898",
+      "supersedes": "3ba239b6db6748db96dcc93513c2a6ad",
+      "approvalStatus": "APPROVED"
+    },
+    {
+      "gap": "3.5 404 Not Found (*)",
+      "title": "404 Not Found",
+      "screenId": "node_17287546827666827362",
+      "screenResource": "projects/2173119911819084062/screens/node_17287546827666827362",
+      "htmlResource": "projects/2173119911819084062/files/node_17287546827666827362",
+      "localHtmlPath": "docs/design/frontend-v2/stitch-supplementary/screens/supp-06-not-found__node_17287546827666827362.html",
+      "localScreenshotPath": "docs/design/frontend-v2/stitch-supplementary/screenshots/supp-06-not-found__node_17287546827666827362.png",
+      "viewport": "1280x1024",
+      "deviceType": "DESKTOP",
+      "bytes": 10866,
+      "sha256": "09f109d0937a9c54205f16f131a9b26a00bc25a3a7520d45f27c20dc6f455b5f",
+      "supersedes": "92e3df91493d4046bffe164e5bf96f06",
+      "approvalStatus": "APPROVED"
+    },
+    {
+      "gap": "3.6 Mobile AI Planner Studio",
+      "title": "Mobile — AI Planner Studio",
+      "screenId": "node_15714772317172296810",
+      "screenResource": "projects/2173119911819084062/screens/node_15714772317172296810",
+      "htmlResource": "projects/2173119911819084062/files/node_15714772317172296810",
+      "localHtmlPath": "docs/design/frontend-v2/stitch-supplementary/screens/supp-07-mobile-ai-planner__node_15714772317172296810.html",
+      "localScreenshotPath": "docs/design/frontend-v2/stitch-supplementary/screenshots/supp-07-mobile-ai-planner__node_15714772317172296810.png",
+      "viewport": "390x884",
+      "deviceType": "MOBILE",
+      "bytes": 15124,
+      "sha256": "201e7b82aefa3bfb29b7641d7c3cebf3ebf8a8b27baf074752d5af191d0433b6",
+      "supersedes": "a7f2ce17a6cc49a5a99f5a0638b4eec8",
+      "approvalStatus": "APPROVED"
+    },
+    {
+      "gap": "3.6 Mobile Task Detail",
+      "title": "Mobile — Task Detail",
+      "screenId": "node_11605790043842963174",
+      "screenResource": "projects/2173119911819084062/screens/node_11605790043842963174",
+      "htmlResource": "projects/2173119911819084062/files/node_11605790043842963174",
+      "localHtmlPath": "docs/design/frontend-v2/stitch-supplementary/screens/supp-08-mobile-task-detail__node_11605790043842963174.html",
+      "localScreenshotPath": "docs/design/frontend-v2/stitch-supplementary/screenshots/supp-08-mobile-task-detail__node_11605790043842963174.png",
+      "viewport": "390x914",
+      "deviceType": "MOBILE",
+      "bytes": 13364,
+      "sha256": "63065eff9ddd060b0ad6ca3f58bd93c81686f3358d7eb8a07e384d0d1ec93bbe",
+      "supersedes": "a7f2ce17a6cc49a5a99f5a0638b4eec8",
+      "approvalStatus": "APPROVED"
+    }
+  ],
+  "supersededResources": [
+    {
+      "oldScreenId": "50b56ccb9eaa431ab33977902ae94dc8",
+      "status": "SUPERSEDED",
+      "replacedBy": "node_1702486399175533911"
+    },
+    {
+      "oldScreenId": "5734896d154a42b89ddab66a38543ef0",
+      "status": "SUPERSEDED",
+      "replacedBy": "node_14575335942323146415"
+    },
+    {
+      "oldScreenId": "716220e1282944e9b591754cd72e515f",
+      "status": "SUPERSEDED",
+      "replacedBy": [
+        "node_17445018703779777062",
+        "node_4091287132688375654"
+      ]
+    },
+    {
+      "oldScreenId": "3ba239b6db6748db96dcc93513c2a6ad",
+      "status": "SUPERSEDED",
+      "replacedBy": "node_17427687818414898472"
+    },
+    {
+      "oldScreenId": "92e3df91493d4046bffe164e5bf96f06",
+      "status": "SUPERSEDED",
+      "replacedBy": "node_17287546827666827362"
+    },
+    {
+      "oldScreenId": "a7f2ce17a6cc49a5a99f5a0638b4eec8",
+      "status": "SUPERSEDED",
+      "replacedBy": [
+        "node_15714772317172296810",
+        "node_11605790043842963174"
+      ]
+    }
+  ]
+}
