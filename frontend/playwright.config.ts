@@ -59,6 +59,7 @@ export default defineConfig({
       timeout: 30_000,
       env: {
         NODE_ENV: 'test',
+        DISABLE_RATE_LIMIT: 'true',
         PORT: '4321',
         DATABASE_URL: testDatabaseUrl,
         FRONTEND_URL: 'http://localhost:4181',
