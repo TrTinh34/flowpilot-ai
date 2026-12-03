@@ -98,6 +98,10 @@ apiClient.interceptors.response.use(undefined, async (error: AxiosError) => {
 
 export function extractApiErrorMessage(error: unknown): string {
   if (axios.isAxiosError<ApiErrorResponse>(error)) {
+    const status = error.response?.status;
+    if ((status && status >= 500) || error.response?.data?.code === 'INTERNAL_ERROR') {
+      return 'Something went wrong on the server. Please try again.';
+    }
     return error.response?.data?.message || error.message;
   }
   if (error instanceof Error) return error.message;

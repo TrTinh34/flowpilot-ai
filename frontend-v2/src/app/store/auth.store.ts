@@ -12,6 +12,7 @@ export interface AuthStore {
   sessionRevision: number;
 
   setAuth: (accessToken: string, expiresIn: number, user: AuthUser | null) => void;
+  setUser: (user: AuthUser | null) => void;
   clearAuth: () => void;
   setRestoring: () => void;
   updateToken: (accessToken: string, expiresIn: number) => void;
@@ -32,6 +33,10 @@ export const useAuthStore = create<AuthStore>((set) => ({
       status: 'authenticated',
       sessionRevision: state.sessionRevision + 1,
     }));
+  },
+
+  setUser(user) {
+    set({ user });
   },
 
   clearAuth() {

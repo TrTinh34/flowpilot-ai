@@ -3,7 +3,9 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { z } from 'zod';
+import { useAuthStore } from '@/app/store/auth.store';
 import { useUiStore } from '@/app/store/ui.store';
+import { queryKeys } from '@/lib/query-keys';
 import { FormErrorBanner } from '@/components/common/FormErrorBanner';
 import { Button } from '@/components/ui/button';
 import { Dialog } from '@/components/ui/dialog';
@@ -28,6 +30,7 @@ export interface CreateWorkspaceDialogProps {
 }
 
 export function CreateWorkspaceDialog({ open, onClose, onCreated }: CreateWorkspaceDialogProps) {
+  const revision = useAuthStore((s) => s.sessionRevision);
   const queryClient = useQueryClient();
   const setActiveWorkspaceId = useUiStore((s) => s.setActiveWorkspaceId);
   const [serverError, setServerError] = useState<string | null>(null);
@@ -45,7 +48,7 @@ export function CreateWorkspaceDialog({ open, onClose, onCreated }: CreateWorksp
   const mutation = useMutation({
     mutationFn: (values: CreateWorkspaceForm) => createWorkspace(values.name),
     onSuccess: (ws) => {
-      queryClient.invalidateQueries({ queryKey: ['workspaces'] });
+      queryClient.invalidateQueries({ queryKey: queryKeys.workspaces(revision) });
       setActiveWorkspaceId(ws.id);
       reset();
       setServerError(null);

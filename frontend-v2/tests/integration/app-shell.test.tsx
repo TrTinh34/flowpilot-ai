@@ -8,9 +8,11 @@ import { useUiStore } from '@/app/store/ui.store';
 import { AppRouter } from '@/app/router/AppRouter';
 import * as workspaceApi from '@/features/workspace/api/workspace.api';
 import * as projectApi from '@/features/project/api/project.api';
+import * as boardApi from '@/features/board/api/board.api';
 
 vi.mock('@/features/workspace/api/workspace.api');
 vi.mock('@/features/project/api/project.api');
+vi.mock('@/features/board/api/board.api');
 
 function renderWithRouter(initialPath: string) {
   const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
@@ -57,6 +59,13 @@ describe('AppShellLayout, ProtectedRoute & CommandPalette (V2-S1-04)', () => {
       page: 0,
       size: 20,
     });
+    vi.mocked(projectApi.getProjectMembers).mockResolvedValue({
+      project: { id: 'proj-1', workspaceId: 'ws-1', name: 'Q4 Platform Migration', status: 'ACTIVE' },
+      data: [],
+      canManage: true,
+      canAssignManager: true,
+    });
+    vi.mocked(boardApi.loadBoardTasks).mockResolvedValue([]);
 
     useAuthStore.setState({
       accessToken: 'tok-valid',

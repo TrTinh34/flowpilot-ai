@@ -1,8 +1,10 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { ArrowRight, FolderKanban, FolderPlus, Sparkles } from 'lucide-react';
+import { useAuthStore } from '@/app/store/auth.store';
 import { useUiStore } from '@/app/store/ui.store';
+import { queryKeys } from '@/lib/query-keys';
 import { EmptyState } from '@/components/common/EmptyState';
 import { ErrorState } from '@/components/common/ErrorState';
 import { LoadingState } from '@/components/common/LoadingState';
@@ -14,12 +16,20 @@ import { extractApiErrorMessage } from '@/services/api-client';
 
 export function ProjectsPage() {
   const { workspaceId: routeWorkspaceId } = useParams();
+  const revision = useAuthStore((s) => s.sessionRevision);
   const activeWorkspaceId = useUiStore((s) => s.activeWorkspaceId);
+  const setActiveWorkspaceId = useUiStore((s) => s.setActiveWorkspaceId);
   const workspaceId = routeWorkspaceId || activeWorkspaceId || '';
   const [createOpen, setCreateOpen] = useState(false);
 
+  useEffect(() => {
+    if (routeWorkspaceId && routeWorkspaceId !== activeWorkspaceId) {
+      setActiveWorkspaceId(routeWorkspaceId);
+    }
+  }, [routeWorkspaceId, activeWorkspaceId, setActiveWorkspaceId]);
+
   const query = useQuery({
-    queryKey: ['projects', workspaceId, 0],
+    queryKey: queryKeys.projects(revision, workspaceId),
     queryFn: () => listProjects(workspaceId, 0),
     enabled: Boolean(workspaceId),
   });

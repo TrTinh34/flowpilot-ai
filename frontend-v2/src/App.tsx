@@ -9,28 +9,26 @@ import { refreshSession } from '@/services/api-client';
 
 function SessionBootstrap() {
   useEffect(() => {
-    let active = true;
     const store = useAuthStore.getState();
     if (store.status !== 'idle') return;
 
+    const prevRevision = store.sessionRevision;
     store.setRestoring();
     (async () => {
       try {
-        const tokenData = await refreshSession();
+        await refreshSession();
         const user = await getCurrentUser();
-        if (active) {
-          useAuthStore.getState().setAuth(tokenData.accessToken, tokenData.expiresIn, user);
+        const current = useAuthStore.getState();
+        if (current.sessionRevision === prevRevision && current.accessToken) {
+          current.setUser(user);
         }
       } catch {
-        if (active && useAuthStore.getState().status === 'restoring') {
-          useAuthStore.getState().clearAuth();
+        const current = useAuthStore.getState();
+        if (current.sessionRevision === prevRevision && current.status === 'restoring') {
+          current.clearAuth();
         }
       }
     })();
-
-    return () => {
-      active = false;
-    };
   }, []);
 
   return null;

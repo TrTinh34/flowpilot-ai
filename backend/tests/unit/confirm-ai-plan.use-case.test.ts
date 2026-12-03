@@ -13,8 +13,8 @@ function fixture(plan: Awaited<ReturnType<ConfirmAiPlanTransaction['lockPlan']>>
     lockProject: vi.fn(),
     lockPlan: vi.fn().mockResolvedValue(plan),
     getNextTodoPosition: vi.fn().mockResolvedValue(5),
-    createTask: vi.fn().mockResolvedValueOnce('first').mockResolvedValueOnce('second'),
-    recordTaskCreated: vi.fn(),
+    createTasks: vi.fn().mockResolvedValue(['first', 'second']),
+    recordTasksCreated: vi.fn(),
     completePlan: vi.fn(),
   };
   const useCase = new ConfirmAiPlan({
@@ -37,11 +37,15 @@ it('appends edited tasks in order and commits the returned IDs', async () => {
     kind: 'success',
     taskIds: ['first', 'second'],
   });
-  expect(tx.createTask.mock.calls).toEqual([
-    ['project', task, 5],
-    ['project', task, 6],
-  ]);
-  expect(tx.recordTaskCreated).toHaveBeenCalledTimes(2);
+  expect(tx.createTasks).toHaveBeenCalledWith('project', [task, task], 5);
+  expect(tx.recordTasksCreated).toHaveBeenCalledWith({
+    taskIds: ['first', 'second'],
+    planId: 'plan',
+    projectId: 'project',
+    actorId: 'user',
+    workspaceId: 'workspace',
+    tasks: [task, task],
+  });
   expect(tx.completePlan).toHaveBeenCalledWith('plan', 'project', 'user', ['first', 'second']);
 });
 
@@ -51,7 +55,7 @@ it('returns stored IDs on repeat and still checks current permission', async () 
     kind: 'success',
     taskIds: ['stored'],
   });
-  expect(tx.createTask).not.toHaveBeenCalled();
+  expect(tx.createTasks).not.toHaveBeenCalled();
   expect(tx.completePlan).not.toHaveBeenCalled();
   tx.findProjectAccess
     .mockResolvedValueOnce({ workspaceId: 'workspace', canWrite: true, projectStatus: 'ACTIVE' })

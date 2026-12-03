@@ -9,7 +9,7 @@ export interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
 export const Input = forwardRef<HTMLInputElement, InputProps>(
   ({ className, hasError = false, leftIcon, ...props }, ref) => {
     return (
-      <div className="relative flex items-center">
+      <div className="relative flex w-full items-center">
         {leftIcon && (
           <span className="pointer-events-none absolute left-3 text-outline" aria-hidden="true">
             {leftIcon}

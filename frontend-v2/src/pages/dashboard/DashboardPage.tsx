@@ -13,9 +13,10 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { getDashboardMetrics, listProjectAudit } from '@/features/dashboard/api/dashboard.api';
 import { listProjects } from '@/features/project/api/project.api';
-import { listMyTasks } from '@/features/task/api/task.api';
+import { listWorkspaceMyTasks } from '@/features/task/api/workspace-tasks.api';
 import { listWorkspaces } from '@/features/workspace/api/workspace.api';
 import { CreateWorkspaceDialog } from '@/features/workspace/components/CreateWorkspaceDialog';
+import { queryKeys } from '@/lib/query-keys';
 import { extractApiErrorMessage } from '@/services/api-client';
 
 function getGreeting(): string {
@@ -27,45 +28,50 @@ function getGreeting(): string {
 
 export function DashboardPage() {
   const user = useAuthStore((s) => s.user);
+  const revision = useAuthStore((s) => s.sessionRevision);
   const activeWorkspaceId = useUiStore((s) => s.activeWorkspaceId);
   const [createWsOpen, setCreateWsOpen] = useState(false);
 
   const workspacesQuery = useQuery({
-    queryKey: ['workspaces', 0],
+    queryKey: queryKeys.workspaces(revision),
     queryFn: () => listWorkspaces(0),
+    staleTime: 30_000,
   });
 
   const workspaces = workspacesQuery.data?.data ?? [];
-  const effectiveWorkspaceId = activeWorkspaceId ?? workspaces[0]?.id ?? null;
+  const effectiveWorkspaceId =
+    workspaces.find((w) => w.id === activeWorkspaceId)?.id ?? workspaces[0]?.id ?? '';
 
   const projectsQuery = useQuery({
-    queryKey: ['projects', effectiveWorkspaceId, 0],
-    queryFn: () => listProjects(effectiveWorkspaceId!, 0),
+    queryKey: queryKeys.projects(revision, effectiveWorkspaceId),
+    queryFn: () => listProjects(effectiveWorkspaceId, 0),
     enabled: Boolean(effectiveWorkspaceId),
+    staleTime: 30_000,
   });
 
   const myTasksQuery = useQuery({
-    queryKey: ['my-tasks', 0],
-    queryFn: () => listMyTasks(0),
+    queryKey: queryKeys.myTasks(revision, effectiveWorkspaceId),
+    queryFn: () => listWorkspaceMyTasks(effectiveWorkspaceId, revision),
+    enabled: Boolean(effectiveWorkspaceId),
   });
 
   const projects = projectsQuery.data?.data ?? [];
   const leadProject = projects[0] ?? null;
 
   const metricsQuery = useQuery({
-    queryKey: ['dashboard-metrics', leadProject?.id],
+    queryKey: queryKeys.projectMetrics(revision, leadProject?.id ?? ''),
     queryFn: ({ signal }) => getDashboardMetrics(leadProject!.id, signal),
     enabled: Boolean(leadProject?.id),
   });
 
   const auditQuery = useQuery({
-    queryKey: ['project-audit', leadProject?.id, 0],
+    queryKey: queryKeys.projectAudit(revision, leadProject?.id ?? ''),
     queryFn: ({ signal }) => listProjectAudit(leadProject!.id, 0, signal),
     enabled: Boolean(leadProject?.id),
   });
 
   const firstName = (user?.displayName || user?.email || 'there').split(/[\s@]+/)[0];
-  const myTasks = myTasksQuery.data?.data ?? [];
+  const myTasks = myTasksQuery.data ?? [];
 
   return (
     <div className="space-y-6">

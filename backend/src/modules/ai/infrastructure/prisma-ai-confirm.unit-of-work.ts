@@ -1,5 +1,6 @@
+import { randomUUID } from 'node:crypto';
+import { env } from '../../../config/env.js';
 import type { PrismaClient } from '../../../generated/prisma/client.js';
-import { createAuditLogger } from '../../audit/index.js';
 import { createTaskAccessRepository } from '../../task/index.js';
 import type {
   ConfirmAiPlanTransaction,
@@ -8,13 +9,15 @@ import type {
 import type { AiPlanStatus } from '../domain/ai-plan.js';
 
 export class PrismaAiConfirmUnitOfWork implements ConfirmAiPlanUnitOfWork {
-  constructor(private readonly db: PrismaClient) {}
+  constructor(
+    private readonly db: PrismaClient,
+    private readonly txTimeoutMs: number = env.AI_CONFIRM_TX_TIMEOUT_MS,
+  ) {}
 
   run<T>(operation: (port: ConfirmAiPlanTransaction) => Promise<T>): Promise<T> {
     return this.db.$transaction(
       async (tx) => {
         const tasks = createTaskAccessRepository(tx);
-        const audit = createAuditLogger(tx);
         return operation({
           findProjectId: async (id) =>
             (
@@ -33,32 +36,50 @@ export class PrismaAiConfirmUnitOfWork implements ConfirmAiPlanUnitOfWork {
             return plan ?? null;
           },
           getNextTodoPosition: (projectId) => tasks.getNextTodoPosition(projectId),
-          createTask: async (projectId, task, position) =>
-            (
-              await tasks.create({
-                ...task,
+          createTasks: async (projectId, draftTasks, firstPosition) => {
+            const taskIds = draftTasks.map(() => randomUUID());
+            await tx.task.createMany({
+              data: draftTasks.map((task, index) => ({
+                id: taskIds[index]!,
                 projectId,
                 parentId: null,
                 assigneeId: null,
-                dueDate: task.dueDate ? new Date(`${task.dueDate}T00:00:00.000Z`) : null,
-                position,
-              })
-            ).id,
-          recordTaskCreated: ({ taskId, planId, projectId, workspaceId, actorId, task }) =>
-            audit.record({
-              workspaceId,
-              projectId,
-              actorId,
-              targetId: taskId,
-              action: 'TASK_CREATED',
-              targetType: 'TASK',
-              metadata: {
                 title: task.title,
+                description: task.description,
                 priority: task.priority,
-                parentId: null,
-                aiPlanId: planId,
-              },
-            }),
+                estimatedHours: task.estimatedHours,
+                dueDate: task.dueDate ? new Date(`${task.dueDate}T00:00:00.000Z`) : null,
+                position: firstPosition + index,
+              })),
+            });
+            return taskIds;
+          },
+          recordTasksCreated: async ({
+            taskIds,
+            planId,
+            projectId,
+            workspaceId,
+            actorId,
+            tasks: draftTasks,
+          }) => {
+            await tx.auditLog.createMany({
+              data: draftTasks.map((task, index) => ({
+                id: randomUUID(),
+                workspaceId,
+                projectId,
+                actorId,
+                targetId: taskIds[index]!,
+                action: 'TASK_CREATED',
+                targetType: 'TASK',
+                metadata: {
+                  title: task.title,
+                  priority: task.priority,
+                  parentId: null,
+                  aiPlanId: planId,
+                },
+              })),
+            });
+          },
           completePlan: async (planId, projectId, actorId, taskIds) => {
             await tx.aiPlan.update({
               where: { id: planId },
@@ -73,7 +94,7 @@ export class PrismaAiConfirmUnitOfWork implements ConfirmAiPlanUnitOfWork {
           },
         });
       },
-      { isolationLevel: 'ReadCommitted' },
+      { isolationLevel: 'ReadCommitted', maxWait: 5000, timeout: this.txTimeoutMs },
     );
   }
 }

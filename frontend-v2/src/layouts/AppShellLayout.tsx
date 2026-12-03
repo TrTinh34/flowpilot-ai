@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { Link, NavLink, useLocation, useParams } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import {
@@ -23,11 +23,16 @@ import { CommandPalette } from '@/components/common/CommandPalette';
 import { logout } from '@/features/auth/api/auth.api';
 import { listWorkspaces, type Workspace } from '@/features/workspace/api/workspace.api';
 import { CreateWorkspaceDialog } from '@/features/workspace/components/CreateWorkspaceDialog';
+import { useWorkspaceSwitch } from '@/features/workspace/hooks/useWorkspaceSwitch';
 import { listProjects, type Project } from '@/features/project/api/project.api';
+import { listNotifications } from '@/features/notification/api/notification.api';
+import { useNotificationSocket } from '@/features/notification/hooks/useNotificationSocket';
+import { queryKeys } from '@/lib/query-keys';
 import { cn } from '@/utils/cn.util';
 
 export function AppShellLayout({ children }: { children: ReactNode }) {
   const user = useAuthStore((s) => s.user);
+  const revision = useAuthStore((s) => s.sessionRevision);
   const activeWorkspaceId = useUiStore((s) => s.activeWorkspaceId);
   const setActiveWorkspaceId = useUiStore((s) => s.setActiveWorkspaceId);
   const setCommandPaletteOpen = useUiStore((s) => s.setCommandPaletteOpen);
@@ -40,28 +45,45 @@ export function AppShellLayout({ children }: { children: ReactNode }) {
   const navigate = useNavigate();
   const { projectId } = useParams();
 
+  useNotificationSocket();
+
+  const { data: unreadData } = useQuery({
+    queryKey: queryKeys.notifications(revision, 0, true),
+    queryFn: () => listNotifications(0, 1, true),
+    retry: false,
+  });
+  const unreadCount = unreadData?.unreadCount ?? 0;
+
   const { data: workspacesData } = useQuery({
-    queryKey: ['workspaces', 0],
+    queryKey: queryKeys.workspaces(revision),
     queryFn: () => listWorkspaces(0),
+    staleTime: 30_000,
     retry: false,
   });
 
-  const workspaces: Workspace[] = workspacesData?.data ?? [];
+  const workspaces: Workspace[] = useMemo(
+    () => workspacesData?.data ?? [],
+    [workspacesData?.data],
+  );
   const currentWorkspace =
     workspaces.find((w) => w.id === activeWorkspaceId) ?? workspaces[0] ?? null;
 
   useEffect(() => {
-    if (!activeWorkspaceId && currentWorkspace) {
+    if (workspaces.length === 0) return;
+    const isValid = activeWorkspaceId && workspaces.some((w) => w.id === activeWorkspaceId);
+    if (!isValid && currentWorkspace) {
       setActiveWorkspaceId(currentWorkspace.id);
     }
-  }, [activeWorkspaceId, currentWorkspace, setActiveWorkspaceId]);
+  }, [activeWorkspaceId, currentWorkspace, workspaces, setActiveWorkspaceId]);
 
-  const effectiveWorkspaceId = currentWorkspace?.id ?? activeWorkspaceId;
+  const effectiveWorkspaceId = currentWorkspace?.id ?? '';
+  const { switchWorkspace } = useWorkspaceSwitch(workspaces);
 
   const { data: projectsData } = useQuery({
-    queryKey: ['projects', effectiveWorkspaceId, 0],
-    queryFn: () => listProjects(effectiveWorkspaceId!, 0),
+    queryKey: queryKeys.projects(revision, effectiveWorkspaceId),
+    queryFn: () => listProjects(effectiveWorkspaceId, 0),
     enabled: Boolean(effectiveWorkspaceId),
+    staleTime: 30_000,
     retry: false,
   });
 
@@ -142,8 +164,8 @@ export function AppShellLayout({ children }: { children: ReactNode }) {
                         role="option"
                         aria-selected={ws.id === currentWorkspace?.id}
                         onClick={() => {
-                          setActiveWorkspaceId(ws.id);
                           setWsMenuOpen(false);
+                          void switchWorkspace(ws.id);
                         }}
                         className={cn(
                           'flex w-full items-center justify-between rounded-[var(--radius-sm)] px-3 py-2 text-left text-xs cursor-pointer',
@@ -220,10 +242,16 @@ export function AppShellLayout({ children }: { children: ReactNode }) {
 
             <Link
               to="/notifications"
-              aria-label="Notifications"
-              className="inline-flex h-9 w-9 items-center justify-center rounded-[var(--radius-default)] text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+              aria-label={unreadCount > 0 ? `Notifications (${unreadCount} unread)` : 'Notifications'}
+              className="relative inline-flex h-9 w-9 items-center justify-center rounded-[var(--radius-default)] text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
             >
               <Bell className="h-4 w-4" aria-hidden="true" />
+              {unreadCount > 0 && (
+                <span
+                  aria-hidden="true"
+                  className="absolute right-1.5 top-1.5 inline-flex h-2 w-2 rounded-full bg-tertiary ring-2 ring-surface-container-lowest"
+                />
+              )}
             </Link>
 
             <Link

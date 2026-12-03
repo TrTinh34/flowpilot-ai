@@ -125,4 +125,8 @@ Xem [biên bản mở Sprint 02](02-workspace-project/sprint-02-kickoff.md) cho 
 
 - [Stitch Design Import & Frontend V2 Preparation](frontend-v2/stitch-import-and-preparation-report.md) · `V2-S0-01..03` `COMPLETED` (`DEC-V2-001`).
 - [V2-S1 Foundation & Application Shell](frontend-v2/V2-S1-foundation-shell-report.md) · `V2-S1-01..04` `COMPLETED` (Conditional checks verified in `V2-S2`).
-- [V2-S2 Authentication & Workspace](frontend-v2/V2-S2-auth-workspace-report.md) · `V2-S2-01..04` `IN_REVIEW` (typecheck, lint, 17/17 Vitest tests, build, live Backend + Playwright E2E).
+- [V2-S2 Authentication & Workspace](frontend-v2/V2-S2-auth-workspace-report.md) · `V2-S2-01..04` `COMPLETED`.
+- [V2-S3 Project & Task Management](frontend-v2/V2-S3-project-task-management-report.md) · `V2-S3-01..05` `COMPLETED` (cross-workspace auth verified; live S3 deferred).
+- [V2-S4 AI Planner & Workspace Isolation Remediation](frontend-v2/V2-S4-ai-planner-and-workspace-remediation-report.md) · `V2-S4-01..03` + Phase A + Backend AI Confirm Reliability `COMPLETED` (Owner accepted 2026-12-04; Backend 107/107 unit + Postgres integration + benchmark 2..30 tasks; Frontend V2 37/37 tests + Live Gemini 6-task E2E; Frontend V1 112/112 tests).
+- [V2-S5 Notifications, Settings & Profile](frontend-v2/V2-S5-notifications-settings-profile-report.md) · `V2-S5-01..04` `COMPLETED` (Owner accepted 2026-12-04; typecheck, lint 0 warnings, 42/42 Vitest tests, build, Live Backend + Socket.IO + Playwright E2E, SMTP invitation email).
+- [V2-S6 Responsive, Quality Engineering & Performance](frontend-v2/V2-S6-responsive-qe-performance-report.md) · `V2-S6-01..03` `IN_REVIEW` (Responsive 13 routes × 5 viewports 0 overflow, Full-stack Perf `-34.2%` Dashboard Reload & `0` duplicates, Neon `EXPLAIN ANALYZE`, A11y/Security, Deployment Readiness; Live S3 `DEFERRED`).

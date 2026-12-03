@@ -44,6 +44,17 @@ const envSchema = z
     LOG_LEVEL: z
       .enum(['fatal', 'error', 'warn', 'info', 'debug', 'trace', 'silent'])
       .default('info'),
+    AI_CONFIRM_TX_TIMEOUT_MS: z.coerce.number().int().min(5000).max(60_000).default(15_000),
+    SMTP_HOST: z.string().optional(),
+    SMTP_PORT: z.coerce.number().int().min(1).max(65535).default(587),
+    SMTP_SECURE: z
+      .enum(['true', 'false'])
+      .optional()
+      .default('false')
+      .transform((v) => v === 'true'),
+    SMTP_USER: z.string().optional(),
+    SMTP_PASS: z.string().optional(),
+    EMAIL_FROM: z.string().optional(),
   })
   .refine(({ S3_ACCESS_KEY, S3_SECRET_KEY }) => Boolean(S3_ACCESS_KEY) === Boolean(S3_SECRET_KEY), {
     message: 'Set both S3_ACCESS_KEY and S3_SECRET_KEY, or use the AWS credential chain.',

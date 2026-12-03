@@ -128,7 +128,12 @@ Acceptance pass; backend authorization; migration reviewed (`prisma/migrations`)
 
 ## Stitch-Driven Frontend V2 Rebuild · Initiative (`FRONTEND-V2-STITCH`)
 
-**IN_PROGRESS (`DEC-V2-001`..`DEC-V2-006` APPROVED 2026-12-03).** `V2-S0` (`COMPLETED`) · `V2-S1` (`IN_PROGRESS`) · `V2-S2..V2-S7` (`PENDING`). [Initiative & Roadmap](sprints/frontend-v2/README.md) · [Decision Log](sprints/frontend-v2/decisions.md) · [Coverage Audit](design/frontend-v2/coverage-audit.md) · [V2-S0 Report](reports/frontend-v2/stitch-import-and-preparation-report.md).
+**IN_PROGRESS (`DEC-V2-001`..`DEC-V2-006` APPROVED 2026-12-03).** `V2-S0..V2-S5` (`COMPLETED`) · `V2-S6` (`IN_REVIEW`) · `V2-S7` (`PENDING`). [Initiative & Roadmap](sprints/frontend-v2/README.md) · [Decision Log](sprints/frontend-v2/decisions.md) · [Coverage Audit](design/frontend-v2/coverage-audit.md) · [V2-S0 Report](reports/frontend-v2/stitch-import-and-preparation-report.md).
+
+### Technical Debt & Deferred Verification (Recorded in V2-S4 Closure)
+- **Server-side Workspace-Scoped My Tasks (`GET /api/v1/me/tasks?workspaceId=...`):** Hiện tại Frontend V2 lọc an toàn across all pages qua `listWorkspaceMyTasks`; cân nhắc bổ sung filter server-side cho workspace dữ liệu lớn ở sprint tối ưu hiệu năng.
+- **AI Confirmation Performance Monitoring & Concurrent Load Testing:** Theo dõi `AI_CONFIRM_TX_TIMEOUT_MS` (15000ms) và kiểm thử concurrent workload lớn trên production-like DB.
+- **Live S3 Attachment Verification (`V2-S3`):** `NOT_VERIFIED` / `DEFERRED` sang `V2-S6`/`V2-S7` (yêu cầu cấu hình `S3_BUCKET` và credentials).
 
 ### Backlog Future Enhancements (Deferred by `DEC-V2-003` Backend Scope Freeze)
 - **Enterprise SSO (SAML):** Hỗ trợ đăng nhập SAML SSO trên màn Login.

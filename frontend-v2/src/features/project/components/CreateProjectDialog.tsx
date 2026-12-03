@@ -5,6 +5,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { z } from 'zod';
 import { useAuthStore } from '@/app/store/auth.store';
 import { FormErrorBanner } from '@/components/common/FormErrorBanner';
+import { queryKeys } from '@/lib/query-keys';
 import { Button } from '@/components/ui/button';
 import { Dialog } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
@@ -31,11 +32,12 @@ export interface CreateProjectDialogProps {
 
 export function CreateProjectDialog({ workspaceId, open, onClose }: CreateProjectDialogProps) {
   const user = useAuthStore((s) => s.user);
+  const revision = useAuthStore((s) => s.sessionRevision);
   const queryClient = useQueryClient();
   const [serverError, setServerError] = useState<string | null>(null);
 
   const membersQuery = useQuery({
-    queryKey: ['workspace-members', workspaceId],
+    queryKey: queryKeys.workspaceMembers(revision, workspaceId),
     queryFn: () => listWorkspaceMembers(workspaceId),
     enabled: open && Boolean(workspaceId),
   });
@@ -59,7 +61,7 @@ export function CreateProjectDialog({ workspaceId, open, onClose }: CreateProjec
     mutationFn: (values: CreateProjectForm) =>
       createProject(workspaceId, { name: values.name, managerId: values.managerId }),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['projects', workspaceId] });
+      queryClient.invalidateQueries({ queryKey: queryKeys.projects(revision, workspaceId) });
       reset();
       setServerError(null);
       onClose();

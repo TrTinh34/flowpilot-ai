@@ -7,14 +7,14 @@ export interface ConfirmAiPlanTransaction extends AiProjectAccess {
   lockProject(projectId: string, workspaceId: string): Promise<void>;
   lockPlan(planId: string): Promise<{ status: AiPlanStatus; resultIds: unknown } | null>;
   getNextTodoPosition(projectId: string): Promise<number>;
-  createTask(projectId: string, task: AiDraftTask, position: number): Promise<string>;
-  recordTaskCreated(input: {
-    taskId: string;
+  createTasks(projectId: string, tasks: AiDraftTask[], firstPosition: number): Promise<string[]>;
+  recordTasksCreated(input: {
+    taskIds: string[];
     planId: string;
     projectId: string;
     workspaceId: string;
     actorId: string;
-    task: AiDraftTask;
+    tasks: AiDraftTask[];
   }): Promise<void>;
   completePlan(
     planId: string,
@@ -58,20 +58,16 @@ export class ConfirmAiPlan {
       if (access.projectStatus === 'ARCHIVED') return { kind: 'archived' } as const;
       if (plan.status !== 'READY') return { kind: 'not-ready' } as const;
 
-      const taskIds: string[] = [];
       const firstPosition = await tx.getNextTodoPosition(projectId);
-      for (const [index, task] of draft.tasks.entries()) {
-        const taskId = await tx.createTask(projectId, task, firstPosition + index);
-        await tx.recordTaskCreated({
-          taskId,
-          planId,
-          projectId,
-          actorId,
-          workspaceId: access.workspaceId,
-          task,
-        });
-        taskIds.push(taskId);
-      }
+      const taskIds = await tx.createTasks(projectId, draft.tasks, firstPosition);
+      await tx.recordTasksCreated({
+        taskIds,
+        planId,
+        projectId,
+        actorId,
+        workspaceId: access.workspaceId,
+        tasks: draft.tasks,
+      });
       await tx.completePlan(planId, projectId, actorId, taskIds);
       return { kind: 'success', taskIds } as const;
     });

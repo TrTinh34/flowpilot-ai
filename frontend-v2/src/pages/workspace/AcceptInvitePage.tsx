@@ -13,12 +13,13 @@ import { extractApiErrorMessage } from '@/services/api-client';
 
 export function AcceptInvitePage() {
   const [searchParams] = useSearchParams();
-  const token = searchParams.get('token')?.trim() ?? '';
+  const location = useLocation();
+  const hashToken = new URLSearchParams(location.hash.replace(/^#/, '')).get('token');
+  const token = (hashToken ?? searchParams.get('token'))?.trim() ?? '';
   const isAuthenticated = useAuthStore(selectIsAuthenticated);
   const setActiveWorkspaceId = useUiStore((s) => s.setActiveWorkspaceId);
   const queryClient = useQueryClient();
   const navigate = useNavigate();
-  const location = useLocation();
   const [acceptedWorkspaceId, setAcceptedWorkspaceId] = useState<string | null>(null);
 
   const acceptMutation = useMutation({

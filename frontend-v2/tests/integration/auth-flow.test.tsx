@@ -66,10 +66,12 @@ describe('Auth & Accept Invitation Flows (V2-S2-01)', () => {
     await user.type(screen.getByLabelText('Confirm password'), 'password123');
     await user.click(screen.getByRole('button', { name: 'Create Account' }));
 
-    expect(await screen.findByText('Account created. Sign in with your email and password.')).toBeInTheDocument();
+    expect(
+      await screen.findByText('Account created. Sign in with your email and password.'),
+    ).toBeInTheDocument();
   });
 
-  it('handles Accept Invitation states (missing token, unauthenticated, accept success) without Decline', async () => {
+  it('handles Accept Invitation states (missing token, query token, hash token) without Decline', async () => {
     const user = userEvent.setup();
     const { unmount } = renderAuthRoute('/invitations/accept');
     expect(await screen.findByText('Invitation invalid or expired')).toBeInTheDocument();
@@ -85,12 +87,19 @@ describe('Auth & Accept Invitation Flows (V2-S2-01)', () => {
     });
     vi.mocked(workspaceApi.acceptInvitation).mockResolvedValue({ workspaceId: 'ws-99' });
 
-    renderAuthRoute('/invitations/accept?token=inv-abc');
+    const q = renderAuthRoute('/invitations/accept?token=inv-abc');
     const acceptBtn = await screen.findByRole('button', { name: 'Accept Invitation' });
     await user.click(acceptBtn);
 
     await waitFor(() => {
       expect(screen.getByText('Welcome to the workspace')).toBeInTheDocument();
+    });
+    q.unmount();
+
+    renderAuthRoute('/invitations/accept#token=hash-tok-123');
+    await user.click(await screen.findByRole('button', { name: 'Accept Invitation' }));
+    await waitFor(() => {
+      expect(vi.mocked(workspaceApi.acceptInvitation)).toHaveBeenCalledWith('hash-tok-123');
     });
   });
 });

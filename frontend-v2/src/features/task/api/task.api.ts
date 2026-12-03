@@ -8,8 +8,8 @@ export async function listProjectTasks(projectId: string, page: number, size?: n
   return data;
 }
 
-export async function listMyTasks(page: number) {
-  const { data } = await apiClient.get<TaskPage>('/me/tasks', { params: { page } });
+export async function listMyTasks(page: number, size = 100) {
+  const { data } = await apiClient.get<TaskPage>('/me/tasks', { params: { page, size } });
   return data;
 }
 

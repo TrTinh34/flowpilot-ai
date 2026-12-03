@@ -95,7 +95,16 @@ describe('Dashboard & My Tasks (V2-S2-02 & V2-S2-03)', () => {
 
   it('filters My Tasks by status chip and handles empty filter state', async () => {
     const user = userEvent.setup();
-    vi.mocked(workspaceApi.listWorkspaces).mockResolvedValue({ data: [], page: 0, size: 20 });
+    vi.mocked(workspaceApi.listWorkspaces).mockResolvedValue({
+      data: [{ id: 'ws-1', name: 'Northstar Labs', role: 'OWNER' }],
+      page: 0,
+      size: 20,
+    });
+    vi.mocked(projectApi.listProjects).mockResolvedValue({
+      data: [{ id: 'p-1', workspaceId: 'ws-1', name: 'Q4 Platform Migration', status: 'ACTIVE' }],
+      page: 0,
+      size: 20,
+    });
     vi.mocked(taskApi.listMyTasks).mockResolvedValue({
       data: [
         {

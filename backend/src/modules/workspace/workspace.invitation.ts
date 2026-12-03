@@ -2,7 +2,7 @@ import { createHash, randomBytes } from 'node:crypto';
 import { prisma } from '../../config/prisma.js';
 import { AppError } from '../../errors/app-error.js';
 import { ERROR_CODES } from '../../errors/error-codes.js';
-import { fakeEmailProvider } from '../../integrations/email/fake-email.provider.js';
+import { getEmailProvider } from '../../integrations/email/email-provider.factory.js';
 import { findMembership, lockWorkspace } from './workspace.repository.js';
 import { withWorkspaceLock } from './workspace.service.js';
 
@@ -32,7 +32,7 @@ export async function inviteMember(
     if (role === 'MEMBER' || (role === 'ADMIN' && input.role === 'ADMIN')) {
       throw new AppError(403, ERROR_CODES.FORBIDDEN, 'Insufficient workspace permissions.');
     }
-    fakeEmailProvider.assertAvailable();
+    getEmailProvider().assertAvailable();
     const now = new Date();
     const pending = await tx.$queryRaw<{ id: string; expiresAt: Date }[]>`
       SELECT id, expires_at AS "expiresAt" FROM invitations
@@ -65,7 +65,7 @@ export async function inviteMember(
       },
     });
   });
-  const delivery = await fakeEmailProvider.sendWorkspaceInvitation({ email, token });
+  const delivery = await getEmailProvider().sendWorkspaceInvitation({ email, token });
   return { ...invitation, previewUrl: delivery.previewUrl };
 }
 
